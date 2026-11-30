@@ -453,6 +453,267 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="note">필기는 오른쪽 위 [필기], 「한 장씩」 ↔ 「전체 보기」는 오른쪽 위 버튼.</p>
   <script>(function(){var t=Date.now(),rs=document.querySelectorAll("#plan tr[data-t]");for(var i=0;i<rs.length;i++){if(t<Date.parse(rs[i].dataset.t+":00+09:00")){rs[i].classList.add("plan-now");break}}})();</script>
 </section>
+<section class="lesson nchunk" id="f40-1" data-ch="f40" data-title="구현 대상과 공통 두 단계">
+  <p class="eyebrow">Ch4 · 1 <span class="pages">약 6분</span></p>
+  <h2>구현 대상과 공통 두 단계</h2>
+  <p class="goal">기출 21-2: 프로세서를 구성하는 두 가지. 구현 명령어 목록은 단답 단골</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: Ch4 앞부분은 명령어 7개만 실행하는 가장 단순한 프로세서를 부품부터 조립해 보는 부분이고, 어떤 명령어든 「명령어 fetch → 레지스터 읽기」 두 단계로 시작한다.</p>
+    <p><b>프로세서 = datapath + control</b>. Ch1의 5대 구성 요소(입력, 출력, 메모리, datapath, control) 중 뒤의 둘이 프로세서다. <b>datapath</b>는 데이터를 옮기고 계산하고 저장하는 부품과 그 연결선 전체다. <b>control</b>은 그 부품마다 「지금 이 일을 해라」 하는 0/1 신호를 보내는 쪽이고, 이 신호를 <b>control signal</b>(제어 신호), 그 신호를 만드는 회로를 <b>control unit</b>(제어 장치)이라 부른다. [Ch4 p.7–8]</p>
+    <p>구현할 명령어는 7개뿐이다: memory-reference(메모리 참조) lw·sw, arithmetic-logical(산술·논리) add·sub·and·or, conditional branch(조건 분기) beq. 종류로 묶으면 2 · 4 · 1개다. 이 7개를 실행할 부품만 모은 것이 이 부분의 <b>single-cycle</b> 구현이고, 명령어 하나를 <b>clock cycle</b>(클럭이 한 번 도는 시간) 한 개에 끝까지 실행한다는 뜻이다. [Ch4 p.3, 16]</p>
+    <p>어떤 명령어든 처음 두 단계는 같다. ① <b>fetch</b>(명령어 가져오기): <b>PC</b>(program counter, 지금 실행할 명령어의 주소를 담은 레지스터)의 값을 <b>instruction memory</b>(명령어가 든 메모리)에 보내 그 주소의 32비트 명령어를 가져온다. ② 명령어 안의 레지스터 번호 칸(rs1, rs2)으로 레지스터 1개 또는 2개를 읽는다. 그다음부터는 명령어 종류(instruction class)마다 다르다. [Ch4 p.3]</p>
+    <p>예: <code>add x5, x6, x7</code>은 fetch → x6·x7 읽기 → <b>ALU</b>(산술 논리 장치, 덧셈·뺄셈·AND·OR를 하는 회로)에서 덧셈 → 합을 x5에 쓰기. <code>lw x5, 40(x6)</code>은 fetch → x6 읽기 → ALU 덧셈으로 주소 x6 + 40 계산 → 그 주소의 메모리를 읽어 x5에 쓰기. 둘 다 ALU가 덧셈을 하지만, ALU 둘째 입력이 레지스터(x7)냐 명령어 속 숫자(40)냐가 다르고, x5에 쓰는 값이 ALU 결과냐 메모리 값이냐가 다르다. [Ch4 p.5–6]</p>
+    <p>그래서 <b>MUX(multiplexor, 멀티플렉서)</b>가 필요하다. MUX는 입력 여러 개 중 하나를 선택 신호대로(0이면 입력 0, 1이면 입력 1) 골라 내보내는 장치다. 데이터 선 두 가닥은 그냥 한 점에 합칠 수 없으므로(Cannot just join wires together) 갈림길마다 MUX를 두고, datapath를 조종할 control unit이 선택 신호를 정한다. 기본 구현 = 단순한 datapath에 MUX 3개(ALU 둘째 입력 앞, 레지스터에 쓸 값 앞, 다음 PC 앞)와 control unit을 더한 것이다. [Ch4 p.7–8]</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>구현 7개: <span class="cz on" role="button" tabindex="0">lw, sw</span> / <span class="cz on" role="button" tabindex="0">add, sub, and, or</span> / <span class="cz on" role="button" tabindex="0">beq</span> [Ch4 p.3]</li><li>공통 두 단계: ① PC로 <span class="cz on" role="button" tabindex="0">instruction memory</span>에서 fetch ② 필드로 <span class="cz on" role="button" tabindex="0">레지스터 1~2개</span> 읽기 [Ch4 p.3]</li><li>프로세서 = <span class="cz on" role="button" tabindex="0">datapath</span> + <span class="cz on" role="button" tabindex="0">control</span> [Ch4 p.8]</li><li>선을 그냥 합칠 수 없다 → <span class="cz on" role="button" tabindex="0">MUX</span>, datapath 조종 → <span class="cz on" role="button" tabindex="0">control unit</span>. 기본 구현 = MUX <span class="cz on" role="button" tabindex="0">3</span>개 + control unit [Ch4 p.7–8]</li><li>add x5, x6, x7: fetch → x6·x7 읽기 → <span class="cz on" role="button" tabindex="0">덧셈</span> → x5 쓰기 / lw x5, 40(x6): fetch → x6 읽기 → <span class="cz on" role="button" tabindex="0">주소 계산(x6 + 40)</span> → 메모리 읽어 x5 [Ch4 p.5–6]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>7개 = 메모리 둘(lw sw) + 산술 넷(add sub and or) + branch 하나(beq): 2 · 4 · 1</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 5장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>single-cycle 구현 대상 명령어 7개는?</p><details><summary>답 보기</summary><div class="ans"><p><b>lw, sw, add, sub, and, or, beq</b></p><p>memory-reference 2 + arithmetic-logical 4 + conditional branch 1 [Ch4 p.3]</p></div></details></li>
+      <li><p>빠진 것 하나: lw, sw, add, sub, and, (　), beq</p><details><summary>답 보기</summary><div class="ans"><p><b>or</b></p><p>arithmetic-logical 넷 = add, sub, and, or [Ch4 p.3]</p></div></details></li>
+      <li><p>모든 명령어에 공통인 두 단계는?</p><details><summary>답 보기</summary><div class="ans"><p><b>① PC로 명령어 fetch ② 레지스터 1~2개 읽기</b></p><p>이후 단계는 명령어 종류마다 다르다 [Ch4 p.3]</p></div></details></li>
+      <li><p>빈칸: 프로세서는 (　)와 (　)로 이루어진다.</p><details><summary>답 보기</summary><div class="ans"><p><b>datapath, control</b></p><p>21-2 기출. 5대 구성 요소 중 둘이 프로세서 [Ch1 p.15] [Ch4 p.8]</p></div></details></li>
+      <li><p>datapath에 MUX가 필요한 이유는?</p><details><summary>답 보기</summary><div class="ans"><p><b>데이터 선을 그냥 합칠 수 없어서</b></p><p>여러 입력 중 하나를 선택 신호로 골라야 한다 [Ch4 p.7]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-2" data-ch="f40" data-title="datapath 구성 요소와 그림 빈칸">
+  <p class="eyebrow">Ch4 · 2 <span class="pages">약 9분</span></p>
+  <h2>datapath 구성 요소와 그림 빈칸</h2>
+  <p class="goal">기출 21-2: 그림 빈칸(ALU, adder 등), 레지스터가 있는 하드웨어 이름</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: datapath는 PC, instruction memory, adder 둘, register file, ImmGen, ALU, data memory, MUX 셋으로 이루어지고, 시험은 그림에서 상자 이름을 지우고 묻는다. [Ch4 p.11, 17]</p>
+    <p>그림을 왼쪽부터 글로 따라가 보자. 맨 왼쪽 작은 상자 <b>PC</b>가 현재 명령어 주소를 내보내고, 바로 오른쪽 <b>instruction memory</b>가 그 주소(Read address)를 받아 32비트 명령어를 내보낸다. PC 위쪽의 작은 <b>adder</b>(가산기, 덧셈만 하는 회로, 그림에 Add)는 PC와 상수 4를 받아 PC + 4를 만든다. 명령어 하나가 4바이트라 다음 명령어 주소가 +4이기 때문이다. [Ch4 p.11]</p>
+    <p>명령어 비트는 가운데 큰 사각형 <b>register file</b>(그림에 Registers)로 간다. register file = 범용 레지스터(general-purpose register) 32개를 모아 <b>register number</b>(레지스터 번호)로 읽고 쓰는 부품이고, <b>port</b>(값이 들어가고 나오는 입구·출구)는 읽기 2개, 쓰기 1개다. 입구 Read register 1·2와 Write register에는 번호(5비트)가 들어오고, 출구 Read data 1·2로 그 레지스터의 값(32비트)이 나오며, 입구 Write data로 쓸 값이 들어온다. 실제로 쓸지는 control signal RegWrite가 정한다. [Ch4 p.12]</p>
+    <p>register file 아래 작은 타원 <b>ImmGen</b>(Immediate generator, 즉시값 생성기)은 명령어 전체 [31:0]을 받아 그 안의 12비트 즉시값(offset)을 32비트로 <b>sign-extend</b>(부호 확장: 부호 비트를 왼쪽에 복사해 값 유지)해 내보낸다. ALU가 32비트끼리 계산하기 때문이다. 그 오른쪽 <b>ALU</b>는 왼쪽 변 가운데가 V자로 파인 도형으로, 32비트 입력 2개와 4비트 control signal(ALU operation)을 받아 결과(ALU result)와 <b>Zero</b>(결과가 0이면 1인 1비트 출력)를 낸다. ALU 둘째 입력 앞의 MUX(ALUSrc)가 Read data 2와 ImmGen 출력 중 하나를 고른다. [Ch4 p.12–13]</p>
+    <p>오른쪽 큰 상자 <b>data memory</b>는 Address 입구로 ALU result(base + offset)를 받고, Write data 입구로 Read data 2(sw가 저장할 rs2 값, ALU를 거치지 않고 바로 옴)를 받는다. 출구 Read data와 ALU result 중 하나를 MUX(MemtoReg)가 골라 register file의 Write data로 돌려보낸다. 오른쪽 위 둘째 adder는 <b>branch adder</b>(분기 주소용 가산기)로, PC + (offset &lt;&lt; 1) = <b>branch target address</b>(분기 목표 주소)를 만들고(&lt;&lt; 1은 slli 1처럼 왼쪽으로 1비트 미는 것, 곧 × 2), 맨 오른쪽 MUX(PCSrc)가 이것과 PC + 4 중 하나를 골라 다음 PC로 돌려보낸다. [Ch4 p.14–15, 24]</p>
+    <p>예 <code>beq x1, x2, offset</code>: branch target address는 ALU가 아니라 branch adder가 계산한다(ImmGen + Adder). ALU는 x1 − x2를 계산해 Zero로 두 값이 같은지만 알려 준다. <code>&lt;&lt; 1</code>(shift left 1 = × 2)은 Ch2에서 분기 offset의 0번 비트를 저장하지 않았던 것을 되돌리는 일이고(halfword 단위 offset, 짝수 주소만 가능), 이 그림에서는 ImmGen이 함께 한다(따로 Shift left 1 상자가 그려진 그림도 있다). [Ch4 p.14–15]</p>
+    <p><b>그림 빈칸 푸는 법</b>: 모양으로 후보를 좁히고, 모양이 같으면 들어오는 선으로 가른다. Add 둘: 입력이 PC와 4면 PC + 4 adder, PC와 ImmGen 출력이면 branch adder. 타원 셋: [6:0](opcode)을 받으면 control unit(그림에 Control), [31:0]을 받으면 ImmGen, <b>ALUOp</b>(main control unit이 「덧셈·뺄셈·funct를 보고 정함」 중 무엇인지 알려 주는 2비트 힌트)를 받아 ALU에 넣을 4비트 값을 만들어 보내면 <b>ALU control</b>(main control unit과 따로 있는 작은 타원). [Ch4 p.24–25] 주의: 슬라이드 그림은 MemtoReg MUX만 위가 1·아래가 0이니 위치가 아니라 적힌 숫자로 읽는다. [Ch4 p.24]</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>PC = 현재 명령어 <span class="cz on" role="button" tabindex="0">주소</span> / instruction memory = PC 받아 <span class="cz on" role="button" tabindex="0">32비트 명령어</span> 출력 / adder = <span class="cz on" role="button" tabindex="0">PC + 4</span> [Ch4 p.11]</li><li>register file = 레지스터 <span class="cz on" role="button" tabindex="0">32</span>개, 읽기 port <span class="cz on" role="button" tabindex="0">2</span>, 쓰기 port <span class="cz on" role="button" tabindex="0">1</span> [Ch4 p.12]</li><li>ALU = 32비트 입력 2개, <span class="cz on" role="button" tabindex="0">4비트</span> control, 결과 0이면 <span class="cz on" role="button" tabindex="0">Zero = 1</span> / ImmGen = 12비트 → 32비트 <span class="cz on" role="button" tabindex="0">sign-extend</span> [Ch4 p.12–13]</li><li>branch adder = PC + (<span class="cz on" role="button" tabindex="0">offset &lt;&lt; 1</span>), ALU와 별개 / data memory Address = <span class="cz on" role="button" tabindex="0">ALU result</span> [Ch4 p.14–15]</li><li>MUX 3개 자리: ALUSrc = <span class="cz on" role="button" tabindex="0">ALU 둘째 입력</span> 앞, MemtoReg = <span class="cz on" role="button" tabindex="0">register file Write data</span> 앞, PCSrc = <span class="cz on" role="button" tabindex="0">PC 입력</span> 앞 [Ch4 p.17, 24]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>모양이 같은 상자는 선으로 가른다: Add 둘(PC + 4 / PC + ImmGen), 타원 셋([6:0] control unit / [31:0] ImmGen / ALUOp ALU control)</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 7장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>그림 빈칸: PC와 ImmGen 출력을 더하는 상자는?</p><details><summary>답 보기</summary><div class="ans"><p><b>branch adder(Add)</b></p><p>branch target address = PC + (offset &lt;&lt; 1)은 ALU가 아닌 별도 adder [Ch4 p.15]</p></div></details></li>
+      <li><p>그림 빈칸: 결과가 0이면 1을 내는 출력(Zero)을 가진 상자는?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALU</b></p><p>왼쪽 변이 V자로 파인 도형. Zero는 ALU 출력 [Ch4 p.12]</p></div></details></li>
+      <li><p>그림 빈칸: 명령어 [31:0]을 받아 32비트를 내는 작은 타원은?</p><details><summary>답 보기</summary><div class="ans"><p><b>ImmGen(Immediate generator)</b></p><p>12비트 즉시값을 32비트로 sign-extend [Ch4 p.13]. [6:0]을 받으면 control unit</p></div></details></li>
+      <li><p>범용 레지스터 32개를 모아 번호로 읽고 쓰는 하드웨어 이름은?</p><details><summary>답 보기</summary><div class="ans"><p><b>register file</b></p><p>21-2 기출. Read register 1·2, Write register 입구에 번호가 들어간다 [Ch4 p.12]</p></div></details></li>
+      <li><p>data memory의 Address 입력과 Write data 입력은 각각 어디서 오나?</p><details><summary>답 보기</summary><div class="ans"><p><b>Address = <span class="cz on" role="button" tabindex="0">ALU result</span>, Write data = <span class="cz on" role="button" tabindex="0">Read data 2(rs2)</span></b></p><p>sw가 저장할 값은 ALU를 거치지 않고 바로 간다 [Ch4 p.24]</p></div></details></li>
+      <li><p>MUX 3개의 선택 신호와 자리는?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALUSrc(ALU 둘째 입력 앞), MemtoReg(register file Write data 앞), PCSrc(PC 입력 앞)</b></p><p>고를 곳마다 MUX 하나 [Ch4 p.16–17, 24]</p></div></details></li>
+      <li><p>branch target address를 ALU가 계산한다. O/X</p><details><summary>답 보기</summary><div class="ans"><p><b>X</b></p><p>branch adder가 계산하고, ALU는 두 레지스터를 빼서 Zero로 같은지만 본다 [Ch4 p.15]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-3" data-ch="f40" data-title="combinational·state element, edge-triggered, 메모리 둘">
+  <p class="eyebrow">Ch4 · 3 <span class="pages">약 7분</span></p>
+  <h2>combinational·state element, edge-triggered, 메모리 둘</h2>
+  <p class="goal">combinational vs state 분류, clocking methodology 정의, 「왜 메모리가 둘?」</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: datapath 부품은 「값을 기억하는가」로 combinational element(조합 소자)와 state element(상태 소자)로 나뉘고, state element는 clock edge에서만 값을 바꾼다. [Ch4 p.9–10]</p>
+    <p><b>combinational element</b> = 출력이 지금 들어온 입력만의 함수인 소자다(The output is a function of input). 같은 입력이면 언제나 같은 출력이고 기억하는 것이 없다. 예: adder에 3과 4가 들어오면 언제나 7이다. <b>AND gate</b>(입력 비트 두 개를 받아 둘 다 1일 때만 1을 내는 회로), ALU, adder, MUX(입력 중 하나를 고를 뿐), ImmGen(지금 명령어 비트를 늘릴 뿐)이 여기에 든다. [Ch4 p.9]</p>
+    <p><b>state element</b> = 값을 저장하는 소자다(Storing information). PC, register file, 메모리가 여기에 든다. 입력은 최소 2개로, 써 넣을 데이터 값과 언제 쓸지 정하는 <b>clock</b>(일정 간격으로 0과 1을 오가는 신호)이고, 출력은 이전 clock cycle에 써 둔 값이다. 예: register file에 같은 번호 5를 넣어도 전에 x5에 무엇을 써 두었느냐에 따라 다른 값이 나온다. [Ch4 p.9]</p>
+    <p><b>clocking methodology</b>(클로킹 방식) = 신호를 언제 읽고 언제 쓸 수 있는지 정한 규칙이고, 하드웨어 동작을 예측 가능하게(predictable) 하려고 정한다. 이 장은 <b>edge-triggered</b>(엣지에서 동작하는) 방식을 쓴다: state element의 값은 <b>clock edge</b>(clock이 0에서 1로, 또는 1에서 0으로 바뀌는 순간)에서만 바뀐다. clock cycle 하나는 edge 하나에서 다음 edge까지다. [Ch4 p.10]</p>
+    <p>한 cycle의 흐름: ① edge에서 state element(PC, register file)가 값을 내보낸다. ② edge 사이에 combinational element(adder, ALU, MUX)가 그 값으로 계산한다. ③ 다음 edge에서 결과가 state element에 저장된다. 예: PC는 cycle 내내 현재 주소를 내보내고, adder가 만든 PC + 4는 다음 edge에야 PC에 들어간다. combinational element도 신호가 지나는 데 시간(delay)이 걸리고 가장 느린 계산까지 다음 edge 전에 끝나야 하므로, 가장 긴 delay가 clock period(클럭 주기)를 정한다(The longest delay determines clock period). [Ch4 p.10]</p>
+    <p><b>메모리가 왜 둘인가</b>: single-cycle에서는 한 명령어가 한 자원을 한 번만 쓸 수 있다(No datapath resource can be used more than once per instruction). 그런데 lw·sw는 명령어를 fetch할 때 한 번, 데이터를 읽거나 쓸 때 한 번, 메모리를 두 번 쓴다. 그래서 instruction memory와 data memory를 따로 둔다. register file은 한 명령어에서 읽고 쓰지만, 읽기 port 2개와 쓰기 port 1개가 따로 달려 있고 쓰기는 cycle 끝 edge에 일어나서 괜찮다. [Ch4 p.16]</p>
+    <p>비유: combinational element는 계산기(넣으면 답, 기억 없음), state element는 메모장(적어 둔 값을 보여 주다가 종이 울릴 때만 고쳐 씀), clock edge는 그 종이다. 안 맞는 점: 실제 회로는 답이 즉시 나오지 않고 delay가 있으며, 그 delay가 clock period를 정한다. 주의: 메모리가 둘인 이유를 「속도 때문」이라고 쓰면 틀린다.</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>combinational element = 출력이 <span class="cz on" role="button" tabindex="0">입력만의 함수</span>(AND gate, ALU, adder, MUX, ImmGen) [Ch4 p.9]</li><li>state element = <span class="cz on" role="button" tabindex="0">저장</span>(PC, register file, 메모리). 입력 = 쓸 데이터·<span class="cz on" role="button" tabindex="0">clock</span>, 출력 = <span class="cz on" role="button" tabindex="0">이전 cycle에 쓴 값</span> [Ch4 p.9]</li><li>clocking methodology = 언제 읽고 쓰는지 정한 규칙(하드웨어를 <span class="cz on" role="button" tabindex="0">예측 가능</span>하게) [Ch4 p.10]</li><li>edge-triggered = state element는 <span class="cz on" role="button" tabindex="0">clock edge</span>에서만 갱신, <span class="cz on" role="button" tabindex="0">가장 긴 delay</span>가 clock period 결정 [Ch4 p.10]</li><li>메모리 둘 = single-cycle은 자원을 명령어당 <span class="cz on" role="button" tabindex="0">한 번</span>만 → lw·sw는 fetch + 데이터 접근으로 메모리 <span class="cz on" role="button" tabindex="0">두 번</span> [Ch4 p.16]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>분류 질문 하나: 「값을 기억하는가?」 기억하면 state, 아니면 combinational</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 5장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>분류(combinational C / state S): PC, MUX, register file, ImmGen</p><details><summary>답 보기</summary><div class="ans"><p><b>S, C, S, C</b></p><p>PC·register file은 값을 기억, MUX·ImmGen은 지금 입력만으로 출력 [Ch4 p.9]</p></div></details></li>
+      <li><p>state element의 입력 두 가지와 출력은?</p><details><summary>답 보기</summary><div class="ans"><p><b>입력 = 쓸 데이터·clock, 출력 = 이전 clock cycle에 쓴 값</b></p><p>[Ch4 p.9]</p></div></details></li>
+      <li><p>edge-triggered clocking methodology의 정의는?</p><details><summary>답 보기</summary><div class="ans"><p><b>state element 값은 clock edge에서만 갱신</b></p><p>edge 사이에는 combinational logic이 계산, 가장 긴 delay가 clock period를 정함 [Ch4 p.10]</p></div></details></li>
+      <li><p>O/X: edge-triggered에서 register file 값은 cycle 내내 바뀔 수 있다.</p><details><summary>답 보기</summary><div class="ans"><p><b>X</b></p><p>state element라 edge에서만 바뀐다. cycle 동안 고정 [Ch4 p.10]</p></div></details></li>
+      <li><p>single-cycle에서 instruction memory와 data memory를 나누는 이유는?</p><details><summary>답 보기</summary><div class="ans"><p><b>한 cycle에 자원을 한 번만 쓸 수 있는데 lw·sw는 메모리를 두 번 써서</b></p><p>「속도 때문」은 틀린 답 [Ch4 p.16]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-4" data-ch="f40" data-title="명령어 비트 → port, 기계어 → 선 번호">
+  <p class="eyebrow">Ch4 · 4 <span class="pages">약 12분</span></p>
+  <h2>명령어 비트 → port, 기계어 → 선 번호</h2>
+  <p class="goal">기출 26-1: datapath·control line, 라인별 참조 레지스터 번호</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: 명령어 32비트의 칸(field)은 전선으로 datapath port에 고정 연결되어 있어서, 기계어만 보면 각 port 선에 실리는 레지스터 번호를 바로 읽을 수 있다. [Ch4 p.21, 24]</p>
+    <p>Ch2에서 본 칸 자리: opcode = [6:0](맨 오른쪽 7비트), rd = [11:7], funct3 = [14:12], rs1 = [19:15], rs2 = [24:20], funct7 = [31:25]. [a:b]는 a번 비트부터 b번 비트까지라는 뜻이다(0번이 맨 오른쪽, 슬라이드 그림은 [19-15]처럼 쓰기도 함). opcode에 따라 funct3·funct7이 opcode를 늘린 칸(extended opcode)으로 쓰인다. rs1·rs2·rd는 모든 형식에서 같은 자리라서, 명령어를 해독하기 전에 이 비트들을 port에 바로 전선으로 이을 수 있다. [Ch4 p.21]</p>
+    <p>연결: [6:0] → control unit, [19:15] → Read register 1, [24:20] → Read register 2, [11:7] → Write register, [31:0] 전체 → ImmGen, [30]과 [14:12] → ALU control. [14:12]는 funct3 전체이고 [30]은 funct7 중 한 비트다. 구현하는 R형 넷 중 funct7이 다른 것은 sub(0100000)뿐이고 그 차이가 30번 비트라서, 이 한 비트만 보내도 add와 sub를 가를 수 있다. [Ch4 p.24–25]</p>
+    <p>칸의 역할: rs1 = R형·branch의 첫째 operand(피연산자), load·store의 <b>base register</b>(주소의 기준 레지스터). rs2 = R형·branch의 둘째 operand, store에서 메모리로 복사될(저장할) 값. rd = R형·load의 결과를 받는 destination register(목적지 레지스터). 형식은 opcode로 가른다: 0110011 R형, 0000011 lw, 0100011 sw, 1100011 beq. R형은 funct7·funct3으로 고른다: add 0000000·000, sub 0100000·000, and 0000000·111, or 0000000·110. [Ch4 p.19, 21]</p>
+    <p>예 <code>0x01DE73B3</code>: 16진 한 자리를 4비트로 바꾸면 0000 0001 1101 1110 0111 0011 1011 0011. 맨 오른쪽 7비트 0110011 → R형이니 7 · 5 · 5 · 3 · 5 · 7로 끊는다: funct7 0000000 · rs2 11101 · rs1 11100 · funct3 111 · rd 00111. Read register 1 = 11100<sub>2</sub> = 28, Read register 2 = 11101<sub>2</sub> = 29, Write register = 00111<sub>2</sub> = 7. funct 0000000·111 → and이고 어셈블리는 rd, rs1, rs2 순이라 <code>and x7, x28, x29</code>.</p>
+    <p><b>선에는 값이 아니라 번호가 실리고, 형식과 상관없이 그 자리 비트가 그대로 실린다.</b> lw(I형)의 칸은 imm[11:0] 12 · rs1 5 · funct3 3 · rd 5 · opcode 7이라 [24:20]은 rs2가 아니라 즉시값의 아래 5비트다. 그래도 전선은 고정이라 그 조각이 Read register 2에 번호로 실리지만, lw는 ALUSrc = 1(ALU 둘째 입력으로 즉시값을 고름)이라 결과에 쓰이지 않는다(슬라이드 p.27 그림에서도 Read register 2 선은 흐리게 그려져 있다). lw의 주소 = Read data 1(base 값) + ImmGen 출력([31:20]을 sign-extend한 값)이다. [Ch4 p.27]</p>
+    <p>sw(S형)의 칸은 imm[11:5] 7 · rs2 · rs1 · funct3 · imm[4:0] 5 · opcode라 [11:7]은 rd가 아니라 즉시값 조각이다(beq의 [11:7]도 즉시값 조각). 예 <code>sw x8, 12(x9)</code> = 0x0084A623: [19:15] = 01001 = 9(base), [24:20] = 01000 = 8(저장할 값), [11:7] = 01100 = 12. Write register 선에 12가 실리지만 sw는 레지스터에 쓰지 않아 RegWrite = 0이므로 x12는 바뀌지 않는다. 쓸지 말지는 control signal(ALUSrc, RegWrite)이 정한다.</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>opcode <span class="cz on" role="button" tabindex="0">6:0</span> → control unit / rs1 <span class="cz on" role="button" tabindex="0">19:15</span> → Read register 1 [Ch4 p.21, 24–25]</li><li>rs2 <span class="cz on" role="button" tabindex="0">24:20</span> → Read register 2 / rd <span class="cz on" role="button" tabindex="0">11:7</span> → Write register [Ch4 p.21, 24]</li><li>[31:0] → <span class="cz on" role="button" tabindex="0">ImmGen</span> / [30]·[14:12] → <span class="cz on" role="button" tabindex="0">ALU control</span> [Ch4 p.24]</li><li>rs1 = R형·branch 첫 operand, load·store <span class="cz on" role="button" tabindex="0">base register</span> / rs2 = store에서 <span class="cz on" role="button" tabindex="0">메모리로 복사될</span> 값 / rd = R형·<span class="cz on" role="button" tabindex="0">load</span>의 destination [Ch4 p.21]</li><li>레지스터 번호 세 선(rs1·rs2·rd)은 명령어 비트에 <span class="cz on" role="button" tabindex="0">고정 연결</span> → lw의 [24:20], sw·beq의 [11:7]엔 즉시값 조각이 실리지만 <span class="cz on" role="button" tabindex="0">ALUSrc·RegWrite</span> 때문에 안 쓰임 [Ch4 p.24, 27]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>19·24·11 = 「일구 이사 십일」: rs1 [19:15], rs2 [24:20], rd [11:7]. opcode는 맨 오른쪽 7비트</p></div>
+  <div class="nstep"><p class="nlab"><span>3</span> 풀이 예</p>
+    <p class="sub">푸는 순서</p><ol><li>① 16진 한 자리를 4비트로 → 32비트</li><li>② 오른쪽 7비트 opcode로 형식: <span class="cz on" role="button" tabindex="0">0110011 R형</span>, 0000011 lw, 0100011 sw, 1100011 beq</li><li>③ [19:15] → Read register 1, [24:20] → Read register 2, [11:7] → Write register. 5비트씩 10진</li><li>④ 선에는 값이 아닌 <span class="cz on" role="button" tabindex="0">번호</span>가 실린다. 쓸지 말지는 control signal이 정함</li></ol>
+    <div class="nex"><p class="exq">lw x14, 20(x10) = 0x01452703. Read register 1·2, Write register 선의 번호, ImmGen 출력, x10 = 0x2000일 때 data memory 주소는?</p><ol><li>① 0000 0001 0100 0101 0010 0111 0000 0011</li><li>② 오른쪽 7비트 0000011 → lw(I형): imm 000000010100 · rs1 01010 · funct3 010 · rd 01110</li><li>③ [19:15] = 01010<sub>2</sub> = 10 → Read register 1 = 10</li><li>④ [24:20] = 10100<sub>2</sub> = 20(imm 아래 5비트) → Read register 2 = 20, ALUSrc = 1이라 안 쓰임</li><li>⑤ [11:7] = 01110<sub>2</sub> = 14 → Write register = 14</li><li>⑥ ImmGen = 000000010100<sub>2</sub> = 20, 주소 = 0x2000 + 0x14 = 0x2014</li></ol><p class="exa">답: <b>10, 20, 14, ImmGen 20, 주소 0x2014</b></p></div>
+  </div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="example"><p class="label">빈칸 풀이 · 노란 칸을 먼저 떠올리고 눌러 확인</p><p>lw x9, 44(x21) = 0x02CAA483. Read register 1·2, Write register 선의 번호, x21 = 0x1000일 때 data memory 주소는?</p><ol><li>① <span class="cz" role="button" tabindex="0">0000 0010 1100 1010 1010 0100 1000 0011</span></li><li>② 오른쪽 7비트 0000011 → <span class="cz" role="button" tabindex="0">lw(I형)</span></li><li>③ [19:15] = 10101<sub>2</sub> = <span class="cz" role="button" tabindex="0">21</span> → Read register 1</li><li>④ [24:20] = 01100<sub>2</sub> = <span class="cz" role="button" tabindex="0">12</span> → Read register 2(imm 조각, 안 쓰임)</li><li>⑤ [11:7] = 01001<sub>2</sub> = <span class="cz" role="button" tabindex="0">9</span> → Write register</li><li>⑥ <span class="cz" role="button" tabindex="0">ImmGen = 000000101100<sub>2</sub> = 44 = 0x2C, 주소 = 0x1000 + 0x2C = 0x102C</span></li></ol><details><summary>답 보기</summary><div class="ans"><p><b>21, 12, 9, 주소 0x102C</b></p></div></details></div>
+    <div class="check"><p class="label">떠올리기 카드 7장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>rs1, rs2, rd, opcode의 비트 범위는?</p><details><summary>답 보기</summary><div class="ans"><p><b>rs1 [19:15], rs2 [24:20], rd [11:7], opcode [6:0]</b></p><p>모든 형식에서 같은 자리라 해독 전에 port에 바로 연결 [Ch2 p.24] [Ch4 p.21]</p></div></details></li>
+      <li><p>ALU control로 가는 명령어 비트는?</p><details><summary>답 보기</summary><div class="ans"><p><b>[30]과 [14:12]</b></p><p>funct3 전체 + funct7 중 add/sub를 가르는 30번 비트 하나 [Ch4 p.24]</p></div></details></li>
+      <li><p>슬라이드 예 lw x1, offset(x2) 실행 시 Read register 1과 Write register 선의 번호는?</p><details><summary>답 보기</summary><div class="ans"><p><b>2, 1</b></p><p>rs1 = base x2, rd = x1. 주소 = x2 + offset, 쓰는 값 = Mem[x2 + offset] [Ch4 p.27]</p></div></details></li>
+      <li><p>0x41498933 실행 시 Read register 1, Read register 2, Write register 번호와 명령어는?</p><details><summary>답 보기</summary><div class="ans"><p><b>19, 20, 18. sub x18, x19, x20</b></p><p>opcode 0110011 R형, funct7 0100000·funct3 000 → sub. [19:15] 10011, [24:20] 10100, [11:7] 10010</p></div></details></li>
+      <li><p>0x005261B3의 세 선 번호와 명령어는?</p><details><summary>답 보기</summary><div class="ans"><p><b>4, 5, 3. or x3, x4, x5</b></p><p>R형, funct7 0000000·funct3 110 → or. [19:15] 00100, [24:20] 00101, [11:7] 00011</p></div></details></li>
+      <li><p>sw x7, 8(x3) = 0x0071A423. Write register 선의 번호와 그 값이 문제없는 이유는?</p><details><summary>답 보기</summary><div class="ans"><p><b>8. RegWrite = 0이라 쓰지 않는다</b></p><p>[11:7] = 01000 = imm[4:0]. 전선은 고정이라 실리지만 sw는 레지스터에 쓰지 않음</p></div></details></li>
+      <li><p>store에서 rs2의 역할은?</p><details><summary>답 보기</summary><div class="ans"><p><b>메모리로 복사될(저장할) 값의 레지스터</b></p><p>rs1은 base register [Ch4 p.21]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-5" data-ch="f40" data-title="control signal 7개의 뜻">
+  <p class="eyebrow">Ch4 · 5 <span class="pages">약 7분</span></p>
+  <h2>control signal 7개의 뜻</h2>
+  <p class="goal">control signal 뜻. 기출 21-2·26-1 control line</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: main control unit(주 제어 장치)은 opcode를 보고 0/1 control signal 7개를 내보내, datapath의 스위치(쓰기·읽기 켜고 끄기)와 MUX 갈림길을 정한다. [Ch4 p.25]</p>
+    <p><b>일을 시키는 스위치</b> 셋: RegWrite = 1이면 Write register(rd)에 Write data 값을 기록한다. MemRead = 1이면 data memory가 Address의 내용을 Read data로 내보내고, MemWrite = 1이면 Address의 내용을 Write data 값으로 바꾼다. 셋 다 0이면 아무 일도 하지 않는다(None). 슬라이드 표의 말로 0 = deasserted(꺼짐), 1 = asserted(켜짐)다. [Ch4 p.25]</p>
+    <p><b>MUX 선택 신호</b> 둘: ALUSrc는 ALU 둘째 입력을 고른다(0 = Read data 2, 즉 레지스터 값 / 1 = 명령어의 12비트를 sign-extend한 값). MemtoReg는 레지스터에 쓸 값을 고른다(0 = ALU 결과 / 1 = data memory의 Read data). 이름을 풀면 ALUSrc = ALU의 source(출처), MemtoReg = Memory to Register라서 1이면 메모리 값이 레지스터로 간다. [Ch4 p.25]</p>
+    <p><b>다음 PC</b>: Branch = 1이면 지금 명령어가 branch(beq)라는 뜻이다. PCSrc는 다음 PC를 고르는 MUX 신호다(0 = PC + 4를 만드는 adder 출력 / 1 = branch target을 만드는 adder 출력). PCSrc는 main control unit이 직접 내지 않고, 바깥 AND gate가 Branch와 ALU의 Zero를 받아 만든다(PCSrc 덩어리에서 자세히). [Ch4 p.25]</p>
+    <p><b>ALUOp</b>(2비트)는 main control unit이 ALU control에 주는 힌트다(00 덧셈, 01 뺄셈, 10 funct를 보고 정함). ALU에 실제로 들어가는 4비트 <b>ALU control input</b>은 따로 있는 작은 control unit(그림의 ALU control 타원)이 ALUOp와 funct를 보고 만든다. 이렇게 main control → ALUOp → ALU control로 나누는 것을 <b>multi-level decoding</b>(다단 디코딩)이라 한다. 그래서 ALUOp(2비트, main control unit 출력)와 ALU control input(4비트, ALU control 출력)은 다른 것이다. [Ch4 p.19]</p>
+    <p>main control unit 출력은 그림 위에서부터 Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite, 모두 7개다. 묶어 외우기: 레지스터 쪽 2(RegWrite, ALUSrc), 메모리 쪽 3(MemRead, MemWrite, MemtoReg), branch·ALU 2(Branch, ALUOp). PCSrc는 이 7개에 들지 않는다. [Ch4 p.25–28]</p>
+    <p>예 <code>lw x1, offset(x2)</code>에 대입(슬라이드 p.27): 메모리에서 읽은 Mem[x2 + offset]을 x1에 쓰니 RegWrite = 1, MemRead = 1, MemtoReg = 1(쓸 값 = 메모리 값). 주소 = x2 + offset이라 ALU 둘째 입력은 즉시값 → ALUSrc = 1. branch가 아니니 Branch = 0이고 다음 PC = PC + 4. 신호마다 「이 명령어가 그 일을 하나?」를 물으면 값이 나온다. [Ch4 p.27]</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>RegWrite = 1 → <span class="cz on" role="button" tabindex="0">Write register에 Write data 기록</span> / MemRead·MemWrite = 1 → data memory <span class="cz on" role="button" tabindex="0">읽기·쓰기</span> [Ch4 p.25]</li><li>ALUSrc: 0 = Read data 2, 1 = <span class="cz on" role="button" tabindex="0">sign-extend한 12비트 즉시값</span> [Ch4 p.25]</li><li>MemtoReg: 0 = <span class="cz on" role="button" tabindex="0">ALU 결과</span>, 1 = <span class="cz on" role="button" tabindex="0">data memory Read data</span> [Ch4 p.25]</li><li>Branch = 1 → branch 명령어 / PCSrc: 0 = PC + 4, 1 = <span class="cz on" role="button" tabindex="0">branch target address</span> [Ch4 p.25]</li><li>ALUOp(2비트) = main control → <span class="cz on" role="button" tabindex="0">ALU control</span>에 주는 힌트 [Ch4 p.19]</li><li>main control unit 출력선(그림 위부터): Branch, MemRead, <span class="cz on" role="button" tabindex="0">MemtoReg</span>, ALUOp, MemWrite, <span class="cz on" role="button" tabindex="0">ALUSrc</span>, RegWrite / control unit 출력이 아닌 <span class="cz on" role="button" tabindex="0">PCSrc</span>는 바깥 AND gate [Ch4 p.25–28]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>7개 = 레지스터 쪽 2(RegWrite, ALUSrc) + 메모리 쪽 3(MemRead, MemWrite, MemtoReg) + branch·ALU 2(Branch, ALUOp). PCSrc는 따로 AND gate가 만든다</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 5장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>main control unit 출력 7개 중 빠진 것: RegWrite, ALUSrc, MemRead, MemWrite, Branch, ALUOp</p><details><summary>답 보기</summary><div class="ans"><p><b>MemtoReg</b></p><p>레지스터 Write data를 ALU 결과/메모리 중에서 고르는 MUX 신호 [Ch4 p.25]</p></div></details></li>
+      <li><p>ALUSrc = 1의 뜻은?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALU 둘째 입력 = sign-extend한 12비트 즉시값</b></p><p>0이면 Read data 2(레지스터) [Ch4 p.25]</p></div></details></li>
+      <li><p>MemtoReg = 1의 뜻은?</p><details><summary>답 보기</summary><div class="ans"><p><b>레지스터 Write data = data memory Read data</b></p><p>0이면 ALU 결과. lw만 1 [Ch4 p.25]</p></div></details></li>
+      <li><p>PCSrc = 0, 1일 때 다음 PC는?</p><details><summary>답 보기</summary><div class="ans"><p><b>0: PC + 4, 1: branch target address</b></p><p>[Ch4 p.25]</p></div></details></li>
+      <li><p>ALUOp(2비트)와 ALU control input(4비트)은 각각 누가 내나?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALUOp = main control unit, ALU control input = ALU control(작은 control unit)</b></p><p>multi-level decoding: main control → ALUOp → ALU control [Ch4 p.19]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-6" data-ch="f40" data-title="명령어별 control signal 0/1/X 표">
+  <p class="eyebrow">Ch4 · 6 <span class="pages">약 9분</span></p>
+  <h2>명령어별 control signal 0/1/X 표</h2>
+  <p class="goal">기출 21-2: ld, sd, beq, add의 0/1/X 표 (ld = lw, sd = sw)</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: 네 종류 명령어(R형, lw, sw, beq)마다 control signal 7개의 값이 정해져 있고, 값은 「그 명령어가 하는 일」에서 하나씩 끌어낼 수 있다. [Ch4 p.25]</p>
+    <p>먼저 하는 일을 식으로 쓴다: R형 rd ← rs1 연산 rs2, lw rd ← 메모리[rs1 + imm], sw 메모리[rs1 + imm] ← rs2, beq rs1 = rs2면 branch. 그다음 차례로 묻는다. ① 식의 왼쪽이 rd인가(레지스터에 쓰나)? 쓰면 RegWrite = 1. ② 쓴다면 그 값이 메모리 값인가? 메모리면 MemtoReg = 1, ALU 결과면 0. ③ 메모리를 읽나(MemRead), 쓰나(MemWrite)? ④ ALU 둘째 입력이 즉시값인가(ALUSrc)? ⑤ branch인가(Branch)? ⑥ ALU가 할 일: 주소 덧셈 00, 비교 뺄셈 01, funct로 정함 10(ALUOp).</p>
+    <p>예 sw(메모리[rs1 + imm] ← rs2): ① 왼쪽이 메모리라 RegWrite = 0. ② 레지스터에 안 쓰니 쓸 값을 고르는 MemtoReg는 무엇을 골라도 상관없다 → X. ③ 메모리에 쓰기만 → MemRead = 0, MemWrite = 1. ④ 주소 = base + 즉시값 → ALUSrc = 1. ⑤ Branch = 0. ⑥ 주소 덧셈 → ALUOp = 00. 열 순서 ALUSrc · MemtoReg · RegWrite · MemRead · MemWrite · Branch · ALUOp로 쓰면 1 X 0 0 1 0 00.</p>
+    <p>같은 방법으로: R형(레지스터끼리 계산해 ALU 결과를 rd에) = 0 0 1 0 0 0 10. lw(주소 계산 후 메모리 값을 rd에) = 1 1 1 1 0 0 00. beq(두 레지스터를 빼서 비교, 아무것도 쓰지 않음) = 0 X 0 0 0 1 01. beq에도 offset이 있지만 offset은 branch adder로 가고 ALU는 두 레지스터를 빼므로 ALUSrc = 0이다. 거꾸로 신호에서 명령어를 찾을 때: RegWrite = 1은 R형·lw뿐이고, 그중 ALUSrc = 1은 lw다. [Ch4 p.25]</p>
+    <p><b>X(don't care)</b> = 0이든 1이든 실행 결과가 같다는 뜻이다(0과 같은 뜻이 아니다). X가 될 수 있는 것은 MUX 선택 신호뿐이고, 그 MUX의 출력을 아무도 쓰지 않을 때뿐이다. MUX는 고르기만 하고 아무것도 바꾸지 않기 때문이다. MemtoReg MUX의 출력은 레지스터 Write data로만 가므로 RegWrite = 0인 sw·beq에서 X다. ALUSrc MUX의 출력은 ALU로 가는데 ALU 결과는 네 명령어 모두 쓰므로(R형 결과, lw·sw 주소, beq 비교) ALUSrc는 X가 될 수 없다.</p>
+    <p>반대로 RegWrite·MemWrite·MemRead·Branch는 레지스터·메모리·PC에 일을 시키는 스위치라 X로 두면 안 된다. 예: sw의 RegWrite가 1이 되면 [11:7](즉시값 조각)을 번호로 하는 레지스터가 덮어써진다. MemWrite가 잘못 1이면 메모리 값이 망가지고, Branch가 잘못 1이면 엉뚱하게 branch한다. MemRead는 불필요한 메모리 읽기를 막으려고 0으로 둔다(슬라이드 외 보충).</p>
+    <p>주의: 기출의 <b>ld·sd</b>는 64비트판 이름(load·store doubleword)이고 신호 값은 lw·sw와 같다(슬라이드 외 보충). 슬라이드 표는 ALUOp를 ALUOp1 · ALUOp0 두 열로 나눠 쓴다. 문제마다 열 순서가 다를 수 있으니(예: control unit 출력 순서 Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite) 값은 외운 줄을 그대로 베끼지 말고 신호 이름별로 옮겨 적는다. [Ch4 p.25]</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>control signal 표 열 순서: <span class="cz on" role="button" tabindex="0">ALUSrc · MemtoReg · RegWrite</span> · MemRead · MemWrite · Branch · ALUOp1 · ALUOp0 [Ch4 p.25]</li><li>(ALUSrc·MemtoReg·RegWrite·MemRead·MemWrite·Branch·ALUOp) R형: <span class="cz on" role="button" tabindex="0">0 0 1 0 0 0 10</span><br>lw(ld): <span class="cz on" role="button" tabindex="0">1 1 1 1 0 0 00</span> [Ch4 p.25]</li><li>(ALUSrc·MemtoReg·RegWrite·MemRead·MemWrite·Branch·ALUOp) sw(sd): <span class="cz on" role="button" tabindex="0">1 X 0 0 1 0 00</span><br>beq: <span class="cz on" role="button" tabindex="0">0 X 0 0 0 1 01</span> [Ch4 p.25]</li><li>X = don't care: <span class="cz on" role="button" tabindex="0">RegWrite = 0</span>인 sw·beq의 <span class="cz on" role="button" tabindex="0">MemtoReg</span>만 X [Ch4 p.25]</li><li>X가 될 수 있는 것 = <span class="cz on" role="button" tabindex="0">MUX 선택 신호</span>뿐, 그 MUX 출력을 아무도 안 쓸 때. RegWrite·MemWrite·MemRead·Branch는 X 불가</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>푸는 순서: 레지스터에 쓰나(RegWrite) → 메모리 값인가(MemtoReg) → 메모리 읽나·쓰나 → 즉시값인가(ALUSrc) → branch인가 → ALU 할 일(00 덧셈, 01 뺄셈, 10 funct)</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 9장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>lw의 MemtoReg는?</p><details><summary>답 보기</summary><div class="ans"><p><b>1</b></p><p>메모리에서 읽은 값을 rd에 쓴다 [Ch4 p.25]</p></div></details></li>
+      <li><p>sw의 MemtoReg는?</p><details><summary>답 보기</summary><div class="ans"><p><b>X</b></p><p>RegWrite = 0이라 Write data MUX 선택이 결과에 영향 없음 [Ch4 p.25]</p></div></details></li>
+      <li><p>beq의 ALUSrc는?</p><details><summary>답 보기</summary><div class="ans"><p><b>0</b></p><p>ALU는 두 레지스터를 뺀다. offset은 branch adder로 간다</p></div></details></li>
+      <li><p>sw의 ALUSrc와 MemWrite는?</p><details><summary>답 보기</summary><div class="ans"><p><b>1, 1</b></p><p>주소 = base + 즉시값, 메모리에 쓴다</p></div></details></li>
+      <li><p>R형(add)의 RegWrite, MemtoReg, ALUSrc는?</p><details><summary>답 보기</summary><div class="ans"><p><b>1, 0, 0</b></p><p>ALU 결과를 rd에 쓰고, 두 레지스터끼리 계산 [Ch4 p.25–26]</p></div></details></li>
+      <li><p>ld의 MemRead와 RegWrite는?</p><details><summary>답 보기</summary><div class="ans"><p><b>1, 1</b></p><p>ld = lw(64비트판 이름), 신호 값이 같다. 슬라이드 외 보충</p></div></details></li>
+      <li><p>beq의 RegWrite, MemtoReg, Branch, ALUOp는?</p><details><summary>답 보기</summary><div class="ans"><p><b>0, X, 1, 01</b></p><p>레지스터에 안 쓰니 MemtoReg = X, 비교는 뺄셈 01 [Ch4 p.25]</p></div></details></li>
+      <li><p>Branch = 0, MemWrite = 0, RegWrite = 1, ALUSrc = 1인 명령어와 그 MemtoReg는?</p><details><summary>답 보기</summary><div class="ans"><p><b>lw, 1</b></p><p>RegWrite = 1은 R형·lw, ALUSrc = 1이면 lw</p></div></details></li>
+      <li><p>O/X: sw의 RegWrite는 결과에 영향이 없으므로 X로 둬도 된다.</p><details><summary>답 보기</summary><div class="ans"><p><b>X</b></p><p>1이 되면 [11:7] 번호의 레지스터가 덮어써진다. X는 MemtoReg만</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-7" data-ch="f40" data-title="PCSrc = Branch AND Zero">
+  <p class="eyebrow">Ch4 · 7 <span class="pages">약 5분</span></p>
+  <h2>PCSrc = Branch AND Zero</h2>
+  <p class="goal">PCSrc만 opcode로 정할 수 없음. 빈칸 단골</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: 다음 PC를 branch target으로 바꾸는 신호 PCSrc는 Branch AND Zero로 만들고, control signal 중 유일하게 opcode만으로 정할 수 없다(The PCSrc control line is the exception). [Ch4 p.25]</p>
+    <p><b>Zero</b>는 ALU 출력으로, ALU 결과가 0이면 1이다. ALU는 모든 명령어에서 계산하므로 Zero도 언제나 나온다. add의 결과가 우연히 0이어도 Zero = 1이다. beq에서는 ALU가 rs1 − rs2를 계산하므로 Zero = 1 ⇔ 두 레지스터 값이 같음이다(⇔ = 「왼쪽이 맞으면 오른쪽도 맞고, 오른쪽이 맞으면 왼쪽도 맞다」. 그래서 값이 다르면 Zero = 0이다). [Ch4 p.12, 15]</p>
+    <p>그래서 Zero만 보고 branch하면 안 된다. control unit이 opcode를 보고 beq일 때만 Branch = 1을 내고, <b>AND gate</b>(두 입력이 모두 1일 때만 1을 내는 회로)가 Branch와 Zero를 받아 PCSrc를 만든다. PCSrc = 1이면 다음 PC = branch target address, 0이면 PC + 4다. [Ch4 p.25, 28]</p>
+    <p>PCSrc가 특별한 이유: 다른 신호는 명령어의 opcode·funct 칸만 알면 미리 정해진다(based solely on the opcode and funct fields). 하지만 Zero는 실행 중에 레지스터에 든 값을 실제로 빼 봐야 알 수 있어서, opcode만 보는 control unit은 PCSrc를 미리 정할 수 없다. beq라도 Zero가 0이면 PCSrc = 0이다. [Ch4 p.25]</p>
+    <p>예 1 <code>beq x1, x2, offset</code>, x1 = 5, x2 = 7: ALU 5 − 7 = −2 ≠ 0 → Zero = 0, PCSrc = 1 AND 0 = 0 → 다음 PC = PC + 4(branch 안 함). 예 2 <code>add x5, x6, x7</code>, x6 = 4, x7 = −4: ALU 결과 0 → Zero = 1이지만 add라 Branch = 0, PCSrc = 0 AND 1 = 0 → PC + 4.</p>
+    <p>비유: control unit은 opcode를 보고 스위치를 한 번에 정하는 조작판이다. 안 맞는 점: PCSrc 스위치 하나만은 조작판만으로 못 정하고 계산 결과(Zero)를 봐야 한다.</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>PCSrc = <span class="cz on" role="button" tabindex="0">Branch</span> AND <span class="cz on" role="button" tabindex="0">Zero</span> [Ch4 p.25]</li><li>Zero = ALU 결과가 <span class="cz on" role="button" tabindex="0">0</span>이면 1. 모든 명령어에서 나온다 [Ch4 p.12]</li><li>beq: ALU가 <span class="cz on" role="button" tabindex="0">rs1 − rs2</span> → Zero = 1 ⇔ 두 값이 같음 [Ch4 p.15]</li><li>PCSrc는 <span class="cz on" role="button" tabindex="0">opcode만으로</span> 정할 수 없는 유일한 control signal(Zero는 실행 중에 정해짐) [Ch4 p.25]</li></ul></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 4장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>빈칸: PCSrc = (　) AND (　)</p><details><summary>답 보기</summary><div class="ans"><p><b>Branch, Zero</b></p><p>beq이고 ALU 결과가 0일 때만 branch [Ch4 p.25]</p></div></details></li>
+      <li><p>PCSrc가 opcode만으로 정해지지 않는 이유는?</p><details><summary>답 보기</summary><div class="ans"><p><b>Zero가 실행 중 레지스터 값을 빼 봐야 정해져서</b></p><p>다른 신호는 opcode·funct만 알면 정해진다 [Ch4 p.25]</p></div></details></li>
+      <li><p>add x5, x6, x7에서 x6 = 9, x7 = −9. Zero와 PCSrc는?</p><details><summary>답 보기</summary><div class="ans"><p><b>Zero = 1, PCSrc = 0</b></p><p>결과 0이라 Zero = 1이지만 Branch = 0, 0 AND 1 = 0 → PC + 4</p></div></details></li>
+      <li><p>beq x1, x2, offset에서 x1 = 5, x2 = 7. Zero와 다음 PC는?</p><details><summary>답 보기</summary><div class="ans"><p><b>Zero = 0, PC + 4</b></p><p>5 − 7 = −2 ≠ 0 → PCSrc = 1 AND 0 = 0</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-8" data-ch="f40" data-title="ALUOp + funct → ALU control 4비트">
+  <p class="eyebrow">Ch4 · 8 <span class="pages">약 7분</span></p>
+  <h2>ALUOp + funct → ALU control 4비트</h2>
+  <p class="goal">ALU control truth table 채우기</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: ALU에 들어가는 4비트 ALU control input은 작은 control unit(ALU control)이 ALUOp(2비트)와 funct7·funct3을 보고 만든다. [Ch4 p.19]</p>
+    <p>ALU control lines 4비트 값은 정해진 약속이라 그대로 외운다: 0000 = AND, 0001 = OR, 0010 = add, 0110 = subtract. 외우는 고리: 끝 두 자리가 00 AND, 01 OR, 10 add이고, subtract만 add 0010 앞에 1이 붙은 0110이다. [Ch4 p.18]</p>
+    <p>main control unit은 명령어 종류만 보고 ALUOp를 낸다. lw·sw는 주소를 더해야 하니 00(무조건 add), beq는 두 레지스터를 빼서 비교하니 01(무조건 subtract), R형은 add·sub·and·or 중 무엇인지 funct를 봐야 하니 10. ALUOp 두 비트는 왼쪽이 ALUOp1, 오른쪽이 ALUOp0이다. [Ch4 p.18–19]</p>
+    <p>ALU control이 값을 정하는 법: ALUOp가 00이면 funct는 보지 않고 0010, 01이면 0110. ALUOp가 10일 때만 funct7·funct3이 둘 다 맞는 줄을 찾는다: add 0000000·000 → 0010, sub 0100000·000 → 0110, and 0000000·111 → 0000, or 0000000·110 → 0001. funct7이 0100000인 것은 sub뿐이다. 예: lw는 ALUOp 00 → funct와 상관없이 0010. 예: sub는 ALUOp 10 → funct7 0100000·funct3 000 줄 → 0110. [Ch4 p.19]</p>
+    <p><b>multi-level decoding</b>(다단 디코딩) = control을 main control → ALUOp → ALU control의 두 단계로 나누는 것이다. main control unit은 opcode 7비트만 보면 되고 funct 10비트까지 볼 필요가 없어서 <b>main control unit이 작아진다</b>(reduce the main control unit size). 작은 control unit 여러 개로 나누면 control unit의 latency(지연)도 줄 수 있다. [Ch4 p.19]</p>
+    <p>ALU control의 입력은 ALUOp 2 + funct7 7 + funct3 3 = 12비트다. 입력 조합마다 출력을 적은 <b>truth table</b>(진리표)을 다 쓰면 2<sup>12</sup> = 4096행이다. 실제로 나오는 조합은 몇 개뿐이라, 상관없는 입력 열을 <b>don't care(X)</b>로 적어 표를 작게 줄인다. 이 표의 X는 「출력이 그 입력에 달려 있지 않다」는 뜻으로, control signal 표의 X(출력 신호가 0이든 1이든 결과가 같다)와 가리키는 쪽이 다르다. 표를 만든 뒤에는 최적화해서 gate로 바꾼다. [Ch4 p.20]</p>
+    <p>주의: 4096은 2<sup>4</sup>가 아니라 입력 12비트의 2<sup>12</sup>다. ALUOp(2비트)와 ALU control input(4비트)을 섞지 말 것.</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>ALUOp: <span class="cz on" role="button" tabindex="0">00</span> = add(lw·sw), <span class="cz on" role="button" tabindex="0">01</span> = subtract(beq), <span class="cz on" role="button" tabindex="0">10</span> = funct로 정함(R형) [Ch4 p.19]</li><li>ALU control: <span class="cz on" role="button" tabindex="0">0000</span> AND, <span class="cz on" role="button" tabindex="0">0001</span> OR, <span class="cz on" role="button" tabindex="0">0010</span> add, 0110 subtract [Ch4 p.18]</li><li>R형: add 0000000·000, <span class="cz on" role="button" tabindex="0">sub 0100000·000</span>, and 0000000·<span class="cz on" role="button" tabindex="0">111</span>, or 0000000·<span class="cz on" role="button" tabindex="0">110</span> (funct7·funct3) [Ch4 p.19–20]</li><li>multi-level decoding: main control → ALUOp → ALU control → main control unit이 <span class="cz on" role="button" tabindex="0">작아지고</span> latency 감소 [Ch4 p.19]</li><li>ALU control truth table 입력 = ALUOp 2 + funct7 7 + funct3 3 = <span class="cz on" role="button" tabindex="0">12</span>비트 → 2<sup>12</sup> = <span class="cz on" role="button" tabindex="0">4096</span> 조합, <span class="cz on" role="button" tabindex="0">don't care</span>로 압축 [Ch4 p.20]</li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>ALU control 끝 두 자리: 00 AND, 01 OR, 10 add. subtract만 앞에 1 붙은 0110</p></div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="check"><p class="label">떠올리기 카드 5장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>lw·sw의 ALUOp와 ALU control input은?</p><details><summary>답 보기</summary><div class="ans"><p><b>00, 0010(add)</b></p><p>주소 계산은 늘 덧셈. funct를 보지 않는다(XXXXXXX) [Ch4 p.19]</p></div></details></li>
+      <li><p>beq의 ALUOp와 ALU control input은?</p><details><summary>답 보기</summary><div class="ans"><p><b>01, 0110(subtract)</b></p><p>두 레지스터를 빼서 같은지 검사 [Ch4 p.19]</p></div></details></li>
+      <li><p>ALUOp 10, funct7 0000000, funct3 111이면 ALU control input은?</p><details><summary>답 보기</summary><div class="ans"><p><b>0000(AND)</b></p><p>and 줄 [Ch4 p.19–20]</p></div></details></li>
+      <li><p>ALUOp 10, funct7 0100000, funct3 000이면 ALU control input은?</p><details><summary>답 보기</summary><div class="ans"><p><b>0110(subtract)</b></p><p>funct7이 다른 R형은 sub뿐 [Ch4 p.19]</p></div></details></li>
+      <li><p>ALU control 입력은 몇 비트이고 조합은 몇 개인가?</p><details><summary>답 보기</summary><div class="ans"><p><b>12비트(ALUOp 2 + funct7 7 + funct3 3), 4096개</b></p><p>don't care로 압축 [Ch4 p.20]</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="lesson nchunk" id="f40-9" data-ch="f40" data-title="single-cycle의 한계와 clock period">
+  <p class="eyebrow">Ch4 · 9 <span class="pages">약 10분</span></p>
+  <h2>single-cycle의 한계와 clock period</h2>
+  <p class="goal">「single-cycle을 안 쓰는 이유」 서술 단골, longest path·주기 계산</p>
+  <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
+  <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
+    <p><b>한 줄 요약</b>: single-cycle은 동작은 맞지만, 모든 명령어가 가장 긴 lw에 맞춘 긴 clock cycle을 써야 해서 너무 비효율적이다(too inefficient). [Ch4 p.29]</p>
+    <p>single-cycle에서는 모든 명령어가 한 clock cycle에 끝나므로 모든 명령어의 cycle 길이가 같다(same length for every instruction). 다음 edge 전에 가장 느린 명령어까지 끝나야 하므로 <b>longest path</b>(가장 긴 경로, critical path라고도 함)가 clock cycle을 정한다. 여기서 path는 한 명령어가 차례로 지나는 장치들의 줄이다. [Ch4 p.29]</p>
+    <p>한 명령어 안의 장치는 앞 장치의 출력을 받아야 일을 시작한다(in series, 직렬). ALU는 register file이 값을 내기 전에 계산할 수 없고, register file은 instruction memory가 명령어를 내기 전에 무엇을 읽을지 모른다. 그래서 한 명령어의 시간 = 지나는 장치 delay의 합이다. PC + 4 adder와 branch adder는 ALU와 동시에 일하므로 더하지 않고, 문제에 「나머지 무시」라 하면 MUX·adder·control unit delay는 0으로 본다.</p>
+    <p>명령어별 path(control signal이 0이면 그 장치를 안 씀): lw = instruction memory → register file(읽기) → ALU → data memory → register file(쓰기)로 5개(five units in series), 가장 길다. sw = 마지막 레지스터 쓰기가 빠진 4개(RegWrite = 0). R형 = data memory가 빠진 4개. beq = data memory와 레지스터 쓰기가 둘 다 빠진 3개(instruction memory → register file → ALU). [Ch4 p.29]</p>
+    <p>예: instruction memory 300 ps, register file 읽기·쓰기 각 100 ps, ALU 200 ps, data memory 300 ps(나머지 무시). lw = 300 + 100 + 200 + 300 + 100 = 1000 ps, sw = 900 ps, R형 = 700 ps, beq = 600 ps. clock period = 가장 긴 1000 ps이고, beq는 600 ps면 끝나지만 1000 ps를 기다린다. 명령어 10<sup>6</sup>개면 CPU time = IC × CPI × clock period = 10<sup>6</sup> × 1 × 1000 × 10<sup>−12</sup> s = 10<sup>−3</sup> s = 1 ms.</p>
+    <p>명령어마다 clock period를 다르게 하는 것은 불가능하다(Not feasible). 그래서 자주 쓰는 짧은 명령어도 lw 길이를 기다리고, 이는 Ch1 설계 원칙 「Make the common case fast」(자주 생기는 경우를 빠르게)를 어긴다. 이를 개선하는 방법이 <b>pipelining</b>이다. [Ch4 p.29]</p>
+    <p>주의: single-cycle CPU time = IC × 1 × (longest path delay). CPI는 1로 최소지만 clock period가 길어서 「CPI가 1이니 가장 빠르다」는 틀린 말이다. longest path는 sw가 아니라 lw다(sw는 마지막 레지스터 쓰기가 없다).</p>
+  </div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>모든 명령어가 <span class="cz on" role="button" tabindex="0">같은 길이</span>의 clock cycle, <span class="cz on" role="button" tabindex="0">longest path</span>가 clock cycle을 정함 [Ch4 p.29]</li><li>최장 = <span class="cz on" role="button" tabindex="0">lw</span>: instruction memory → <span class="cz on" role="button" tabindex="0">register file → ALU → data memory</span> → register file(5개 직렬) [Ch4 p.29]</li><li>명령어마다 clock period를 다르게 = <span class="cz on" role="button" tabindex="0">Not feasible(불가능)</span> → <span class="cz on" role="button" tabindex="0">Make the common case fast</span> 위반 → pipelining [Ch4 p.29]</li><li>single-cycle CPU time = IC × <span class="cz on" role="button" tabindex="0">1</span> × (longest path delay). CPI는 최소지만 <span class="cz on" role="button" tabindex="0">clock period</span>가 길다 [Ch1 p.28]</li><li>lw longest path 5개 중 안 쓰는 장치: sw = 마지막 <span class="cz on" role="button" tabindex="0">레지스터 쓰기</span>, R형 = <span class="cz on" role="button" tabindex="0">data memory</span>, beq = <span class="cz on" role="button" tabindex="0">둘 다</span></li></ul></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>lw path = 「명 레 알 데 레」(instruction memory, register file, ALU, data memory, register file)</p></div>
+  <div class="nstep"><p class="nlab"><span>3</span> 풀이 예</p>
+    <p class="sub">푸는 순서</p><ol><li>① 명령어가 지나는 장치를 차례로 쓴다(lw 5개, sw 4개, R형 4개, beq 3개)</li><li>② 직렬이라 delay를 <span class="cz on" role="button" tabindex="0">더한다</span>. adder·MUX는 「나머지 무시」면 0</li><li>③ clock period = 가장 긴 합(<span class="cz on" role="button" tabindex="0">lw</span>)</li><li>④ CPU time = IC × 1 × clock period</li></ol>
+    <div class="nex"><p class="exq">instruction memory 200 ps, register file 읽기·쓰기 각 100 ps, ALU 150 ps, data memory 250 ps(나머지 무시). clock period, R형에 실제로 필요한 시간, 명령어 10<sup>9</sup>개의 CPU time은?</p><ol><li>① lw: 200 + 100 + 150 + 250 + 100 = 800 ps</li><li>② R형(data memory 없음): 200 + 100 + 150 + 100 = 550 ps</li><li>③ clock period = 가장 긴 lw = 800 ps. R형도 800 ps를 쓴다</li><li>④ CPU time = 10<sup>9</sup> × 1 × 800 × 10<sup>−12</sup> s = 0.8 s</li></ol><p class="exa">답: <b>clock period 800 ps, R형 550 ps, CPU time 0.8 s</b></p></div>
+  </div>
+  <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="example"><p class="label">빈칸 풀이 · 노란 칸을 먼저 떠올리고 눌러 확인</p><p>instruction memory 250 ps, register file 읽기·쓰기 각 150 ps, ALU 200 ps, data memory 350 ps(나머지 무시). clock period, sw에 실제로 필요한 시간, 명령어 2 × 10<sup>6</sup>개의 CPU time은?</p><ol><li>① lw: 250 + 150 + 200 + 350 + 150 = <span class="cz" role="button" tabindex="0">1100 ps</span></li><li>② sw(레지스터 쓰기 없음): <span class="cz" role="button" tabindex="0">250 + 150 + 200 + 350 = 950 ps</span></li><li>③ clock period = <span class="cz" role="button" tabindex="0">1100 ps</span></li><li>④ <span class="cz" role="button" tabindex="0">CPU time = 2 × 10<sup>6</sup> × 1 × 1100 × 10<sup>−12</sup> s = 2.2 × 10<sup>−3</sup> s = 2.2 ms</span></li></ol><details><summary>답 보기</summary><div class="ans"><p><b>clock period 1100 ps, sw 950 ps, CPU time 2.2 ms</b></p></div></details></div>
+    <div class="check"><p class="label">떠올리기 카드 4장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
+      <li><p>single-cycle에서 longest path의 명령어와 장치 순서는?</p><details><summary>답 보기</summary><div class="ans"><p><b>lw: instruction memory → register file → ALU → data memory → register file</b></p><p>sw는 마지막 레지스터 쓰기가 없어 더 짧다 [Ch4 p.29]</p></div></details></li>
+      <li><p>single-cycle이 위반하는 설계 원칙은?</p><details><summary>답 보기</summary><div class="ans"><p><b>Make the common case fast(자주 생기는 경우를 빠르게)</b></p><p>짧은 명령어도 lw 길이의 clock cycle을 기다린다 [Ch4 p.29]</p></div></details></li>
+      <li><p>O/X: single-cycle은 CPI가 1이라 가장 빠르다.</p><details><summary>답 보기</summary><div class="ans"><p><b>X</b></p><p>clock period가 가장 긴 명령어에 맞춰 길어진다 [Ch4 p.29]</p></div></details></li>
+      <li><p>instruction memory 300 ps, register file 읽기·쓰기 각 120 ps, ALU 180 ps, data memory 300 ps(나머지 무시). beq에 실제로 필요한 시간은?</p><details><summary>답 보기</summary><div class="ans"><p><b>600 ps</b></p><p>fetch + 레지스터 읽기 + ALU = 300 + 120 + 180. clock period는 lw의 1020 ps</p></div></details></li>
+    </ol></div>
+  </div>
+</section>
+<section class="lesson nchunk" id="rc-f40" data-ch="f40" data-title="되짚기 · Ch4" data-src="f40-1,f40-2,f40-3,f40-4,f40-5,f40-6,f40-7,f40-8,f40-9" data-max="12" data-final="0">
+  <p class="eyebrow">되짚기 <span class="pages">약 6분</span></p>
+  <h2>되짚기 · Ch4</h2>
+  <p class="goal">읽고 몇 시간 뒤에 한 번 더 떠올리면 시험 끝날 때까지 기억이 버팁니다. 줄마다 가린 칸을 <b>소리 내어 먼저 말하고</b> [보기] → [알았다]/[몰랐다]. 몰랐던 줄은 3장 뒤에 다시 나옵니다.</p>
+  <div class="rc"><div class="oc-top"><span class="oc-k">떠올리기</span><span class="oc-n"></span></div><div class="oc-bar"><i></i></div><div class="oc-card"></div><div class="oc-nav"></div></div>
+</section>
 <section class="lesson nchunk" id="f4a-1" data-ch="f4a" data-title="Pipelining 개요와 세탁 비유">
   <p class="eyebrow">Ch4 · 1 <span class="pages">약 9분</span></p>
   <h2>Pipelining 개요와 세탁 비유</h2>
@@ -1646,7 +1907,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="goal">숫자가 매번 새로 나와요. <b>종이나 연습장에 끝까지 풀고</b> [풀이 보기] → [맞음]/[틀림]. 같은 유형을 두 번 연속 맞히면 넘어가요.</p>
   <div class="dr fndr" data-set="all"></div>
 </section>
-<section class="lesson nchunk" id="rcF" data-ch="9" data-title="최종 회상 (시험 전날 밤 · 아침)" data-src="f4a-1,f4a-2,f4a-3,f4a-4,f4a-5,f4a-6,f4a-7,f4b-1,f4b-2,f4b-3,f4b-4,f4b-5,f4b-6,f4b-7,f4b-8,f4c-1,f4c-2,f4c-3,f4c-4,f4c-5,f4c-6,f5a-1,f5a-2,f5a-3,f5a-4,f5a-5,f5a-6,f5a-7,f5b-1,f5b-2,f5b-3,f5b-4,f5b-5,f5b-6,f5b-7,f5b-8" data-max="40" data-final="1">
+<section class="lesson nchunk" id="rcF" data-ch="9" data-title="최종 회상 (시험 전날 밤 · 아침)" data-src="f40-1,f40-2,f40-3,f40-4,f40-5,f40-6,f40-7,f40-8,f40-9,f4a-1,f4a-2,f4a-3,f4a-4,f4a-5,f4a-6,f4a-7,f4b-1,f4b-2,f4b-3,f4b-4,f4b-5,f4b-6,f4b-7,f4b-8,f4c-1,f4c-2,f4c-3,f4c-4,f4c-5,f4c-6,f5a-1,f5a-2,f5a-3,f5a-4,f5a-5,f5a-6,f5a-7,f5b-1,f5b-2,f5b-3,f5b-4,f5b-5,f5b-6,f5b-7,f5b-8" data-max="40" data-final="1">
   <p class="eyebrow">되짚기 <span class="pages">약 15분</span></p>
   <h2>최종 회상 (시험 전날 밤 · 아침)</h2>
   <p class="goal">시험 직전 마지막 떠올리기입니다. 밤사이 <b>몰랐다</b>를 누른 줄이 먼저 나오고, 나머지는 무작위로 채웁니다. 다 맞힐 때까지 반복됩니다.</p>
