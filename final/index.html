@@ -512,7 +512,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 </section>
 
 <section class="lesson nchunk" id="f00-3" data-ch="f00" data-title="ps · ns · GHz 환산과 %">
-  <p class="eyebrow">기초 0 · 3 <span class="pages">약 6분</span></p>
+  <p class="eyebrow">기초 0 · 3 <span class="pages">약 7분</span></p>
   <h2>ps · ns · GHz 환산과 %</h2>
   <p class="goal">pipeline 시간(ps), miss penalty(ns → cycles), CPI 계산에 쓰인다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -522,14 +522,15 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
     <p><b>clock rate(GHz)와 clock cycle 시간</b>: 4 GHz는 1초에 4 × 10⁹번 똑딱인다는 뜻이고, 한 번(1 cycle)은 1 ÷ 4 = <b>0.25 ns</b>다. 2 GHz면 0.5 ns, 5 GHz면 0.2 ns.</p>
     <p><b>ns를 cycles로</b>: 시간 ÷ cycle 시간. 4 GHz에서 main memory 100 ns는 100 ÷ 0.25 = <b>400 cycles</b>다(Ch5 p.46). 쉬운 방법: ns × GHz = cycles (100 × 4 = 400).</p>
     <p><b>%</b>: 2% = 0.02, 36% = 0.36, 0.5% = 0.005. 「100개 중 몇 개」다. 0.02 × 400 = 8은 「명령어 100개마다 2번 miss, 한 번에 400 cycles」를 명령어 하나당으로 나눈 값이다.</p>
+    <p><b>L1 · L2 · main memory</b>: 문제에 나오는 L1, L2는 <b>cache 단계 이름</b>이다. CPU는 먼저 가장 작고 빠른 <b>L1</b>(primary cache)에서 찾고, 없으면(miss) 그보다 크고 느린 <b>L2</b>(second-level cache)에서, 거기도 없으면 가장 느린 <b>main memory</b>에서 가져온다 [Ch5 p.45]. 속도는 L1 > L2 > main memory다. 자세한 건 E·F 묶음에서 배운다. 여기서는 「접근에 몇 ns 걸리는 곳」으로만 읽으면 된다. 슬라이드 예: L2 접근 5 ns, 4 GHz → 20 cycles [Ch5 p.46].</p>
   </div>
-  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>1 ns = <span class="cz on" role="button" tabindex="0">1000</span> ps</li><li>clock cycle 시간 = <span class="cz on" role="button" tabindex="0">1 ÷ clock rate</span> → 4 GHz = <span class="cz on" role="button" tabindex="0">0.25 ns</span></li><li>cycles = 시간(ns) × <span class="cz on" role="button" tabindex="0">GHz</span> → 100 ns, 4 GHz = <span class="cz on" role="button" tabindex="0">400 cycles</span> [Ch5 p.46]</li><li>2% = <span class="cz on" role="button" tabindex="0">0.02</span>, 0.5% = <span class="cz on" role="button" tabindex="0">0.005</span></li></ul></div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>1 ns = <span class="cz on" role="button" tabindex="0">1000</span> ps</li><li>clock cycle 시간 = <span class="cz on" role="button" tabindex="0">1 ÷ clock rate</span> → 4 GHz = <span class="cz on" role="button" tabindex="0">0.25 ns</span></li><li>cycles = 시간(ns) × <span class="cz on" role="button" tabindex="0">GHz</span> → 100 ns, 4 GHz = <span class="cz on" role="button" tabindex="0">400 cycles</span> [Ch5 p.46]</li><li>2% = <span class="cz on" role="button" tabindex="0">0.02</span>, 0.5% = <span class="cz on" role="button" tabindex="0">0.005</span></li><li>찾는 순서: <span class="cz on" role="button" tabindex="0">L1</span> → miss면 <span class="cz on" role="button" tabindex="0">L2</span> → miss면 <span class="cz on" role="button" tabindex="0">main memory</span> (뒤로 갈수록 크고 느림) [Ch5 p.45]</li></ul></div>
   <div class="nstep"><p class="nlab"><span>3</span> 풀이 예</p>
     <p class="sub">푸는 순서</p><ol><li>① GHz → cycle 시간 = 1 ÷ GHz (ns)</li><li>② ns → cycles = ns × GHz</li><li>③ %는 100으로 나눠 소수로</li></ol>
     <div class="nex"><p class="exq">2 GHz processor에서 main memory 접근 80 ns는 몇 cycles인가?</p><ol><li>① cycle 시간 = 1 ÷ 2 = 0.5 ns</li><li>② 80 ÷ 0.5 = 160 (또는 80 × 2)</li></ol><p class="exa">답: <b>160 cycles</b></p></div>
   </div>
   <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
-    <div class="example"><p class="label">빈칸 풀이 · 노란 칸을 먼저 떠올리고 눌러 확인</p><p>5 GHz에서 L2 접근 4 ns는 몇 cycles인가?</p><ol><li>① cycle 시간 = <span class="cz" role="button" tabindex="0">0.2 ns</span></li><li>② 4 × 5 = <span class="cz" role="button" tabindex="0">20 cycles</span></li></ol><details><summary>답 보기</summary><div class="ans"><p><b>20 cycles</b></p></div></details></div>
+    <div class="example"><p class="label">빈칸 풀이 · 노란 칸을 먼저 떠올리고 눌러 확인</p><p>5 GHz에서 L2(L1 다음 단계 cache) 접근 4 ns는 몇 cycles인가?</p><ol><li>① cycle 시간 = <span class="cz" role="button" tabindex="0">0.2 ns</span></li><li>② 4 × 5 = <span class="cz" role="button" tabindex="0">20 cycles</span></li></ol><details><summary>답 보기</summary><div class="ans"><p><b>20 cycles</b></p></div></details></div>
     <div class="check"><p class="label">떠올리기 카드 4장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
       <li><p>3200 ps는 몇 ns?</p><details><summary>답 보기</summary><div class="ans"><p><b>3.2 ns</b></p><p>1 ns = 1000 ps</p></div></details></li>
       <li><p>4 GHz의 clock cycle 시간은?</p><details><summary>답 보기</summary><div class="ans"><p><b>0.25 ns</b></p><p>1 ÷ 4</p></div></details></li>
