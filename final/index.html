@@ -2496,7 +2496,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
       steps: ["① " + tk + " " + un[0] + " = 2<sup>" + lg(tk) + "</sup> × 2<sup>" + un[1] + "</sup> = 2<sup>" + te + "</sup>, " + pc + " = 2<sup>" + pe + "</sup>", "② 2<sup>" + te + "</sup> ÷ 2<sup>" + pe + "</sup> = 2<sup>" + n + "</sup> = <b>" + grp(Math.pow(2, n)) + "칸</b> (지수 빼기)", "③ 칸 번호 비트 = log₂ = <b>" + n + "</b>"] }; } });
   B.push({ id: "b-mod", name: "아래 비트 = mod", make: function () {
     var k = pick([2, 3, 4]), x = R(5, 31), m = Math.pow(2, k), b = bin(x, 5);
-    return { q: x + " mod " + m + "와 " + x + " ÷ " + m + "의 몫을 2진수 아래 비트로 구하라", a: "나머지 " + (x % m) + " (" + bin(x % m, k) + "₂), 몫 " + Math.floor(x / m),
+    return { q: x + " mod " + m + "와 " + x + " ÷ " + m + "의 몫을 2진수로 구하라 (나머지 = 아래 비트, 몫 = 위 비트)", a: "나머지 " + (x % m) + " (" + bin(x % m, k) + "₂), 몫 " + Math.floor(x / m),
       steps: ["① " + x + " = <b>" + b + "₂</b> (16·8·4·2·1 자리)", "② " + m + " = 2<sup>" + k + "</sup> → 아래 " + k + "비트를 자른다: " + b.slice(0, 5 - k) + " | " + b.slice(5 - k), "③ 아래 " + b.slice(5 - k) + "₂ = <b>" + (x % m) + "</b>(나머지), 위 " + b.slice(0, 5 - k) + "₂ = <b>" + Math.floor(x / m) + "</b>(몫)"] }; } });
   B.push({ id: "b-unit", name: "ns · GHz → cycles", make: function () {
     var g = pick([2, 4, 5]), ns = pick([4, 5, 10, 20, 50, 80, 100]);
