@@ -648,7 +648,152 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
     <p><b>한 줄 요약</b>: datapath는 PC, instruction memory, adder 둘, register file, ImmGen, ALU, data memory, MUX 셋으로 이루어지고, 시험은 그림에서 상자 이름을 지우고 묻는다. [Ch4 p.11, 17]</p>
-    <p>그림을 왼쪽부터 글로 따라가 보자. 맨 왼쪽 작은 상자 <b>PC</b>가 현재 명령어 주소를 내보내고, 바로 오른쪽 <b>instruction memory</b>가 그 주소(Read address)를 받아 32비트 명령어를 내보낸다. PC 위쪽의 작은 <b>adder</b>(가산기, 덧셈만 하는 회로, 그림에 Add)는 PC와 상수 4를 받아 PC + 4를 만든다. 명령어 하나가 4바이트라 다음 명령어 주소가 +4이기 때문이다. [Ch4 p.11]</p>
+    <figure class="diagram"><svg viewBox="0 0 1200 790" role="img" aria-label="single-cycle datapath: PC, Instruction memory, PC+4 Add, Control, Registers, ImmGen, ALUSrc MUX, ALU, ALU control, Data memory, MemtoReg MUX, branch adder, AND, PCSrc MUX">
+      <defs><marker id="fdp-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+
+      <!-- PC와 Instruction memory -->
+      <rect class="bx" x="40" y="400" width="60" height="80"/>
+      <text class="t" x="70" y="445" text-anchor="middle">PC</text>
+      <path class="ln" fill="none" d="M100,440 H140" marker-end="url(#fdp-a)"/>
+      <rect class="bx" x="140" y="380" width="150" height="140"/>
+      <text class="t" x="215" y="412" text-anchor="middle">Instruction memory</text>
+      <text class="lbl" x="146" y="444">Read address</text>
+      <text class="lbl" x="284" y="484" text-anchor="end">Instruction</text>
+
+      <!-- PC + 4 가산기 -->
+      <path class="ln" fill="none" d="M120,440 V80 H180" marker-end="url(#fdp-a)"/>
+      <path class="ln" fill="none" d="M140,120 H180" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="134" y="124" text-anchor="end">4</text>
+      <rect class="bx" x="180" y="60" width="60" height="80"/>
+      <text class="t" x="210" y="105" text-anchor="middle">Add</text>
+      <path class="ln" fill="none" d="M240,100 H1060" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="252" y="92">PC + 4</text>
+
+      <!-- PC → branch adder -->
+      <path class="ln" fill="none" d="M120,150 H850 V175 H870" marker-end="url(#fdp-a)"/>
+
+      <!-- 명령어 비트 버스 -->
+      <path class="ln" fill="none" d="M290,480 H320"/>
+      <path class="ln" fill="none" d="M320,260 V700"/>
+      <path class="ln" fill="none" d="M320,260 H390" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="326" y="254">[6:0]</text>
+      <path class="ln" fill="none" d="M320,430 H420" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="326" y="424">[19:15]</text>
+      <path class="ln" fill="none" d="M320,470 H420" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="326" y="464">[24:20]</text>
+      <path class="ln" fill="none" d="M320,520 H420" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="326" y="514">[11:7]</text>
+      <path class="ln" fill="none" d="M320,650 H445" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="330" y="644">[31:0]</text>
+      <path class="ln" fill="none" d="M320,700 H685" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="562" y="694">[30], [14:12]</text>
+
+      <!-- Control과 출력 7개(슬라이드 p.26 순서) -->
+      <ellipse class="hl" cx="450" cy="260" rx="60" ry="95"/>
+      <text class="t" x="450" y="265" text-anchor="middle">Control</text>
+      <path class="ac" fill="none" d="M497,200 H575"/>
+      <text class="lbl" x="514" y="196">Branch</text>
+      <path class="ac" fill="none" d="M504,220 H575"/>
+      <text class="lbl" x="514" y="216">MemRead</text>
+      <path class="ac" fill="none" d="M509,240 H575"/>
+      <text class="lbl" x="514" y="236">MemtoReg</text>
+      <path class="ac" fill="none" d="M510,260 H575"/>
+      <text class="lbl" x="514" y="256">ALUOp</text>
+      <path class="ac" fill="none" d="M509,280 H575"/>
+      <text class="lbl" x="514" y="276">MemWrite</text>
+      <path class="ac" fill="none" d="M504,300 H575"/>
+      <text class="lbl" x="514" y="296">ALUSrc</text>
+      <path class="ac" fill="none" d="M497,320 H575"/>
+      <text class="lbl" x="514" y="316">RegWrite</text>
+
+      <!-- Registers -->
+      <rect class="bx" x="420" y="400" width="160" height="200"/>
+      <text class="lbl" x="426" y="434">Read register 1</text>
+      <text class="lbl" x="426" y="474">Read register 2</text>
+      <text class="lbl" x="426" y="524">Write register</text>
+      <text class="lbl" x="426" y="574">Write data</text>
+      <text class="lbl" x="574" y="454" text-anchor="end">Read data 1</text>
+      <text class="lbl" x="574" y="544" text-anchor="end">Read data 2</text>
+      <text class="t" x="500" y="594" text-anchor="middle">Registers</text>
+      <path class="ac" fill="none" d="M500,375 V400" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="512" y="390">RegWrite</text>
+      <path class="ln" fill="none" d="M580,450 H700" marker-end="url(#fdp-a)"/>
+      <path class="ln" fill="none" d="M580,540 H640" marker-end="url(#fdp-a)"/>
+
+      <!-- ImmGen: 부호 확장 + 분기용 1비트 시프트(p.15) -->
+      <ellipse class="bx" cx="500" cy="650" rx="55" ry="28"/>
+      <text class="t" x="500" y="655" text-anchor="middle">ImmGen</text>
+      <path class="ln" fill="none" d="M555,650 H610 V225 H870" marker-end="url(#fdp-a)"/>
+      <path class="ln" fill="none" d="M610,580 H640" marker-end="url(#fdp-a)"/>
+
+      <!-- ALUSrc MUX: 위 0 = Read data 2, 아래 1 = ImmGen -->
+      <rect class="mx" x="640" y="520" width="24" height="80" rx="12"/>
+      <text class="lbl" x="652" y="544" text-anchor="middle">0</text>
+      <text class="lbl" x="652" y="584" text-anchor="middle">1</text>
+      <path class="ac" fill="none" d="M652,495 V520" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="652" y="488" text-anchor="middle">ALUSrc</text>
+      <path class="ln" fill="none" d="M664,560 H700" marker-end="url(#fdp-a)"/>
+
+      <!-- 저장할 데이터(Read data 2) → Data memory -->
+      <path class="ln" fill="none" d="M595,540 V615 H880" marker-end="url(#fdp-a)"/>
+
+      <!-- ALU -->
+      <polygon class="bx" points="700,430 780,470 780,570 700,610 700,540 715,520 700,500"/>
+      <text class="t" x="742" y="525" text-anchor="middle">ALU</text>
+      <text class="lbl" x="774" y="494" text-anchor="end">Zero</text>
+      <text class="lbl" x="774" y="554" text-anchor="end">ALU result</text>
+      <path class="ln" fill="none" d="M780,550 H880" marker-end="url(#fdp-a)"/>
+      <path class="ln" fill="none" d="M780,490 H800 V290 H960" marker-end="url(#fdp-a)"/>
+
+      <!-- ALU control -->
+      <ellipse class="bx" cx="740" cy="700" rx="55" ry="22"/>
+      <text class="t" x="740" y="705" text-anchor="middle">ALU control</text>
+      <path class="ln" fill="none" d="M740,678 V592" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="746" y="662">4 bits</text>
+      <path class="ac" fill="none" d="M850,700 H795" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="856" y="704">ALUOp</text>
+
+      <!-- branch adder, AND, PCSrc MUX -->
+      <rect class="bx" x="870" y="150" width="80" height="100"/>
+      <text class="t" x="896" y="205" text-anchor="middle">Add</text>
+      <text class="lbl" x="944" y="204" text-anchor="end">Sum</text>
+      <text class="lbl" x="910" y="142" text-anchor="middle">branch adder</text>
+      <path class="ln" fill="none" d="M950,200 H1020 V160 H1060" marker-end="url(#fdp-a)"/>
+      <path class="bx" d="M960,260 H980 A20,20 0 0 1 980,300 H960 Z"/>
+      <text class="lbl" x="976" y="284" text-anchor="middle">AND</text>
+      <path class="ac" fill="none" d="M918,270 H960" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="912" y="274" text-anchor="end">Branch</text>
+      <path class="ac" fill="none" d="M1000,280 H1072 V190" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="1080" y="240">PCSrc</text>
+      <rect class="mx" x="1060" y="70" width="24" height="120" rx="12"/>
+      <text class="lbl" x="1072" y="104" text-anchor="middle">0</text>
+      <text class="lbl" x="1072" y="164" text-anchor="middle">1</text>
+      <path class="ln" fill="none" d="M1084,130 H1170 V770 H20 V440 H40" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="1100" y="122">next PC</text>
+
+      <!-- Data memory -->
+      <rect class="bx" x="880" y="460" width="150" height="170"/>
+      <text class="t" x="955" y="492" text-anchor="middle">Data memory</text>
+      <text class="lbl" x="886" y="554">Address</text>
+      <text class="lbl" x="886" y="619">Write data</text>
+      <text class="lbl" x="1024" y="524" text-anchor="end">Read data</text>
+      <path class="ac" fill="none" d="M955,440 V460" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="955" y="432" text-anchor="middle">MemWrite</text>
+      <path class="ac" fill="none" d="M955,665 V630" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="955" y="681" text-anchor="middle">MemRead</text>
+
+      <!-- MemtoReg MUX: 위 1 = 메모리 Read data, 아래 0 = ALU 결과 -->
+      <path class="ln" fill="none" d="M1030,520 H1080" marker-end="url(#fdp-a)"/>
+      <path class="ln" fill="none" d="M840,550 V645 H1060 V565 H1080" marker-end="url(#fdp-a)"/>
+      <rect class="mx" x="1080" y="490" width="24" height="100" rx="12"/>
+      <text class="lbl" x="1092" y="524" text-anchor="middle">1</text>
+      <text class="lbl" x="1092" y="569" text-anchor="middle">0</text>
+      <path class="ac" fill="none" d="M1092,468 V490" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="1092" y="460" text-anchor="middle">MemtoReg</text>
+      <path class="ln" fill="none" d="M1104,540 H1140 V740 H395 V570 H420" marker-end="url(#fdp-a)"/>
+      <text class="lbl" x="900" y="732">to Registers (Write data)</text>
+    </svg><figcaption>single-cycle datapath 전체 [Ch4 p.17·p.24 기준으로 다시 그림]. 굵은 색 선 = control signal. MUX 안 숫자는 슬라이드와 같다(PCSrc 위 0·아래 1, ALUSrc 위 0·아래 1, MemtoReg 위 1·아래 0). 화면이 좁으면 그림을 옆으로 밀어 보세요.</figcaption></figure>
+    <p>위 그림을 왼쪽부터 따라가 보자. 맨 왼쪽 작은 상자 <b>PC</b>가 현재 명령어 주소를 내보내고, 바로 오른쪽 <b>instruction memory</b>가 그 주소(Read address)를 받아 32비트 명령어를 내보낸다. PC 위쪽의 작은 <b>adder</b>(가산기, 덧셈만 하는 회로, 그림에 Add)는 PC와 상수 4를 받아 PC + 4를 만든다. 명령어 하나가 4바이트라 다음 명령어 주소가 +4이기 때문이다. [Ch4 p.11]</p>
     <p>명령어 비트는 가운데 큰 사각형 <b>register file</b>(그림에 Registers)로 간다. register file = 범용 레지스터(general-purpose register) 32개를 모아 <b>register number</b>(레지스터 번호)로 읽고 쓰는 부품이고, <b>port</b>(값이 들어가고 나오는 입구·출구)는 읽기 2개, 쓰기 1개다. 입구 Read register 1·2와 Write register에는 번호(5비트)가 들어오고, 출구 Read data 1·2로 그 레지스터의 값(32비트)이 나오며, 입구 Write data로 쓸 값이 들어온다. 실제로 쓸지는 control signal RegWrite가 정한다. [Ch4 p.12]</p>
     <p>register file 아래 작은 타원 <b>ImmGen</b>(Immediate generator, 즉시값 생성기)은 명령어 전체 [31:0]을 받아 그 안의 12비트 즉시값(offset)을 32비트로 <b>sign-extend</b>(부호 확장: 부호 비트를 왼쪽에 복사해 값 유지)해 내보낸다. ALU가 32비트끼리 계산하기 때문이다. 그 오른쪽 <b>ALU</b>는 왼쪽 변 가운데가 V자로 파인 도형으로, 32비트 입력 2개와 4비트 control signal(ALU operation)을 받아 결과(ALU result)와 <b>Zero</b>(결과가 0이면 1인 1비트 출력)를 낸다. ALU 둘째 입력 앞의 MUX(ALUSrc)가 Read data 2와 ImmGen 출력 중 하나를 고른다. [Ch4 p.12–13]</p>
     <p>오른쪽 큰 상자 <b>data memory</b>는 Address 입구로 ALU result(base + offset)를 받고, Write data 입구로 Read data 2(sw가 저장할 rs2 값, ALU를 거치지 않고 바로 옴)를 받는다. 출구 Read data와 ALU result 중 하나를 MUX(MemtoReg)가 골라 register file의 Write data로 돌려보낸다. 오른쪽 위 둘째 adder는 <b>branch adder</b>(분기 주소용 가산기)로, PC + (offset &lt;&lt; 1) = <b>branch target address</b>(분기 목표 주소)를 만들고(&lt;&lt; 1은 slli 1처럼 왼쪽으로 1비트 미는 것, 곧 × 2), 맨 오른쪽 MUX(PCSrc)가 이것과 PC + 4 중 하나를 골라 다음 PC로 돌려보낸다. [Ch4 p.14–15, 24]</p>
@@ -658,6 +803,137 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>PC = 현재 명령어 <span class="cz on" role="button" tabindex="0">주소</span> / instruction memory = PC 받아 <span class="cz on" role="button" tabindex="0">32비트 명령어</span> 출력 / adder = <span class="cz on" role="button" tabindex="0">PC + 4</span> [Ch4 p.11]</li><li>register file = 레지스터 <span class="cz on" role="button" tabindex="0">32</span>개, 읽기 port <span class="cz on" role="button" tabindex="0">2</span>, 쓰기 port <span class="cz on" role="button" tabindex="0">1</span> [Ch4 p.12]</li><li>ALU = 32비트 입력 2개, <span class="cz on" role="button" tabindex="0">4비트</span> control, 결과 0이면 <span class="cz on" role="button" tabindex="0">Zero = 1</span> / ImmGen = 12비트 → 32비트 <span class="cz on" role="button" tabindex="0">sign-extend</span> [Ch4 p.12–13]</li><li>branch adder = PC + (<span class="cz on" role="button" tabindex="0">offset &lt;&lt; 1</span>), ALU와 별개 / data memory Address = <span class="cz on" role="button" tabindex="0">ALU result</span>, Write data = <span class="cz on" role="button" tabindex="0">Read data 2(rs2)</span> [Ch4 p.14–15, 24]</li><li>MUX 3개 자리: ALUSrc = <span class="cz on" role="button" tabindex="0">ALU 둘째 입력</span> 앞, MemtoReg = <span class="cz on" role="button" tabindex="0">register file Write data</span> 앞, PCSrc = <span class="cz on" role="button" tabindex="0">PC 입력</span> 앞 [Ch4 p.17, 24]</li></ul></div>
   <div class="exam"><p class="label">외우는 고리</p><p>모양이 같은 상자는 선으로 가른다: Add 둘(PC + 4 / PC + ImmGen), 타원 셋([6:0] control unit / [31:0] ImmGen / ALUOp ALU control)</p></div>
   <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
+    <div class="example"><p class="label">그림 빈칸 · 번호마다 이름을 떠올린 뒤 답 보기</p><p>①~⑭ 부품 이름, ⓐ~ⓗ control signal 이름을 떠올려 보자. 위 읽기의 그림과 같은 배치다.</p><figure class="diagram"><svg viewBox="0 0 1200 790" role="img" aria-label="부품 ①~⑭, control signal ⓐ~ⓗ를 비운 single-cycle datapath">
+      <defs><marker id="fdp-b" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+
+      <rect class="bx" x="40" y="400" width="60" height="80"/>
+      <text class="t" x="70" y="445" text-anchor="middle">①</text>
+      <path class="ln" fill="none" d="M100,440 H140" marker-end="url(#fdp-b)"/>
+      <rect class="bx" x="140" y="380" width="150" height="140"/>
+      <text class="t" x="215" y="412" text-anchor="middle">②</text>
+      <text class="lbl" x="146" y="444">Read address</text>
+      <text class="lbl" x="284" y="484" text-anchor="end">Instruction</text>
+
+      <path class="ln" fill="none" d="M120,440 V80 H180" marker-end="url(#fdp-b)"/>
+      <path class="ln" fill="none" d="M140,120 H180" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="134" y="124" text-anchor="end">4</text>
+      <polygon class="bx" points="180,60 240,78 240,122 180,140 180,109 191,100 180,91"/>
+      <text class="t" x="210" y="105" text-anchor="middle">③</text>
+      <path class="ln" fill="none" d="M240,100 H1060" marker-end="url(#fdp-b)"/>
+
+      <path class="ln" fill="none" d="M120,150 H850 V175 H870" marker-end="url(#fdp-b)"/>
+
+      <path class="ln" fill="none" d="M290,480 H320"/>
+      <path class="ln" fill="none" d="M320,260 V700"/>
+      <path class="ln" fill="none" d="M320,260 H390" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="326" y="254">[6:0]</text>
+      <path class="ln" fill="none" d="M320,430 H420" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="326" y="424">[19:15]</text>
+      <path class="ln" fill="none" d="M320,470 H420" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="326" y="464">[24:20]</text>
+      <path class="ln" fill="none" d="M320,520 H420" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="326" y="514">[11:7]</text>
+      <path class="ln" fill="none" d="M320,650 H445" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="330" y="644">[31:0]</text>
+      <path class="ln" fill="none" d="M320,700 H685" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="562" y="694">[30], [14:12]</text>
+
+      <ellipse class="hl" cx="450" cy="260" rx="60" ry="95"/>
+      <text class="t" x="450" y="265" text-anchor="middle">④</text>
+      <path class="ac" fill="none" d="M497,200 H575"/>
+      <text class="lbl" x="514" y="196">ⓐ</text>
+      <path class="ac" fill="none" d="M504,220 H575"/>
+      <text class="lbl" x="514" y="216">ⓑ</text>
+      <path class="ac" fill="none" d="M509,240 H575"/>
+      <text class="lbl" x="514" y="236">ⓒ</text>
+      <path class="ac" fill="none" d="M510,260 H575"/>
+      <text class="lbl" x="514" y="256">ⓓ</text>
+      <path class="ac" fill="none" d="M509,280 H575"/>
+      <text class="lbl" x="514" y="276">ⓔ</text>
+      <path class="ac" fill="none" d="M504,300 H575"/>
+      <text class="lbl" x="514" y="296">ⓕ</text>
+      <path class="ac" fill="none" d="M497,320 H575"/>
+      <text class="lbl" x="514" y="316">ⓖ</text>
+
+      <rect class="bx" x="420" y="400" width="160" height="200"/>
+      <text class="lbl" x="426" y="434">Read register 1</text>
+      <text class="lbl" x="426" y="474">Read register 2</text>
+      <text class="lbl" x="426" y="524">Write register</text>
+      <text class="lbl" x="426" y="574">Write data</text>
+      <text class="lbl" x="574" y="454" text-anchor="end">Read data 1</text>
+      <text class="lbl" x="574" y="544" text-anchor="end">Read data 2</text>
+      <text class="t" x="500" y="594" text-anchor="middle">⑤</text>
+      <path class="ac" fill="none" d="M500,375 V400" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="512" y="390">ⓖ</text>
+      <path class="ln" fill="none" d="M580,450 H700" marker-end="url(#fdp-b)"/>
+      <path class="ln" fill="none" d="M580,540 H640" marker-end="url(#fdp-b)"/>
+
+      <ellipse class="bx" cx="500" cy="650" rx="55" ry="28"/>
+      <text class="t" x="500" y="655" text-anchor="middle">⑥</text>
+      <path class="ln" fill="none" d="M555,650 H610 V225 H870" marker-end="url(#fdp-b)"/>
+      <path class="ln" fill="none" d="M610,580 H640" marker-end="url(#fdp-b)"/>
+
+      <rect class="mx" x="640" y="520" width="24" height="80" rx="12"/>
+      <text class="lbl" x="652" y="544" text-anchor="middle">0</text>
+      <text class="lbl" x="652" y="584" text-anchor="middle">1</text>
+      <path class="ac" fill="none" d="M652,495 V520" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="652" y="488" text-anchor="middle">ⓕ</text>
+      <text class="t" x="672" y="516">⑦</text>
+      <path class="ln" fill="none" d="M664,560 H700" marker-end="url(#fdp-b)"/>
+
+      <path class="ln" fill="none" d="M595,540 V615 H880" marker-end="url(#fdp-b)"/>
+
+      <polygon class="bx" points="700,430 780,470 780,570 700,610 700,540 715,520 700,500"/>
+      <text class="t" x="742" y="525" text-anchor="middle">⑧</text>
+      <text class="lbl" x="774" y="494" text-anchor="end">Zero</text>
+      <text class="lbl" x="774" y="554" text-anchor="end">ALU result</text>
+      <path class="ln" fill="none" d="M780,550 H880" marker-end="url(#fdp-b)"/>
+      <path class="ln" fill="none" d="M780,490 H800 V290 H960" marker-end="url(#fdp-b)"/>
+
+      <ellipse class="bx" cx="740" cy="700" rx="55" ry="22"/>
+      <text class="t" x="740" y="705" text-anchor="middle">⑨</text>
+      <path class="ln" fill="none" d="M740,678 V592" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="746" y="662">4 bits</text>
+      <path class="ac" fill="none" d="M850,700 H795" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="856" y="704">ⓓ</text>
+
+      <polygon class="bx" points="870,150 950,172 950,228 870,250 870,211 885,200 870,189"/>
+      <text class="t" x="896" y="205" text-anchor="middle">⑩</text>
+      <text class="lbl" x="944" y="204" text-anchor="end">Sum</text>
+      <path class="ln" fill="none" d="M950,200 H1020 V160 H1060" marker-end="url(#fdp-b)"/>
+      <path class="bx" d="M960,260 H980 A20,20 0 0 1 980,300 H960 Z"/>
+      <text class="t" x="977" y="285" text-anchor="middle">⑪</text>
+      <path class="ac" fill="none" d="M918,270 H960" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="912" y="274" text-anchor="end">ⓐ</text>
+      <path class="ac" fill="none" d="M1000,280 H1072 V190" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="1080" y="240">ⓗ</text>
+      <rect class="mx" x="1060" y="70" width="24" height="120" rx="12"/>
+      <text class="lbl" x="1072" y="104" text-anchor="middle">0</text>
+      <text class="lbl" x="1072" y="164" text-anchor="middle">1</text>
+      <text class="t" x="1092" y="82">⑫</text>
+      <path class="ln" fill="none" d="M1084,130 H1170 V770 H20 V440 H40" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="1100" y="122">next PC</text>
+
+      <rect class="bx" x="880" y="460" width="150" height="170"/>
+      <text class="t" x="955" y="492" text-anchor="middle">⑬</text>
+      <text class="lbl" x="886" y="554">Address</text>
+      <text class="lbl" x="886" y="619">Write data</text>
+      <text class="lbl" x="1024" y="524" text-anchor="end">Read data</text>
+      <path class="ac" fill="none" d="M955,440 V460" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="955" y="432" text-anchor="middle">ⓔ</text>
+      <path class="ac" fill="none" d="M955,665 V630" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="955" y="681" text-anchor="middle">ⓑ</text>
+
+      <path class="ln" fill="none" d="M1030,520 H1080" marker-end="url(#fdp-b)"/>
+      <path class="ln" fill="none" d="M840,550 V645 H1060 V565 H1080" marker-end="url(#fdp-b)"/>
+      <rect class="mx" x="1080" y="490" width="24" height="100" rx="12"/>
+      <text class="lbl" x="1092" y="524" text-anchor="middle">1</text>
+      <text class="lbl" x="1092" y="569" text-anchor="middle">0</text>
+      <text class="t" x="1112" y="505">⑭</text>
+      <path class="ac" fill="none" d="M1092,468 V490" marker-end="url(#fdp-b)"/>
+      <text class="lbl" x="1092" y="460" text-anchor="middle">ⓒ</text>
+      <path class="ln" fill="none" d="M1104,540 H1140 V740 H395 V570 H420" marker-end="url(#fdp-b)"/>
+    </svg></figure><details><summary>답 보기</summary><div class="ans"><ul><li>① PC ② Instruction memory ③ Add (PC + 4 adder) ④ Control (main control unit)</li><li>⑤ Registers (register file) ⑥ ImmGen ⑦ MUX (ALUSrc MUX) ⑧ ALU ⑨ ALU control</li><li>⑩ Add (branch adder) ⑪ AND gate ⑫ MUX (PCSrc MUX) ⑬ Data memory ⑭ MUX (MemtoReg MUX)</li><li>ⓐ Branch ⓑ MemRead ⓒ MemtoReg ⓓ ALUOp ⓔ MemWrite ⓕ ALUSrc ⓖ RegWrite ⓗ PCSrc</li></ul></div></details></div>
     <div class="check"><p class="label">떠올리기 카드 7장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
       <li><p>그림 빈칸: PC와 ImmGen 출력을 더하는 상자는?</p><details><summary>답 보기</summary><div class="ans"><p><b>branch adder(Add)</b></p><p>branch target address = PC + (offset &lt;&lt; 1)은 ALU가 아닌 별도 adder [Ch4 p.15]</p></div></details></li>
       <li><p>그림 빈칸: 결과가 0이면 1을 내는 출력(Zero)을 가진 상자는?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALU</b></p><p>왼쪽 변이 V자로 파인 도형. Zero는 ALU 출력 [Ch4 p.12]</p></div></details></li>
@@ -747,10 +1023,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
     <p><b>MUX 선택 신호</b> 둘: ALUSrc는 ALU 둘째 입력을 고른다(0 = Read data 2, 즉 레지스터 값 / 1 = 명령어의 12비트를 sign-extend한 값). MemtoReg는 레지스터에 쓸 값을 고른다(0 = ALU 결과 / 1 = data memory의 Read data). 이름을 풀면 ALUSrc = ALU의 source(출처), MemtoReg = Memory to Register라서 1이면 메모리 값이 레지스터로 간다. [Ch4 p.25]</p>
     <p><b>다음 PC</b>: Branch = 1이면 지금 명령어가 branch(beq)라는 뜻이다. PCSrc는 다음 PC를 고르는 MUX 신호다(0 = PC + 4를 만드는 adder 출력 / 1 = branch target을 만드는 adder 출력). PCSrc는 main control unit이 직접 내지 않고, 바깥 AND gate가 Branch와 ALU의 Zero를 받아 만든다(PCSrc 덩어리에서 자세히). [Ch4 p.25]</p>
     <p><b>ALUOp</b>(2비트)는 main control unit이 ALU control에 주는 힌트다(00 덧셈, 01 뺄셈, 10 funct를 보고 정함). ALU에 실제로 들어가는 4비트 <b>ALU control input</b>은 따로 있는 작은 control unit(그림의 ALU control 타원)이 ALUOp와 funct를 보고 만든다. 이렇게 main control → ALUOp → ALU control로 나누는 것을 <b>multi-level decoding</b>(다단 디코딩)이라 한다. 그래서 ALUOp(2비트, main control unit 출력)와 ALU control input(4비트, ALU control 출력)은 다른 것이다. [Ch4 p.19]</p>
-    <p>main control unit 출력은 그림 위에서부터 Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite, 모두 7개다. 묶어 외우기: 레지스터 쪽 2(RegWrite, ALUSrc), 메모리 쪽 3(MemRead, MemWrite, MemtoReg), branch·ALU 2(Branch, ALUOp). PCSrc는 이 7개에 들지 않는다. [Ch4 p.25–28]</p>
+    <p>main control unit 출력은 A-2 datapath 그림에서 위부터 Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite, 모두 7개다. 묶어 외우기: 레지스터 쪽 2(RegWrite, ALUSrc), 메모리 쪽 3(MemRead, MemWrite, MemtoReg), branch·ALU 2(Branch, ALUOp). PCSrc는 이 7개에 들지 않는다. [Ch4 p.25–28]</p>
     <p>예 <code>lw x1, offset(x2)</code>에 대입(슬라이드 p.27): 메모리에서 읽은 Mem[x2 + offset]을 x1에 쓰니 RegWrite = 1, MemRead = 1, MemtoReg = 1(쓸 값 = 메모리 값). 주소 = x2 + offset이라 ALU 둘째 입력은 즉시값 → ALUSrc = 1. branch가 아니니 Branch = 0이고 다음 PC = PC + 4. 신호마다 「이 명령어가 그 일을 하나?」를 물으면 값이 나온다. [Ch4 p.27]</p>
   </div>
-  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>RegWrite = 1 → <span class="cz on" role="button" tabindex="0">Write register에 Write data 기록</span> / MemRead·MemWrite = 1 → data memory <span class="cz on" role="button" tabindex="0">읽기·쓰기</span> [Ch4 p.25]</li><li>ALUSrc: 0 = Read data 2, 1 = <span class="cz on" role="button" tabindex="0">sign-extend한 12비트 즉시값</span> [Ch4 p.25]</li><li>MemtoReg: 0 = <span class="cz on" role="button" tabindex="0">ALU 결과</span>, 1 = <span class="cz on" role="button" tabindex="0">data memory Read data</span> [Ch4 p.25]</li><li>Branch = 1 → branch 명령어 / PCSrc: 0 = PC + 4, 1 = <span class="cz on" role="button" tabindex="0">branch target address</span> [Ch4 p.25]</li><li>ALUOp(2비트) = main control → <span class="cz on" role="button" tabindex="0">ALU control</span>에 주는 힌트(00 덧셈, 01 뺄셈, 10 funct로 정함) / ALU에 실제로 들어가는 4비트 <span class="cz on" role="button" tabindex="0">ALU control input</span>은 ALU control(작은 control unit)이 냄 → 이렇게 나누는 것 = <span class="cz on" role="button" tabindex="0">multi-level decoding</span> [Ch4 p.19]</li><li>main control unit 출력선(그림 위부터): Branch, MemRead, <span class="cz on" role="button" tabindex="0">MemtoReg</span>, ALUOp, MemWrite, <span class="cz on" role="button" tabindex="0">ALUSrc</span>, RegWrite / control unit 출력이 아닌 <span class="cz on" role="button" tabindex="0">PCSrc</span>는 바깥 AND gate [Ch4 p.25–28]</li><li>main control unit = <span class="cz on" role="button" tabindex="0">opcode</span>를 보고 control signal을 내는 회로. 0 = deasserted(꺼짐), 1 = <span class="cz on" role="button" tabindex="0">asserted</span>(켜짐) [Ch4 p.25]</li></ul></div>
+  <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>RegWrite = 1 → <span class="cz on" role="button" tabindex="0">Write register에 Write data 기록</span> / MemRead·MemWrite = 1 → data memory <span class="cz on" role="button" tabindex="0">읽기·쓰기</span> [Ch4 p.25]</li><li>ALUSrc: 0 = Read data 2, 1 = <span class="cz on" role="button" tabindex="0">sign-extend한 12비트 즉시값</span> [Ch4 p.25]</li><li>MemtoReg: 0 = <span class="cz on" role="button" tabindex="0">ALU 결과</span>, 1 = <span class="cz on" role="button" tabindex="0">data memory Read data</span> [Ch4 p.25]</li><li>Branch = 1 → branch 명령어 / PCSrc: 0 = PC + 4, 1 = <span class="cz on" role="button" tabindex="0">branch target address</span> [Ch4 p.25]</li><li>ALUOp(2비트) = main control → <span class="cz on" role="button" tabindex="0">ALU control</span>에 주는 힌트(00 덧셈, 01 뺄셈, 10 funct로 정함) / ALU에 실제로 들어가는 4비트 <span class="cz on" role="button" tabindex="0">ALU control input</span>은 ALU control(작은 control unit)이 냄 → 이렇게 나누는 것 = <span class="cz on" role="button" tabindex="0">multi-level decoding</span> [Ch4 p.19]</li><li>main control unit 출력선(A-2 그림 위부터): Branch, MemRead, <span class="cz on" role="button" tabindex="0">MemtoReg</span>, ALUOp, MemWrite, <span class="cz on" role="button" tabindex="0">ALUSrc</span>, RegWrite / control unit 출력이 아닌 <span class="cz on" role="button" tabindex="0">PCSrc</span>는 바깥 AND gate [Ch4 p.25–28]</li><li>main control unit = <span class="cz on" role="button" tabindex="0">opcode</span>를 보고 control signal을 내는 회로. 0 = deasserted(꺼짐), 1 = <span class="cz on" role="button" tabindex="0">asserted</span>(켜짐) [Ch4 p.25]</li></ul></div>
   <div class="exam"><p class="label">외우는 고리</p><p>7개 = 레지스터 쪽 2(RegWrite, ALUSrc) + 메모리 쪽 3(MemRead, MemWrite, MemtoReg) + branch·ALU 2(Branch, ALUOp). PCSrc는 따로 AND gate가 만든다</p></div>
   <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
     <div class="check"><p class="label">떠올리기 카드 5장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
@@ -1134,7 +1410,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 </section>
 
 <section class="lesson nchunk" id="f4b-1" data-ch="f4b" data-pri="B" data-title="◐ 5-stage pipelined datapath">
-  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 3분</span></p>
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>5-stage pipelined datapath</h2>
   <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: 5 stage 이름(약어 ↔ 하는 일), 한 clock cycle에 최대 몇 개 명령어가 실행 중인지 [Ch4 p.46]</p>
@@ -1143,7 +1419,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
     <p><b>한 줄 요약</b>: RISC-V는 명령어 실행을 IF, ID, EX, MEM, WB 다섯 <b>stage</b>(단계)로 나누는 <b>five-stage pipeline</b>이고, stage마다 다른 명령어가 들어 있어서 한 clock cycle에 최대 5개 명령어가 동시에 실행 중이다. [Ch4 p.46]</p>
     <p>부품 다시 보기(단일 사이클에서 배운 것). <b>datapath</b> = 데이터를 옮기고 계산하고 저장하는 부품과 연결선 전체. <b>PC</b>(program counter) = 지금 가져올 명령어의 주소를 담은 레지스터. <b>instruction memory</b> = 주소를 받아 32비트 명령어를 내보내는 메모리. <b>register file</b> = 레지스터 32개(x0~x31)를 번호로 읽고(2개) 쓰는(1개) 부품. <b>ImmGen</b> = 명령어 속 12비트 즉시값을 32비트로 sign-extend(부호 비트를 왼쪽에 복사해 값 유지)하는 부품. <b>ALU</b> = 덧셈·뺄셈·AND·OR를 하는 회로. <b>data memory</b> = lw가 읽고 sw가 쓰는 메모리. <b>MUX</b>(multiplexor) = 입력 여러 개 중 선택 신호대로 하나를 골라 내보내는 장치.</p>
     <p>다섯 stage가 하는 일. <b>IF</b>(Instruction fetch): PC 주소로 instruction memory에서 명령어를 가져오고 PC + 4를 계산한다. <b>ID</b>(Instruction decode / register file read): 명령어를 해독하고 register file에서 값을 읽고 ImmGen이 즉시값을 만든다. <b>EX</b>(Execute / address calculation): ALU가 계산하거나 메모리 주소를 계산한다. <b>MEM</b>(Memory access): data memory를 읽거나 쓴다. <b>WB</b>(Write back): 결과를 register file에 쓴다. 슬라이드 그림은 세로 점선으로 이 다섯 구역을 나눈다.</p>
-    <p>그림의 선은 대부분 왼쪽에서 오른쪽으로 흐른다. 예외로 오른쪽에서 왼쪽으로 돌아가는 선 두 가닥에 화살표 이름표가 붙어 있다. <b>MEM</b> 표시 = 분기 목표 주소와 PC + 4 중 고른 값이 맨 왼쪽 PC 앞 MUX로 돌아가는 선, <b>WB</b> 표시 = register file에 쓸 값이 왼쪽 register file의 Write data로 돌아가는 선이다. 이렇게 거꾸로 가는 선이 뒤따르는 명령어에 영향을 주어 hazard(파이프라인이 다음 명령어를 제때 실행하지 못하는 상황)의 원인이 된다(슬라이드 외 보충).</p>
+    <p>슬라이드 p.46 pipelined datapath 그림에서 선은 대부분 왼쪽에서 오른쪽으로 흐른다. 예외로 오른쪽에서 왼쪽으로 돌아가는 선 두 가닥에 화살표 이름표가 붙어 있다. <b>MEM</b> 표시 = 분기 목표 주소와 PC + 4 중 고른 값이 맨 왼쪽 PC 앞 MUX로 돌아가는 선, <b>WB</b> 표시 = register file에 쓸 값이 왼쪽 register file의 Write data로 돌아가는 선이다. 이렇게 거꾸로 가는 선이 뒤따르는 명령어에 영향을 주어 hazard(파이프라인이 다음 명령어를 제때 실행하지 못하는 상황)의 원인이 된다(슬라이드 외 보충).</p>
     <p>예: 명령어 5개가 연달아 들어오면 5번째 cycle(CC5)에 1번은 WB, 2번은 MEM, 3번은 EX, 4번은 ID, 5번은 IF에 있다. 다섯 stage가 모두 차서 5개가 동시에 실행 중이다.</p>
     <p>주의: 슬라이드 표현은 <b>Up to five</b>, 곧 「최대」 5개다. 처음 파이프라인을 채우는 동안이나 stall 때는 5개보다 적다.</p>
   </div>
@@ -1170,7 +1446,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
     <p><b>한 줄 요약</b>: stage 사이마다 <b>pipeline register</b>를 두어, 앞 cycle에 그 stage가 만든 정보를 붙잡아 다음 stage로 넘긴다. [Ch4 p.47]</p>
     <p>왜 필요한가: 단일 사이클 구현에서는 명령어 하나가 datapath 전체를 혼자 썼다. pipeline에서는 다음 cycle에 IF로 새 명령어가 들어오므로 instruction memory 출력이 바로 바뀐다. 앞 명령어의 정보(명령어 비트, 읽은 레지스터 값, ALU 결과 등)가 사라지지 않게 stage 경계마다 저장해야 한다. 슬라이드 문장 「registers between stages to hold information produced in previous cycle」의 뜻이다(슬라이드에는 hold가 「old」로 오타).</p>
-    <p>이름은 경계 양쪽 stage 이름을 / 로 이어 붙인다. IF와 ID 사이 = <b>IF/ID</b>, ID와 EX 사이 = <b>ID/EX</b>, EX와 MEM 사이 = <b>EX/MEM</b>, MEM과 WB 사이 = <b>MEM/WB</b>. 그림에는 이 4개가 세로 막대로 그려져 있다.</p>
+    <p>이름은 경계 양쪽 stage 이름을 / 로 이어 붙인다. IF와 ID 사이 = <b>IF/ID</b>, ID와 EX 사이 = <b>ID/EX</b>, EX와 MEM 사이 = <b>EX/MEM</b>, MEM과 WB 사이 = <b>MEM/WB</b>. 슬라이드 p.47 그림에는 이 4개가 stage 사이의 세로 막대로 그려져 있다.</p>
     <p>동작: 모든 명령어는 clock cycle마다 한 pipeline register에서 다음 pipeline register로 한 칸씩 나아간다. 그래서 pipeline register의 폭은 그것을 지나가는 선의 데이터를 모두 담을 만큼 넓어야 한다.</p>
     <p>숫자 예: IF/ID에는 32비트 명령어와 32비트 PC 주소가 지나가므로 IF/ID = 32 + 32 = <b>64비트</b>다. [Ch4 p.47]</p>
     <p>주의: pipeline register와 PC에는 따로 쓰기 control signal이 없다. 매 clock cycle 쓰이기 때문이다 [Ch4 p.60]. 예외는 load-use hazard의 stall에서 PC와 IF/ID 갱신을 막는 경우다(마지막 덩어리).</p>
@@ -1316,10 +1592,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
     <p><b>한 줄 요약</b>: <b>forwarding unit</b>은 EX stage의 ALU 두 입력 앞 MUX를 고르는 신호 <b>ForwardA</b>(ALU 첫째 입력, rs1 쪽)와 <b>ForwardB</b>(ALU 둘째 입력, rs2 쪽)를 만들고, 값은 00 · 10 · 01 셋 중 하나다.</p>
-    <p>MUX 확장 [Ch4 p.68]: forwarding 경로를 더하려고 ALU 입력 MUX를 3입력으로 늘렸다. MUX는 register file 값 또는 forward된 값 중 하나를 고른다. 그림 기준으로 <b>00</b> = ID/EX(register file에서 읽은 값), <b>10</b> = EX/MEM(바로 앞 명령어의 ALU 결과), <b>01</b> = MEM/WB(두 칸 앞 명령어의 값, WB MUX를 지난 data memory 값 또는 ALU 결과). ForwardB MUX 뒤에 ALUSrc MUX가 있어서 즉시값 선택은 그다음에 한다. forwarding unit은 ID/EX의 Rs1·Rs2와 EX/MEM·MEM/WB의 Rd·RegWrite를 입력으로 받는다.</p>
+    <p>MUX 확장 [Ch4 p.68]: forwarding 경로를 더하려고 ALU 입력 MUX를 3입력으로 늘렸다. MUX는 register file 값 또는 forward된 값 중 하나를 고른다. 슬라이드 p.68 그림 기준으로 <b>00</b> = ID/EX(register file에서 읽은 값), <b>10</b> = EX/MEM(바로 앞 명령어의 ALU 결과), <b>01</b> = MEM/WB(두 칸 앞 명령어의 값, WB MUX를 지난 data memory 값 또는 ALU 결과). ForwardB MUX 뒤에 ALUSrc MUX가 있어서 즉시값 선택은 그다음에 한다. forwarding unit은 ID/EX의 Rs1·Rs2와 EX/MEM·MEM/WB의 Rd·RegWrite를 입력으로 받는다.</p>
     <p><b>EX hazard</b> 조건식 [Ch4 p.69] (바로 앞 명령어와의 hazard):<br><code>if ( (EX/MEM.RegWrite) and (EX/MEM.RegisterRd ≠ 0) and (EX/MEM.RegisterRd = ID/EX.RegisterRs1) ) ForwardA = 10</code><br>뜻: 바로 앞 명령어가 레지스터에 쓰고, 그 Rd가 x0이 아니고, 그 Rd가 지금 EX 명령어의 rs1과 같으면 EX/MEM 값을 ALU 첫째 입력으로. Rs2로 바꾸면 ForwardB = 10.</p>
     <p><b>MEM hazard</b> 조건식 [Ch4 p.69] (double data hazard를 고려):<br><code>if ( (MEM/WB.RegWrite) and (MEM/WB.RegisterRd ≠ 0) and not((EX/MEM.RegWrite) and (EX/MEM.RegisterRd ≠ 0) and (EX/MEM.RegisterRd = ID/EX.RegisterRs1)) and (MEM/WB.RegisterRd = ID/EX.RegisterRs1) ) ForwardA = 01</code><br>뜻: 두 칸 앞 명령어가 쓰고, Rd ≠ x0이고, rs1과 같더라도 <b>EX hazard 조건이 참이 아닐 때만</b> MEM/WB 값을 보낸다. not( ) 부분이 「더 최근인 EX/MEM이 우선」이라는 double data hazard 처리다. Rs2로 바꾸면 ForwardB = 01.</p>
-    <p>어느 조건도 맞지 않으면 MUX는 00, 곧 register file에서 읽은 값을 쓴다(그림의 00 입력).</p>
+    <p>어느 조건도 맞지 않으면 MUX는 00, 곧 register file에서 읽은 값을 쓴다(MUX의 00 입력).</p>
     <p>주의: 10이 EX/MEM(가까운 쪽), 01이 MEM/WB(먼 쪽)이다. 숫자 크기로 순서를 짐작하면 틀린다. 조건 번호와 짝지으면 쉽다: 1a·1b(EX/MEM) → 1이 앞에 있는 10, 2a·2b(MEM/WB) → 1이 뒤에 있는 01.</p>
   </div>
   <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>ForwardA/B = <span class="cz on" role="button" tabindex="0">00</span>: register file(ID/EX) / <span class="cz on" role="button" tabindex="0">10</span>: EX/MEM / <span class="cz on" role="button" tabindex="0">01</span>: MEM/WB [Ch4 p.68–69]</li><li>ForwardA = ALU <span class="cz on" role="button" tabindex="0">첫째</span> 입력(Rs1) / ForwardB = ALU <span class="cz on" role="button" tabindex="0">둘째</span> 입력(Rs2), 그 뒤에 <span class="cz on" role="button" tabindex="0">ALUSrc</span> MUX [Ch4 p.68]</li><li>EX hazard: if ( (EX/MEM.<span class="cz on" role="button" tabindex="0">RegWrite</span>) and (EX/MEM.RegisterRd <span class="cz on" role="button" tabindex="0">≠ 0</span>) and (EX/MEM.RegisterRd = ID/EX.RegisterRs1) ) ForwardA = 10 [Ch4 p.69]</li><li>MEM hazard: if ( (MEM/WB.RegWrite) and (MEM/WB.RegisterRd ≠ 0) and <span class="cz on" role="button" tabindex="0">not</span>((EX/MEM.RegWrite) and (EX/MEM.RegisterRd ≠ 0) and (EX/MEM.RegisterRd = ID/EX.RegisterRs1)) and (MEM/WB.RegisterRd = ID/EX.RegisterRs1) ) ForwardA = <span class="cz on" role="button" tabindex="0">01</span> [Ch4 p.69]</li><li>MEM hazard의 not( ) = <span class="cz on" role="button" tabindex="0">double data hazard</span> 고려(EX/MEM 우선) [Ch4 p.69]</li></ul></div>
@@ -1333,7 +1609,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
     <div class="check"><p class="label">떠올리기 카드 8장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
       <li><p>ForwardA = 10일 때 ALU 첫째 입력은 어디서 오나?</p><details><summary>답 보기</summary><div class="ans"><p><b>EX/MEM pipeline register(바로 앞 명령어의 ALU 결과)</b></p><p>EX hazard 조건 [Ch4 p.68–69]</p></div></details></li>
       <li><p>ForwardB = 01의 뜻은?</p><details><summary>답 보기</summary><div class="ans"><p><b>ALU 둘째 입력을 MEM/WB에서 forward</b></p><p>MEM hazard 조건 [Ch4 p.68–69]</p></div></details></li>
-      <li><p>ForwardA = 00일 때 ALU 첫째 입력은?</p><details><summary>답 보기</summary><div class="ans"><p><b>register file에서 읽은 값(ID/EX)</b></p><p>그림의 00 입력 [Ch4 p.68]</p></div></details></li>
+      <li><p>ForwardA = 00일 때 ALU 첫째 입력은?</p><details><summary>답 보기</summary><div class="ans"><p><b>register file에서 읽은 값(ID/EX)</b></p><p>MUX의 00 입력 [Ch4 p.68]</p></div></details></li>
       <li><p>빈칸: if ((EX/MEM.RegWrite) and (EX/MEM.RegisterRd ≠ 0) and (EX/MEM.RegisterRd = (　))) ForwardB = 10</p><details><summary>답 보기</summary><div class="ans"><p><b>ID/EX.RegisterRs2</b></p><p>ForwardB는 ALU 둘째 입력, rs2 쪽 [Ch4 p.69]</p></div></details></li>
       <li><p>MEM hazard 조건식에 not((EX/MEM.RegWrite) and …)이 들어 있는 이유는?</p><details><summary>답 보기</summary><div class="ans"><p><b>double data hazard에서 더 최근 값(EX/MEM)을 우선하려고</b></p><p>The double data hazard condition is considered [Ch4 p.69]</p></div></details></li>
       <li><p>add x0, x1, x2 바로 다음 add x5, x0, x3. ForwardA는?</p><details><summary>답 보기</summary><div class="ans"><p><b>00</b></p><p>EX/MEM.RegisterRd = 0이라 조건 (EX/MEM.RegisterRd ≠ 0)이 거짓 [Ch4 p.69]</p></div></details></li>
@@ -3917,5 +4193,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612041511";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042004";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
