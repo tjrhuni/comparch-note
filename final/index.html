@@ -415,6 +415,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 <style>a.rc-final{background:var(--surface);color:var(--accent);border-color:var(--accent)}</style>
 <style>.oc-cheer{font-size:.8em;color:var(--easy);font-weight:700;margin-top:1em!important}</style>
 <style>#plan tr.plan-now td{background:var(--hl,#fff3a0);font-weight:700}.tbl.gl td{vertical-align:top}.tbl.gl table{width:100%;table-layout:fixed}.tbl.gl th:nth-child(1){width:27%}.tbl.gl th:nth-child(3){width:5.2em}.tbl.gl td{overflow-wrap:anywhere}.tbl.gl td.glt{font-weight:700}.tbl.gl td.glp{font-size:.85em;color:var(--muted,#777)}.tbl.gl .cz{display:inline}.tbl.gl .cz.on{background:none;border-bottom-color:transparent}.pri{display:inline-block;font-size:.85em;font-weight:700;padding:0 .45em;border-radius:6px;margin-left:.3em}.pri-A{background:#ffe08a;color:#5a4300}.pri-B{background:#cfe3f7;color:#1d3f63}.pri-C{background:#e4e4e4;color:#555}.pri-note{border-radius:10px;padding:.6em .9em;margin:.6em 0 1em}.pri-note p{margin:0}.pri-note.pri-B{background:#e8f1fb;color:#1d3f63}.pri-note.pri-C{background:#efefef;color:#444}.glq{width:100%;box-sizing:border-box;font:inherit;font-size:max(16px,1em);padding:.6em .8em;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;margin:.4em 0 1em}</style>
+<style>.oc-mk{display:flex;gap:10px;margin-top:1em}.oc-mk .oc-b{flex:1}.oc-o{color:var(--easy)}.oc-x{color:#e5534b}</style>
 <section class="lesson" id="home" data-ch="0" data-title="시작하기">
   <p class="eyebrow">COMP0411 기말고사 · 12월 7일(월) 08:50 ~ 10:20 · IT5호관 B101</p>
   <h2>컴퓨터구조 기말 (Ch4 ~ Ch5)</h2>
@@ -4006,15 +4007,15 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
           var ex = null, checks = Array.prototype.slice.call(el.querySelectorAll(".check"));
           Array.prototype.forEach.call(el.querySelectorAll(".example"), function (e) {
             if (e.querySelector("svg")) { // 그림 빈칸: 그림과 바로 뒤 문제들을 한 장에
-              var nx = e.nextElementSibling, qs = nx && nx.classList.contains("check") ? strip(nx).innerHTML : "";
+              var nx = e.querySelector("details") ? null : e.nextElementSibling, qs = nx && nx.classList.contains("check") ? strip(nx).innerHTML : "";
               checks = checks.filter(function (c) { return c !== nx; });
               steps.push({ k: "그림 빈칸", h: strip(e).innerHTML + qs, fig: 1 });
             } else if (!ex) { ex = e; steps.push({ k: "빈칸 풀이", h: hide(strip(e).innerHTML) + '<p class="oc-hint">연습장이나 종이에 먼저 써 보고, 노란 칸을 눌러 맞춰 보기.</p>' }); }
           });
           var lastCheck = checks[checks.length - 1];
-          Array.prototype.slice.call(lastCheck ? lastCheck.querySelectorAll(":scope > ol > li") : [], 0, ex ? 1 : 2).forEach(function (li) {
+          Array.prototype.slice.call(lastCheck ? lastCheck.querySelectorAll(":scope > ol > li") : []).forEach(function (li) {
             var qq = li.querySelector(":scope > p"), aa = li.querySelector(".ans");
-            if (qq && aa) steps.push({ k: "확인 문제", h: '<p class="oc-q">' + qq.innerHTML + '</p><p class="oc-hint">답을 먼저 말하거나 써 보고 펼치기.</p><details class="oc-ans"><summary>답 보기</summary>' + aa.innerHTML + "</details>" });
+            if (qq && aa) steps.push({ k: "떠올리기 카드", li: li, h: '<p class="oc-q">' + qq.innerHTML + '</p><p class="oc-hint">답을 먼저 말하거나 써 보고 펼치기. 펼친 뒤 [맞음]/[틀림]을 누르면 다음 카드로 넘어가요.</p><details class="oc-ans"><summary>답 보기</summary>' + aa.innerHTML + "</details>" });
           });
           return;
         }
@@ -4046,8 +4047,10 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
       }
     });
     // 순서: 읽기 → 풀이 예 → 빈칸 풀이 → 핵심 떠올리기 → 확인(읽은 뒤 조금 시간을 두고 떠올리기)
-    var G = { "읽기": 0, "그림": 0, "풀이 예": 1, "빈칸 풀이": 2, "그림 빈칸": 2, "핵심 떠올리기": 3, "외우는 고리": 3, "확인 문제": 4 };
+    var G = { "읽기": 0, "그림": 0, "풀이 예": 1, "빈칸 풀이": 2, "그림 빈칸": 2, "핵심 떠올리기": 3, "외우는 고리": 3, "떠올리기 카드": 4 };
     if (sec.id !== "n9") { steps.forEach(function (s, n) { s.o = n; }); steps.sort(function (a, b) { return ((G[a.k] || 0) - (G[b.k] || 0)) || (a.o - b.o); }); }
+    // ◐ 핵심만 단원은 읽기 카드를 건너뛴다(그림은 남김)
+    if (sec.dataset.pri === "B") steps = steps.filter(function (s) { return s.k !== "읽기"; });
     return steps;
   }
 
@@ -4066,7 +4069,7 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
       box.querySelector(".oc-bar i").style.width = (Math.min(i, steps.length) / steps.length * 100) + "%";
       var card = box.querySelector(".oc-card");
       card.innerHTML = last ? '<p class="oc-done">이 단원 끝! 잘했어요.</p><p class="oc-cheer">' + cheer() + '</p><p class="oc-hint">잠깐 숨 한 번 쉬고 다음 단원으로.</p><button type="button" class="oc-b oc-go" data-o="done">다 봤어요 + 다음 단원 ▶</button>'
-        : steps[i].h + (steps[i].cz ? '<p class="oc-hint">노란 칸을 <b>먼저 떠올려 말해 보고</b> 눌러서 확인.</p>' : "") + (i > 0 && i % 5 === 0 ? '<p class="oc-cheer">' + cheer() + "</p>" : "");
+        : steps[i].h + (steps[i].cz ? '<p class="oc-hint">노란 칸을 <b>먼저 떠올려 말해 보고</b> 눌러서 확인.</p>' : "") + (steps[i].li ? '<div class="oc-mk"><button type="button" class="oc-b oc-o" data-o="mk-o">맞음 ✓</button><button type="button" class="oc-b oc-x" data-o="mk-x">틀림 ✗</button></div>' : "") + (i > 0 && i % 5 === 0 ? '<p class="oc-cheer">' + cheer() + "</p>" : "");
       box.querySelector('[data-o="prev"]').disabled = i === 0;
       box.querySelector(".oc-next").hidden = last;
       POS[sec.id] = i; try { localStorage.setItem(PK, JSON.stringify(POS)); } catch (e) {}
@@ -4076,6 +4079,11 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
       var b = e.target.closest("button"); if (!b || !b.dataset.o) return;
       if (b.dataset.o === "next") i = Math.min(steps.length, i + 1);
       else if (b.dataset.o === "prev") i = Math.max(0, i - 1);
+      else if (b.dataset.o === "mk-o" || b.dataset.o === "mk-x") {
+        var li = steps[i] && steps[i].li, ob = li && li.querySelector(":scope > .mark-row .mk-" + b.dataset.o.slice(3));
+        if (ob && ob.getAttribute("aria-pressed") !== "true") ob.click();
+        i = Math.min(steps.length, i + 1);
+      }
       else if (b.dataset.o === "done") {
         var ck = document.getElementById("doneChk"); if (ck && !ck.checked) { ck.checked = true; ck.dispatchEvent(new Event("change", { bubbles: true })); }
         var nb = document.getElementById("nextBtn"); if (nb && !nb.disabled) nb.click(); window.scrollTo(0, 0); return;
@@ -4085,7 +4093,7 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
     paint();
   }
 
-  var secs = Array.prototype.filter.call(document.querySelectorAll("section.nchunk"), function (s) { return /^(?:[nq]\d-\d+|n9)$/.test(s.id); });
+  var secs = Array.prototype.filter.call(document.querySelectorAll("section.nchunk"), function (s) { return /^f[0-9a-z]{2}-\d+$/.test(s.id); });
   secs.forEach(mount);
   // 맨 위 전환 버튼: 한 장씩 ↔ 전체 보기
   function apply() { document.body.classList.toggle("oc-mode", on); var b = document.getElementById("ocBtn"); if (b) b.textContent = on ? "전체 보기" : "한 장씩"; }
@@ -4193,5 +4201,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042004";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042036";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
