@@ -1041,7 +1041,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 </section>
 
 <section class="lesson nchunk" id="f40-6" data-ch="f40" data-pri="A" data-title="★ 명령어별 control signal 0/1/X 표">
-  <p class="eyebrow">Ch4 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>명령어별 control signal 0/1/X 표</h2>
   <p class="goal">기출 21-2: ld, sd, beq, add의 0/1/X 표 (ld = lw, sd = sw)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -1055,7 +1055,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
     <p>주의: 기출의 <b>ld·sd</b>는 64비트판 이름(load·store doubleword)이고 신호 값은 lw·sw와 같다(슬라이드 외 보충). 슬라이드 표는 ALUOp를 ALUOp1 · ALUOp0 두 열로 나눠 쓴다. 문제마다 열 순서가 다를 수 있으니(예: control unit 출력 순서 Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite) 값은 외운 줄을 그대로 베끼지 말고 신호 이름별로 옮겨 적는다. [Ch4 p.25]</p>
   </div>
   <div class="key nkey"><p class="label">2 · 핵심 정리 <button type="button" class="czbtn" data-cz="hide">가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p><ul><li>control signal 표 열 순서: <span class="cz on" role="button" tabindex="0">ALUSrc · MemtoReg · RegWrite</span> · MemRead · MemWrite · Branch · ALUOp1 · ALUOp0 [Ch4 p.25]</li><li>(ALUSrc·MemtoReg·RegWrite·MemRead·MemWrite·Branch·ALUOp) R형: <span class="cz on" role="button" tabindex="0">0 0 1 0 0 0 10</span><br>lw(ld): <span class="cz on" role="button" tabindex="0">1 1 1 1 0 0 00</span> [Ch4 p.25]</li><li>(ALUSrc·MemtoReg·RegWrite·MemRead·MemWrite·Branch·ALUOp) sw(sd): <span class="cz on" role="button" tabindex="0">1 X 0 0 1 0 00</span><br>beq: <span class="cz on" role="button" tabindex="0">0 X 0 0 0 1 01</span> [Ch4 p.25]</li><li>X = don't care: <span class="cz on" role="button" tabindex="0">RegWrite = 0</span>인 sw·beq의 <span class="cz on" role="button" tabindex="0">MemtoReg</span>만 X [Ch4 p.25]</li><li>X가 될 수 있는 것 = <span class="cz on" role="button" tabindex="0">MUX 선택 신호</span>뿐, 그 MUX 출력을 아무도 안 쓸 때. RegWrite·MemWrite·MemRead·Branch는 X 불가</li></ul></div>
-  <div class="exam"><p class="label">외우는 고리</p><p>푸는 순서: 레지스터에 쓰나(RegWrite) → 메모리 값인가(MemtoReg) → 메모리 읽나·쓰나 → 즉시값인가(ALUSrc) → branch인가 → ALU 할 일(00 덧셈, 01 뺄셈, 10 funct)</p></div>
+  <div class="exam"><p class="label">외우는 고리</p><p>열 순서 주문 「알 · 멤투 · 레 / 읽 · 쓰 / 브 · 옵」 = ALUSrc · MemtoReg · RegWrite / MemRead · MemWrite / Branch · ALUOp. lw = 앞 넷 1(1 1 1 1 0 0 00), R형 = 레만 1(0 0 1 0 0 0 10), sw = 알·쓰만 1(1 X 0 0 1 0 00), beq = 브만 1(0 X 0 0 0 1 01). ALUOp 「메모리 00, 비교 01, 계산 10」. 푸는 순서: 레지스터에 쓰나(RegWrite) → 메모리 값인가(MemtoReg) → 메모리 읽나·쓰나 → 즉시값인가(ALUSrc) → branch인가 → ALU 할 일(00 덧셈, 01 뺄셈, 10 funct)</p></div>
   <div class="nstep"><p class="nlab"><span>4</span> 떠올리기</p>
     <div class="check"><p class="label">떠올리기 카드 9장 · 답을 떠올린 뒤 펼치고 [맞음]/[틀림]</p><ol>
       <li><p>lw의 MemtoReg는?</p><details><summary>답 보기</summary><div class="ans"><p><b>1</b></p><p>메모리에서 읽은 값을 rd에 쓴다 [Ch4 p.25]</p></div></details></li>
@@ -4201,5 +4201,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042036";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042059";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
