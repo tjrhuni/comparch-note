@@ -414,12 +414,15 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 </style>
 <style>a.rc-final{background:var(--surface);color:var(--accent);border-color:var(--accent)}</style>
 <style>.oc-cheer{font-size:.8em;color:var(--easy);font-weight:700;margin-top:1em!important}</style>
-<style>#plan tr.plan-now td{background:var(--hl,#fff3a0);font-weight:700}.tbl.gl td{vertical-align:top}.tbl.gl table{width:100%;table-layout:fixed}.tbl.gl th:nth-child(1){width:27%}.tbl.gl th:nth-child(3){width:5.2em}.tbl.gl td{overflow-wrap:anywhere}.tbl.gl td.glt{font-weight:700}.tbl.gl td.glp{font-size:.85em;color:var(--muted,#777)}.tbl.gl .cz{display:inline}.tbl.gl .cz.on{background:none;border-bottom-color:transparent}.glq{width:100%;box-sizing:border-box;font:inherit;padding:.6em .8em;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;margin:.4em 0 1em}</style>
+<style>#plan tr.plan-now td{background:var(--hl,#fff3a0);font-weight:700}.tbl.gl td{vertical-align:top}.tbl.gl table{width:100%;table-layout:fixed}.tbl.gl th:nth-child(1){width:27%}.tbl.gl th:nth-child(3){width:5.2em}.tbl.gl td{overflow-wrap:anywhere}.tbl.gl td.glt{font-weight:700}.tbl.gl td.glp{font-size:.85em;color:var(--muted,#777)}.tbl.gl .cz{display:inline}.tbl.gl .cz.on{background:none;border-bottom-color:transparent}.pri{display:inline-block;font-size:.85em;font-weight:700;padding:0 .45em;border-radius:6px;margin-left:.3em}.pri-A{background:#ffe08a;color:#5a4300}.pri-B{background:#cfe3f7;color:#1d3f63}.pri-C{background:#e4e4e4;color:#555}.pri-note{border-radius:10px;padding:.6em .9em;margin:.6em 0 1em}.pri-note p{margin:0}.pri-note.pri-B{background:#e8f1fb;color:#1d3f63}.pri-note.pri-C{background:#efefef;color:#444}.glq{width:100%;box-sizing:border-box;font:inherit;padding:.6em .8em;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;margin:.4em 0 1em}</style>
 <section class="lesson" id="home" data-ch="0" data-title="시작하기">
   <p class="eyebrow">COMP0411 기말고사 · 12월 7일(월) 08:50 ~ 10:20 · IT5호관 B101</p>
   <h2>컴퓨터구조 기말 (Ch4 ~ Ch5)</h2>
   <div id="resume"></div>
-  <div class="easy"><p class="label">먼저 이것부터</p><p>할 일은 <b>[이어서 하기 ▶]</b>를 누르고 [다음]만 누르는 것이에요. 단원 하나가 15~25분이에요. 전문 용어는 <b>시험지처럼 영어 그대로</b> 써요.</p></div>
+  <div class="easy"><p class="label">3일 압축 코스 (12/4 오후 시작)</p><p>할 일은 <b>[이어서 하기 ▶]</b>를 누르고 [다음]만 누르는 것이에요. 단원 제목 앞 표시대로 공부해요.</p><ul>
+    <li><b>★ 필수</b>: 전부(읽기 → 핵심 → 풀이 예 → 카드)</li>
+    <li><b>◐ 핵심만</b>: 읽기 건너뛰고 핵심 정리 + 카드만</li>
+  </ul><p>계산 연습기는 <b>두 번 연속 맞히면 바로 다음</b>으로. 그 이상 붙잡지 않아요.</p></div>
 
   <div class="key"><p class="label">단원 하나는 이렇게 가요</p><ol>
     <li><b>읽기</b>: 처음 보는 용어도 여기서 풀어 줘요</li>
@@ -431,13 +434,17 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <div class="tbl"><table id="plan">
     <thead><tr><th>언제</th><th>할 것 (하루 3~4시간)</th></tr></thead>
     <tbody>
-      <tr data-t="2026-12-01T00:00"><td class="t">11/30 (월)</td><td>기초 0 (30분) → A 단일 사이클 복습 → B pipeline 개요 시작</td></tr>
-      <tr data-t="2026-12-02T00:00"><td class="t">12/1 (화)</td><td>B 끝까지 + 연습기 「pipeline 시간」 → C 파이프라인 datapath</td></tr>
-      <tr data-t="2026-12-03T00:00"><td class="t">12/2 (수)</td><td>C 끝까지(forwarding · hazard detection) → D 분기 · 예외 + 연습기 「branch predictor」</td></tr>
-      <tr data-t="2026-12-04T00:00"><td class="t">12/3 (목)</td><td>Ch4 섞어 떠올리기 → E cache 기본 앞부분</td></tr>
-      <tr data-t="2026-12-05T00:00"><td class="t">12/4 (금)</td><td>E 끝까지 + 연습기 「cache 주소 · 추적」</td></tr>
-      <tr data-t="2026-12-06T00:00"><td class="t">12/5 (토)</td><td>F cache 성능 · 가상 메모리 + 연습기 「CPI · AMAT」 「page table」</td></tr>
-      <tr data-t="2026-12-07T00:00"><td class="t">12/6 (일)</td><td>섞어 풀기 → 오답 노트 → 최종 회상 → <b>일찍 자기</b></td></tr>
+      <tr data-t="2026-12-04T16:30"><td class="t">12/4 (금) 14:00–16:30</td><td><b>A</b> 단일 사이클 → 되짚기. 과제 2의 바탕이라 먼저</td></tr>
+      <tr data-t="2026-12-04T20:00"><td class="t">17:00–20:00</td><td><b>과제 2 코드</b> (채점 검사 10 / 10 까지)</td></tr>
+      <tr data-t="2026-12-05T00:00"><td class="t">21:00–23:30</td><td><b>B</b> pipeline 개요 · hazard + 연습기 「pipeline 시간」 → 자기</td></tr>
+      <tr data-t="2026-12-05T12:30"><td class="t">12/5 (토) 09:30–12:30</td><td><b>C</b> pipelined datapath · forwarding · hazard detection (가장 어려움, 오전 맑은 머리로)</td></tr>
+      <tr data-t="2026-12-05T15:30"><td class="t">13:30–15:30</td><td><b>D</b> branch · 2-bit predictor + 연습기 「branch predictor」 → Ch4 되짚기</td></tr>
+      <tr data-t="2026-12-05T17:00"><td class="t">16:00–17:00</td><td><b>과제 2 보고서 → LMS 제출</b> (마감은 12/6이지만 하루 당겨서)</td></tr>
+      <tr data-t="2026-12-05T22:30"><td class="t">19:00–22:30</td><td><b>E</b> cache 기본 + 연습기 「cache 주소 · 비트 · 추적」</td></tr>
+      <tr data-t="2026-12-06T13:00"><td class="t">12/6 (일) 09:30–13:00</td><td><b>F</b> cache 성능 · virtual memory + 연습기 「CPI · AMAT」 「page table」</td></tr>
+      <tr data-t="2026-12-06T16:30"><td class="t">14:00–16:30</td><td>섞어 풀기 연습기 → 오답 노트 (틀린 유형만 새 숫자로)</td></tr>
+      <tr data-t="2026-12-06T18:00"><td class="t">17:00–18:00</td><td>용어 전체 · 찾기: [뜻 가리기]로 216개 훑기 (모르는 것만 표시)</td></tr>
+      <tr data-t="2026-12-07T00:00"><td class="t">20:00–21:30</td><td>최종 회상 한 번 → <b>23:00 전에 자기</b> (밤샘 금지: 기억은 자는 동안 굳어요)</td></tr>
       <tr data-t="2026-12-07T08:30"><td class="t">12/7 (월) 07:00</td><td>최종 회상 한 번 → 08:30 시험장 (새 내용 금지)</td></tr>
     </tbody>
   </table></div>
@@ -447,7 +454,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 
   <div class="key"><p class="label">규칙 세 가지</p><ul>
     <li>[집중 15분]을 누르고 시작. 소리가 나면 5분 쉬기. 쉬는 동안 영상은 안 봐요.</li>
-    <li>하루 계획보다 30분 넘게 밀리면, 그날 남은 단원은 <b>핵심 정리와 카드만</b> 보고 넘어가요.</li>
+    <li>칸 하나가 30분 넘게 밀리면, 남은 ★ 단원도 <b>◐처럼(핵심 + 카드만)</b> 해요. 일정 끝 시간은 지켜요.</li>
     <li>계산 유형은 읽기만 하지 말고 <b>손으로 끝까지</b> 풀어요. 시험은 손으로 푸는 거예요.</li>
   </ul></div>
   <p class="note">필기는 오른쪽 위 [필기], 「한 장씩」 ↔ 「전체 보기」는 오른쪽 위 버튼.</p>
@@ -457,13 +464,13 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">기초 0 · 용어 <span class="pages">약 4분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 16개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">bit</td><td><span class="cz on" role="button" tabindex="0">2진수 한 자리(0 또는 1). n bit로 서로 다른 값 2ⁿ개를 나타낸다</span></td><td class="glp">보충</td></tr><tr><td class="glt">byte</td><td><span class="cz on" role="button" tabindex="0">8 bit. memory 주소는 byte 단위로 붙는다</span></td><td class="glp">보충</td></tr><tr><td class="glt">word</td><td><span class="cz on" role="button" tabindex="0">이 과목에서 32 bit = 4 byte. 명령어 하나도 4 byte라 다음 명령어 주소가 PC + 4</span></td><td class="glp">Ch4 p.11 보충</td></tr><tr><td class="glt">KiB · MiB · GiB</td><td><span class="cz on" role="button" tabindex="0">2¹⁰ · 2²⁰ · 2³⁰ byte. 4 KiB = 2¹² byte</span></td><td class="glp">보충</td></tr><tr><td class="glt">log₂</td><td><span class="cz on" role="button" tabindex="0">2를 몇 번 곱하면 그 수가 되나. 칸 N개에 번호를 붙이는 데 필요한 bit 수 = log₂ N (예: 1024칸 → 10 bit)</span></td><td class="glp">보충</td></tr><tr><td class="glt">mod</td><td><span class="cz on" role="button" tabindex="0">나눈 나머지. x mod 2ⁿ = x의 2진수 아래 n bit, x ÷ 2ⁿ의 몫 = 그 위 bit</span></td><td class="glp">보충</td></tr><tr><td class="glt">ps · ns</td><td><span class="cz on" role="button" tabindex="0">시간 단위. 1 ns = 10⁻⁹ s = 1000 ps</span></td><td class="glp">Ch4 p.33</td></tr><tr><td class="glt">clock cycle (clock period)</td><td><span class="cz on" role="button" tabindex="0">clock이 한 번 똑딱이는 시간. clock cycle 시간 = 1 ÷ clock rate (4 GHz → 0.25 ns)</span></td><td class="glp">Ch4 p.33</td></tr><tr><td class="glt">clock rate</td><td><span class="cz on" role="button" tabindex="0">1초에 clock이 몇 번 똑딱이나. 단위 GHz = 10⁹번/초. ns × GHz = cycles</span></td><td class="glp">Ch5 p.46</td></tr><tr><td class="glt">L1 · L2 cache</td><td><span class="cz on" role="button" tabindex="0">CPU가 먼저 찾는 작고 빠른 L1, L1 miss면 찾는 더 크고 느린 L2. 그다음이 main memory</span></td><td class="glp">Ch5 p.45</td></tr><tr><td class="glt">register</td><td><span class="cz on" role="button" tabindex="0">CPU 안의 아주 빠른 저장 칸. 32개(x0~x31)를 모은 부품이 register file, 값은 32 bit</span></td><td class="glp">Ch4 p.12</td></tr><tr><td class="glt">x0</td><td><span class="cz on" role="button" tabindex="0">항상 0인 register. 써도 바뀌지 않는다</span></td><td class="glp">보충</td></tr><tr><td class="glt">rd</td><td><span class="cz on" role="button" tabindex="0">destination register. 명령어 결과를 쓰는 register (add x1, x2, x3 에서 x1). 슬라이드 datapath에선 R-type과 load만 rd를 쓴다</span></td><td class="glp">Ch4 p.21</td></tr><tr><td class="glt">rs1 · rs2</td><td><span class="cz on" role="button" tabindex="0">source register. 값을 읽어 오는 register (add x1, x2, x3 에서 x2, x3)</span></td><td class="glp">Ch4 p.21</td></tr><tr><td class="glt">lw · sw</td><td><span class="cz on" role="button" tabindex="0">load word = memory → register (rd 있음), store word = register → memory (rd 없음, rs2 값을 저장)</span></td><td class="glp">Ch4 p.3</td></tr><tr><td class="glt">beq</td><td><span class="cz on" role="button" tabindex="0">branch if equal. rs1 = rs2면 PC + offset으로 점프. 쓰는 register 없음</span></td><td class="glp">Ch4 p.3, p.14</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f00-1" data-ch="f00" data-title="2의 거듭제곱 · log₂ · KiB">
-  <p class="eyebrow">기초 0 · 1 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f00-1" data-ch="f00" data-pri="A" data-title="★ 2의 거듭제곱 · log₂ · KiB">
+  <p class="eyebrow">기초 0 · 1 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>2의 거듭제곱 · log₂ · KiB</h2>
   <p class="goal">cache 주소 비트(tag·index·offset), page table 크기 계산이 전부 이것으로 시작한다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -492,8 +499,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f00-2" data-ch="f00" data-title="아래 비트 = mod, 나머지 위 비트 = 몫">
-  <p class="eyebrow">기초 0 · 2 <span class="pages">약 6분</span></p>
+<section class="lesson nchunk" id="f00-2" data-ch="f00" data-pri="A" data-title="★ 아래 비트 = mod, 나머지 위 비트 = 몫">
+  <p class="eyebrow">기초 0 · 2 <span class="pri pri-A">★ 필수</span> <span class="pages">약 6분</span></p>
   <h2>아래 비트 = mod, 나머지 위 비트 = 몫</h2>
   <p class="goal">direct mapped cache 추적(Ch5 p.21–30)에서 block 번호를 2진수 아래 비트로 바로 읽는다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -520,8 +527,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f00-3" data-ch="f00" data-title="ps · ns · GHz 환산과 %">
-  <p class="eyebrow">기초 0 · 3 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f00-3" data-ch="f00" data-pri="A" data-title="★ ps · ns · GHz 환산과 %">
+  <p class="eyebrow">기초 0 · 3 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>ps · ns · GHz 환산과 %</h2>
   <p class="goal">pipeline 시간(ps), miss penalty(ns → cycles), CPI 계산에 쓰인다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -549,8 +556,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f00-4" data-ch="f00" data-title="어셈블리 읽기: 쓰는 레지스터(rd)와 읽는 레지스터(rs1·rs2)">
-  <p class="eyebrow">기초 0 · 4 <span class="pages">약 8분</span></p>
+<section class="lesson nchunk" id="f00-4" data-ch="f00" data-pri="A" data-title="★ 어셈블리 읽기: 쓰는 레지스터(rd)와 읽는 레지스터(rs1·rs2)">
+  <p class="eyebrow">기초 0 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 8분</span></p>
   <h2>어셈블리 읽기: 쓰는 레지스터(rd)와 읽는 레지스터(rs1·rs2)</h2>
   <p class="goal">data hazard·forwarding·load-use 판단은 전부 「앞 명령어의 rd를 뒤 명령어가 rs로 읽는가」다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -596,14 +603,15 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch4 · 용어 <span class="pages">약 9분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 35개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">datapath</td><td><span class="cz on" role="button" tabindex="0">프로세서 안에서 데이터를 옮기고 계산하고 저장하는 부품(메모리, 레지스터, ALU, adder 등)과 그 연결선 전체. 프로세서 = datapath + control.</span></td><td class="glp">Ch4 p.8, 11</td></tr><tr><td class="glt">control unit</td><td><span class="cz on" role="button" tabindex="0">opcode를 보고 datapath 부품마다 「지금 이 일을 해라」 하는 0/1 신호(control signal)를 내보내는 회로(그림의 Control 타원). 데이터 선만으로는 datapath를 조종할 수 없어서 필요하다.</span></td><td class="glp">Ch4 p.7, 25</td></tr><tr><td class="glt">single-cycle</td><td><span class="cz on" role="button" tabindex="0">모든 명령어를 clock cycle(clock이 한 번 도는 시간) 하나에 끝까지 실행하는 가장 단순한 구현. 한 명령어가 같은 부품을 두 번 쓸 수 없다.</span></td><td class="glp">Ch4 p.16</td></tr><tr><td class="glt">PC (Program Counter)</td><td><span class="cz on" role="button" tabindex="0">지금 실행할 명령어의 주소를 담은 32비트 레지스터. 모든 명령어는 PC 값을 명령어 메모리에 보내 명령어를 가져오는(fetch) 것으로 시작한다.</span></td><td class="glp">Ch4 p.3, 11</td></tr><tr><td class="glt">instruction memory · data memory</td><td><span class="cz on" role="button" tabindex="0">instruction memory = 명령어가 든 메모리(PC 주소를 받아 32비트 명령어 출력), data memory = lw·sw가 데이터를 읽고 쓰는 메모리. single-cycle에서 lw·sw는 메모리를 두 번(fetch + 데이터 접근) 써야 해서 둘로 나눈다(속도 때문이 아님).</span></td><td class="glp">Ch4 p.16–17</td></tr><tr><td class="glt">ALU (Arithmetic Logic Unit)</td><td><span class="cz on" role="button" tabindex="0">덧셈·뺄셈·AND·OR를 하는 연산 회로. 32비트 입력 2개와 4비트 control 신호를 받아 32비트 결과를 낸다(그림에서 왼쪽 변이 V자로 파인 도형).</span></td><td class="glp">Ch4 p.12</td></tr><tr><td class="glt">MUX (multiplexor)</td><td><span class="cz on" role="button" tabindex="0">입력 여러 개 중 하나를 선택 신호대로 골라 내보내는 장치(0이면 입력 0, 1이면 입력 1). 데이터 선은 그냥 합칠 수 없어서 필요하고, 기본 구현에는 3개(ALU 둘째 입력 앞, 레지스터에 쓸 값 앞, 다음 PC 앞)가 있다.</span></td><td class="glp">Ch4 p.7–8</td></tr><tr><td class="glt">adder</td><td><span class="cz on" role="button" tabindex="0">덧셈만 하는 회로(그림에 Add). 하나는 PC + 4(명령어 하나 = 4바이트)를 만들고, 다른 하나는 분기 목표 주소(PC + offset)를 만든다.</span></td><td class="glp">Ch4 p.11, 15</td></tr><tr><td class="glt">register file</td><td><span class="cz on" role="button" tabindex="0">범용 레지스터(general-purpose register) 32개를 모아 레지스터 번호(5비트)로 읽고 쓰는 부품. 읽기 2개(Read data 1·2), 쓰기 1개(Write data).</span></td><td class="glp">Ch4 p.12</td></tr><tr><td class="glt">sign-extend</td><td><span class="cz on" role="button" tabindex="0">부호 비트를 왼쪽에 복사해서 값은 그대로 둔 채 비트 수를 늘리는 것. 예: 12비트 offset → 32비트.</span></td><td class="glp">Ch4 p.13</td></tr><tr><td class="glt">ImmGen (Immediate generator)</td><td><span class="cz on" role="button" tabindex="0">명령어 32비트 전체([31:0])를 받아 그 안의 12비트 즉시값(offset)을 골라 32비트로 sign-extend해 내보내는 장치(그림의 작은 타원).</span></td><td class="glp">Ch4 p.13</td></tr><tr><td class="glt">Zero</td><td><span class="cz on" role="button" tabindex="0">ALU 결과가 0이면 1이 되는 1비트 출력. beq에서는 ALU가 두 레지스터를 빼므로 Zero = 1이면 두 값이 같다는 뜻이다.</span></td><td class="glp">Ch4 p.12, 15</td></tr><tr><td class="glt">branch target address</td><td><span class="cz on" role="button" tabindex="0">분기할 때 갈 주소 = PC + (sign-extend한 offset << 1). offset을 왼쪽으로 1비트 미니(× 2, halfword 단위) 짝수 주소만 가능하고, ALU가 아니라 따로 있는 adder가 계산한다.</span></td><td class="glp">Ch4 p.14–15</td></tr><tr><td class="glt">combinational element</td><td><span class="cz on" role="button" tabindex="0">출력이 지금 들어온 입력만의 함수인 소자(값을 기억하지 않음). 예: AND gate, ALU, adder, MUX, ImmGen.</span></td><td class="glp">Ch4 p.9</td></tr><tr><td class="glt">state element</td><td><span class="cz on" role="button" tabindex="0">값을 저장하는 소자(PC, register file, 메모리). 입력 = 쓸 데이터 값과 clock(언제 쓸지), 출력 = 이전 clock cycle에 써 둔 값.</span></td><td class="glp">Ch4 p.9</td></tr><tr><td class="glt">clocking methodology</td><td><span class="cz on" role="button" tabindex="0">신호를 언제 읽고 언제 쓸 수 있는지 정한 규칙. 하드웨어 동작을 예측 가능하게(predictable) 하려고 정한다.</span></td><td class="glp">Ch4 p.10</td></tr><tr><td class="glt">edge-triggered</td><td><span class="cz on" role="button" tabindex="0">state element 값이 clock edge(clock이 0↔1로 바뀌는 순간)에서만 바뀌는 clocking methodology. edge 사이에 combinational element가 계산하고, 가장 긴 delay가 clock period(클럭 주기)를 정한다.</span></td><td class="glp">Ch4 p.10</td></tr><tr><td class="glt">opcode</td><td><span class="cz on" role="button" tabindex="0">명령어 맨 오른쪽 [6:0] 7비트로, 명령어 종류를 알려 주는 칸. control unit의 입력이다. 예: add·sub·and·or는 0110011.</span></td><td class="glp">Ch4 p.18, 21</td></tr><tr><td class="glt">funct3 · funct7</td><td><span class="cz on" role="button" tabindex="0">funct3 = [14:12] 3비트, funct7 = [31:25] 7비트. opcode를 늘린 칸(extended opcode)으로, 같은 opcode 안에서 add(0000000·000)·sub(0100000·000)·and(0000000·111)·or(0000000·110)를 가른다.</span></td><td class="glp">Ch4 p.19, 21</td></tr><tr><td class="glt">rs1 · rs2 · rd</td><td><span class="cz on" role="button" tabindex="0">레지스터 번호 칸. rs1 [19:15] = 첫째 operand 또는 load·store의 base register(주소 기준 레지스터), rs2 [24:20] = 둘째 operand 또는 store가 메모리로 복사할 값, rd [11:7] = R-type·load 결과를 받는 destination register.</span></td><td class="glp">Ch4 p.13, 21</td></tr><tr><td class="glt">R-type (R-format)</td><td><span class="cz on" role="button" tabindex="0">레지스터 두 개를 읽어 ALU 연산 후 결과를 rd에 쓰는 명령어 형식. 칸 = funct7 · rs2 · rs1 · funct3 · rd · opcode. 예: add, sub, and, or.</span></td><td class="glp">Ch4 p.12, 21</td></tr><tr><td class="glt">I-type</td><td><span class="cz on" role="button" tabindex="0">12비트 즉시값을 쓰는 형식. 칸 = immediate[11:0] · rs1 · funct3 · rd · opcode. 예: addi, lw.</span></td><td class="glp">Ch4 p.21</td></tr><tr><td class="glt">S-type</td><td><span class="cz on" role="button" tabindex="0">store 형식. rd 칸이 없고 즉시값이 immed[11:5]([31:25])와 immed[4:0]([11:7])으로 나뉜다. 예: sw.</span></td><td class="glp">Ch4 p.21</td></tr><tr><td class="glt">SB-type</td><td><span class="cz on" role="button" tabindex="0">조건 분기 형식. S-type과 칸 자리는 같지만 즉시값 비트가 섞여 있다(immed[12,10:5] · rs2 · rs1 · funct3 · immed[4:1,11] · opcode). 예: beq.</span></td><td class="glp">Ch4 p.21–22</td></tr><tr><td class="glt">RegWrite</td><td><span class="cz on" role="button" tabindex="0">1(asserted)이면 Write register 번호의 레지스터에 Write data 값을 쓴다. 0(deasserted)이면 아무 일도 안 한다. R-type·lw만 1.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">MemRead · MemWrite</td><td><span class="cz on" role="button" tabindex="0">MemRead = 1이면 data memory가 Address의 내용을 Read data로 내보낸다(lw만 1). MemWrite = 1이면 Address의 내용을 Write data 값으로 바꾼다(sw만 1). 0이면 아무 일도 안 한다.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">ALUSrc</td><td><span class="cz on" role="button" tabindex="0">ALU 둘째 입력을 고르는 MUX 신호. 0 = Read data 2(레지스터 값), 1 = sign-extend한 12비트 즉시값. lw·sw는 1, R-type·beq는 0.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">MemtoReg</td><td><span class="cz on" role="button" tabindex="0">레지스터에 쓸 값을 고르는 MUX 신호. 0 = ALU 결과, 1 = data memory의 Read data. lw만 1, sw·beq는 X.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">Branch</td><td><span class="cz on" role="button" tabindex="0">지금 명령어가 branch(beq)면 1인 control signal. 이것만으로 분기하지 않고 Zero와 AND해서 PCSrc를 만든다.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">PCSrc</td><td><span class="cz on" role="button" tabindex="0">다음 PC를 고르는 MUX 신호. 0 = PC + 4, 1 = branch target address. PCSrc = Branch AND Zero라서, opcode만으로 정할 수 없는 유일한 control signal이다.</span></td><td class="glp">Ch4 p.25</td></tr><tr><td class="glt">ALUOp</td><td><span class="cz on" role="button" tabindex="0">main control unit이 명령어 종류만 보고 내는 2비트 control signal. 00 = 덧셈(lw·sw), 01 = 뺄셈(beq), 10 = funct3·funct7을 보고 정함(R-type).</span></td><td class="glp">Ch4 p.19</td></tr><tr><td class="glt">ALU control</td><td><span class="cz on" role="button" tabindex="0">ALUOp와 funct3·funct7을 받아 ALU에 넣을 4비트 ALU control input을 만드는 작은 control unit. 0000 AND, 0001 OR, 0010 add, 0110 subtract.</span></td><td class="glp">Ch4 p.18–19</td></tr><tr><td class="glt">multi-level decoding</td><td><span class="cz on" role="button" tabindex="0">control을 main control unit → ALUOp → ALU control 두 단계로 나누는 것. main control unit이 작아지고(funct를 안 봐도 됨) control unit의 latency(지연)도 줄 수 있다.</span></td><td class="glp">Ch4 p.19</td></tr><tr><td class="glt">don't care (X)</td><td><span class="cz on" role="button" tabindex="0">0이든 1이든 결과가 같다는 표시. ALU control truth table(입력 12비트 → 2<sup>12</sup> = 4096 조합)에서는 「출력이 그 입력에 달려 있지 않음」, control signal 표에서는 RegWrite = 0인 sw·beq의 MemtoReg가 X.</span></td><td class="glp">Ch4 p.20, 25</td></tr><tr><td class="glt">longest path</td><td><span class="cz on" role="button" tabindex="0">한 명령어가 차례로(직렬로) 지나는 장치 delay 합이 가장 긴 경로로, single-cycle의 clock cycle을 정한다. lw = instruction memory → register file → ALU → data memory → register file(5개). 명령어마다 clock을 바꿀 수 없어 「Make the common case fast」를 어긴다.</span></td><td class="glp">Ch4 p.29</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-1" data-ch="f40" data-title="구현 대상과 공통 두 단계">
-  <p class="eyebrow">Ch4 · 1 <span class="pages">약 6분</span></p>
+<section class="lesson nchunk" id="f40-1" data-ch="f40" data-pri="B" data-title="◐ 구현 대상과 공통 두 단계">
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 3분</span></p>
   <h2>구현 대상과 공통 두 단계</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">기출 21-2: 프로세서를 구성하는 두 가지. 구현 명령어 목록은 단답 단골</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -627,8 +635,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-2" data-ch="f40" data-title="datapath 구성 요소와 그림 빈칸">
-  <p class="eyebrow">Ch4 · 2 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f40-2" data-ch="f40" data-pri="A" data-title="★ datapath 구성 요소와 그림 빈칸">
+  <p class="eyebrow">Ch4 · 2 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
   <h2>datapath 구성 요소와 그림 빈칸</h2>
   <p class="goal">기출 21-2: 그림 빈칸(ALU, adder 등), 레지스터가 있는 하드웨어 이름</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -656,9 +664,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-3" data-ch="f40" data-title="combinational·state element, edge-triggered, 메모리 둘">
-  <p class="eyebrow">Ch4 · 3 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f40-3" data-ch="f40" data-pri="B" data-title="◐ combinational·state element, edge-triggered, 메모리 둘">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>combinational·state element, edge-triggered, 메모리 둘</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">combinational vs state 분류, clocking methodology 정의, 「왜 메모리가 둘?」</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -683,9 +692,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-4" data-ch="f40" data-title="명령어 비트 → port, 기계어 → 선 번호">
-  <p class="eyebrow">Ch4 · 4 <span class="pages">약 12분</span></p>
+<section class="lesson nchunk" id="f40-4" data-ch="f40" data-pri="B" data-title="◐ 명령어 비트 → port, 기계어 → 선 번호">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 6분</span></p>
   <h2>명령어 비트 → port, 기계어 → 선 번호</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">기출 26-1: datapath·control line, 라인별 참조 레지스터 번호</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -717,8 +727,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-5" data-ch="f40" data-title="control signal 7개의 뜻">
-  <p class="eyebrow">Ch4 · 5 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f40-5" data-ch="f40" data-pri="A" data-title="★ control signal 7개의 뜻">
+  <p class="eyebrow">Ch4 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>control signal 7개의 뜻</h2>
   <p class="goal">control signal 뜻. 기출 21-2·26-1 control line</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -744,8 +754,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-6" data-ch="f40" data-title="명령어별 control signal 0/1/X 표">
-  <p class="eyebrow">Ch4 · 6 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f40-6" data-ch="f40" data-pri="A" data-title="★ 명령어별 control signal 0/1/X 표">
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
   <h2>명령어별 control signal 0/1/X 표</h2>
   <p class="goal">기출 21-2: ld, sd, beq, add의 0/1/X 표 (ld = lw, sd = sw)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -775,8 +785,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-7" data-ch="f40" data-title="PCSrc = Branch AND Zero">
-  <p class="eyebrow">Ch4 · 7 <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f40-7" data-ch="f40" data-pri="A" data-title="★ PCSrc = Branch AND Zero">
+  <p class="eyebrow">Ch4 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 5분</span></p>
   <h2>PCSrc = Branch AND Zero</h2>
   <p class="goal">PCSrc만 opcode로 정할 수 없음. 빈칸 단골</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -799,9 +809,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-8" data-ch="f40" data-title="ALUOp + funct → ALU control 4비트">
-  <p class="eyebrow">Ch4 · 8 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f40-8" data-ch="f40" data-pri="B" data-title="◐ ALUOp + funct → ALU control 4비트">
+  <p class="eyebrow">Ch4 · 8 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>ALUOp + funct → ALU control 4비트</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">ALU control truth table 채우기</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -826,8 +837,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f40-9" data-ch="f40" data-title="single-cycle의 한계와 clock period">
-  <p class="eyebrow">Ch4 · 9 <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f40-9" data-ch="f40" data-pri="A" data-title="★ single-cycle의 한계와 clock period">
+  <p class="eyebrow">Ch4 · 9 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>single-cycle의 한계와 clock period</h2>
   <p class="goal">「single-cycle을 안 쓰는 이유」 서술 단골, longest path·주기 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -866,14 +877,15 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch4 · 용어 <span class="pages">약 7분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 27개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">pipelining</td><td><span class="cz on" role="button" tabindex="0">여러 명령어의 실행을 겹쳐서(overlapped) 진행하는 구현 기법. 명령어 하나의 시간은 그대로이고, 일정 시간에 끝내는 개수가 늘어난다.</span></td><td class="glp">Ch4 p.30–31</td></tr><tr><td class="glt">stage</td><td><span class="cz on" role="button" tabindex="0">pipeline에서 동시에 돌아가는 각 단계(세탁 비유: 세탁기·건조기·개기·넣기). 겹치려면 stage마다 자원(장치)이 따로 있어야 한다.</span></td><td class="glp">Ch4 p.31</td></tr><tr><td class="glt">throughput</td><td><span class="cz on" role="button" tabindex="0">단위 시간에 끝내는 일(명령어)의 양. pipelining이 늘리는 것은 이것이고, 명령어 하나의 실행 시간은 줄지 않는다.</span></td><td class="glp">Ch4 p.31, 35</td></tr><tr><td class="glt">speedup</td><td><span class="cz on" role="button" tabindex="0">몇 배 빨라졌나 = 느린 쪽 시간 ÷ 빠른 쪽 시간. 세탁 4 stage 4더미 = 16/7 ≈ 2.3, non-stop n더미 = 4n/(n + 3) → 4(= stage 수).</span></td><td class="glp">Ch4 p.31</td></tr><tr><td class="glt">IF (Instruction Fetch)</td><td><span class="cz on" role="button" tabindex="0">1번째 stage. PC 주소로 instruction memory에서 명령어를 가져온다.</span></td><td class="glp">Ch4 p.32</td></tr><tr><td class="glt">ID (Instruction Decode)</td><td><span class="cz on" role="button" tabindex="0">2번째 stage. 명령어를 해석(decode)하고 register file에서 레지스터를 읽는다.</span></td><td class="glp">Ch4 p.32</td></tr><tr><td class="glt">EX (Execute)</td><td><span class="cz on" role="button" tabindex="0">3번째 stage. ALU로 연산을 하거나 lw·sw의 메모리 주소를 계산한다.</span></td><td class="glp">Ch4 p.32, 36</td></tr><tr><td class="glt">MEM (Memory access)</td><td><span class="cz on" role="button" tabindex="0">4번째 stage. data memory의 피연산자에 접근한다(lw 읽기, sw 쓰기).</span></td><td class="glp">Ch4 p.32, 36</td></tr><tr><td class="glt">WB (Write Back)</td><td><span class="cz on" role="button" tabindex="0">5번째 stage. 결과를 레지스터에 쓴다.</span></td><td class="glp">Ch4 p.32</td></tr><tr><td class="glt">perfectly balanced</td><td><span class="cz on" role="button" tabindex="0">모든 stage 시간이 같은 상태. 이때 pipelined 명령어 간 시간 = nonpipelined 명령어 간 시간 ÷ stage 수이고, balanced가 아니면 speedup이 그보다 작다(슬라이드 예: 800/200 ≈ 4.00).</span></td><td class="glp">Ch4 p.35</td></tr><tr><td class="glt">latency</td><td><span class="cz on" role="button" tabindex="0">명령어 하나가 시작해서 끝날 때까지 걸리는 시간. pipelining은 이것을 줄이지 않는다(슬라이드 말: 개별 명령어의 실행 시간은 줄지 않음). (latency라는 이름은 슬라이드 외 보충)</span></td><td class="glp">Ch4 p.35</td></tr><tr><td class="glt">hazard</td><td><span class="cz on" role="button" tabindex="0">pipeline에서 다음 명령어를 다음 cycle에 시작하지 못하게 막는 상황. 3종 = structural, data, control hazard.</span></td><td class="glp">Ch4 p.37</td></tr><tr><td class="glt">structural hazard</td><td><span class="cz on" role="button" tabindex="0">필요한 자원이 이미 사용 중(자원 사용 충돌)인 hazard. 예: 메모리가 하나뿐이면 1번째 명령어의 MEM과 4번째 명령어의 IF가 충돌한다. 해결 = instruction memory와 data memory(또는 cache) 분리.</span></td><td class="glp">Ch4 p.37–38</td></tr><tr><td class="glt">stall</td><td><span class="cz on" role="button" tabindex="0">hazard 때문에 명령어 진행을 멈추고 기다리는 것.</span></td><td class="glp">Ch4 p.37–38</td></tr><tr><td class="glt">bubble (pipeline bubble)</td><td><span class="cz on" role="button" tabindex="0">stall 때문에 pipeline에 생기는, 아무 일도 하지 않는 빈 칸.</span></td><td class="glp">Ch4 p.38</td></tr><tr><td class="glt">data hazard</td><td><span class="cz on" role="button" tabindex="0">명령어가 앞 명령어의 데이터 읽기·쓰기 완료를 기다려야 해서 stall해야 하는 hazard. 예: add x19, ... 바로 뒤 sub x2, x19, x3은 add가 WB에서 쓸 때까지 기다리면 3 clock cycle 낭비.</span></td><td class="glp">Ch4 p.37, 39</td></tr><tr><td class="glt">dependency</td><td><span class="cz on" role="button" tabindex="0">뒤 명령어가 앞 명령어의 결과를 쓰는 관계. 너무 자주 생겨서 compiler만으로 data hazard를 모두 없애기는 만족스럽지 않다.</span></td><td class="glp">Ch4 p.39</td></tr><tr><td class="glt">forwarding (bypassing)</td><td><span class="cz on" role="button" tabindex="0">결과가 레지스터에 쓰이기를 기다리지 않고, 내부 자원(예: ALU 출력)에서 일찍 꺼내 다음 명령어 ALU 입력으로 넘기는 추가 하드웨어. destination stage가 source stage보다 시간상 뒤일 때만 가능하다.</span></td><td class="glp">Ch4 p.40</td></tr><tr><td class="glt">load-use data hazard</td><td><span class="cz on" role="button" tabindex="0">lw 바로 다음 명령어가 그 lw가 읽어 온 값을 쓰는 경우. 값은 MEM(4번째 stage) 뒤에 나오는데 다음 명령어는 EX(3번째 stage)에 필요해서, forwarding을 해도 1 cycle stall이 남는다.</span></td><td class="glp">Ch4 p.41</td></tr><tr><td class="glt">reordering (코드 재배치)</td><td><span class="cz on" role="button" tabindex="0">결과는 그대로 두고 명령어 순서를 바꿔 load-use stall을 없애는 것. 슬라이드 a = b + e; c = b + f 예: lw x4를 셋째 자리로 올려 forwarding 있을 때 2 cycle 적다.</span></td><td class="glp">Ch4 p.42</td></tr><tr><td class="glt">control hazard (branch hazard)</td><td><span class="cz on" role="button" tabindex="0">다음에 가져올 명령어가 분기 결과에 달려 있는 hazard. 분기를 ID stage에서 판단하는 하드웨어를 넣어도 1 cycle stall이 생긴다.</span></td><td class="glp">Ch4 p.37, 43</td></tr><tr><td class="glt">stall penalty</td><td><span class="cz on" role="button" tabindex="0">stall 때문에 잃는 시간. pipeline이 길면 분기 결과를 일찍 알기 어려워 감당할 수 없을 만큼 커진다.</span></td><td class="glp">Ch4 p.44</td></tr><tr><td class="glt">branch prediction</td><td><span class="cz on" role="button" tabindex="0">분기 결과를 기다리지 않고 예측해서 다음 명령어를 가져오는 것. 맞으면 stall 없음, 틀리면 stall. 가장 단순한 방법 = 항상 not taken으로 예측.</span></td><td class="glp">Ch4 p.44</td></tr><tr><td class="glt">taken / not taken (untaken)</td><td><span class="cz on" role="button" tabindex="0">taken = 분기가 실제로 branch target address로 점프함, not taken = 점프하지 않고 바로 다음 명령어로 감. 「항상 not taken」 예측은 분기가 taken일 때만 stall한다.</span></td><td class="glp">Ch4 p.44–45</td></tr><tr><td class="glt">static branch prediction</td><td><span class="cz on" role="button" tabindex="0">전형적인 분기 행동에 근거한 고정 규칙으로 예측. backward branch는 taken, forward branch는 not taken으로 예측한다.</span></td><td class="glp">Ch4 p.45</td></tr><tr><td class="glt">backward branch · forward branch</td><td><span class="cz on" role="button" tabindex="0">backward branch = 더 작은(위쪽) 주소로 가는 분기, 반복문 맨 아래에서 위로 돌아가는 분기라 taken으로 예측. forward branch = 더 큰(아래쪽) 주소로 가는 분기, not taken으로 예측.</span></td><td class="glp">Ch4 p.45</td></tr><tr><td class="glt">dynamic branch prediction</td><td><span class="cz on" role="button" tabindex="0">분기마다 실제 행동(예: 최근 이력)을 하드웨어가 기록해서, 그 추세가 이어진다고 보고 예측. 틀리면 다시 fetch하는 동안 stall하고 이력을 갱신한다.</span></td><td class="glp">Ch4 p.45</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-1" data-ch="f4a" data-title="Pipelining 개요와 세탁 비유">
-  <p class="eyebrow">Ch4 · 1 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4a-1" data-ch="f4a" data-pri="B" data-title="◐ Pipelining 개요와 세탁 비유">
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>Pipelining 개요와 세탁 비유</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">pipelining 정의와 「throughput은 늘고 한 개 시간은 그대로」는 T/F 단골. 16/7, 4n/(n + 3) 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -903,8 +915,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-2" data-ch="f4a" data-title="RISC-V 5 stage와 pipeline에 맞춘 ISA">
-  <p class="eyebrow">Ch4 · 2 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f4a-2" data-ch="f4a" data-pri="A" data-title="★ RISC-V 5 stage와 pipeline에 맞춘 ISA">
+  <p class="eyebrow">Ch4 · 2 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>RISC-V 5 stage와 pipeline에 맞춘 ISA</h2>
   <p class="goal">5 stage 이름·순서·하는 일은 빈칸 단골. ISA가 pipelining에 유리한 이유 3가지</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -932,8 +944,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-3" data-ch="f4a" data-title="Single-cycle vs pipeline 성능과 speedup">
-  <p class="eyebrow">Ch4 · 3 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f4a-3" data-ch="f4a" data-pri="A" data-title="★ Single-cycle vs pipeline 성능과 speedup">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>Single-cycle vs pipeline 성능과 speedup</h2>
   <p class="goal">stage 시간 표로 clock cycle·n개 실행 시간·speedup을 구하는 계산 문제</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -965,8 +977,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-4" data-ch="f4a" data-title="Hazard 3종과 structural hazard">
-  <p class="eyebrow">Ch4 · 4 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f4a-4" data-ch="f4a" data-pri="A" data-title="★ Hazard 3종과 structural hazard">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>Hazard 3종과 structural hazard</h2>
   <p class="goal">hazard 정의·3종 이름 쓰기, structural hazard 예(메모리 하나)와 해결(instruction·data memory 분리)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -993,8 +1005,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-5" data-ch="f4a" data-title="Data hazard · forwarding · load-use">
-  <p class="eyebrow">Ch4 · 5 <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f4a-5" data-ch="f4a" data-pri="A" data-title="★ Data hazard · forwarding · load-use">
+  <p class="eyebrow">Ch4 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>Data hazard · forwarding · load-use</h2>
   <p class="goal">forwarding(bypassing) 정의, forwarding 가능 조건, load-use는 forwarding해도 1 cycle stall: stall 포함 cycle 수 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1027,9 +1039,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-6" data-ch="f4a" data-title="코드 재배치로 stall 줄이기">
-  <p class="eyebrow">Ch4 · 6 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4a-6" data-ch="f4a" data-pri="B" data-title="◐ 코드 재배치로 stall 줄이기">
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>코드 재배치로 stall 줄이기</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">load-use stall 위치 찾기, 재배치 후 몇 cycle 줄어드는지(슬라이드: 2 cycle) 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1059,8 +1072,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-7" data-ch="f4a" data-title="Control hazard와 branch prediction(static)">
-  <p class="eyebrow">Ch4 · 7 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f4a-7" data-ch="f4a" data-pri="A" data-title="★ Control hazard와 branch prediction(static)">
+  <p class="eyebrow">Ch4 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>Control hazard와 branch prediction(static)</h2>
   <p class="goal">control(branch) hazard 정의, ID stage 분기 판단에도 1 cycle stall, 「항상 not taken」 예측, static prediction 규칙(backward taken·forward not taken)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -1103,14 +1116,15 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch4 · 용어 <span class="pages">약 9분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 34개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">pipelined datapath</td><td><span class="cz on" role="button" tabindex="0">명령어 실행을 IF, ID, EX, MEM, WB 다섯 stage로 나눈 datapath. stage마다 다른 명령어가 있어 한 clock cycle에 최대(Up to) 5개 명령어가 실행 중이다</span></td><td class="glp">Ch4 p.46</td></tr><tr><td class="glt">pipeline register</td><td><span class="cz on" role="button" tabindex="0">stage 사이에 두는 레지스터. 앞 cycle에 만든 정보를 붙잡아 다음 stage로 넘긴다. 지나가는 선의 데이터를 모두 담을 만큼 넓어야 하고, 따로 쓰기 신호 없이 매 clock cycle 쓰인다</span></td><td class="glp">Ch4 p.47</td></tr><tr><td class="glt">IF/ID</td><td><span class="cz on" role="button" tabindex="0">IF와 ID 사이의 pipeline register. 가져온 명령어와 PC 주소를 담으며 폭은 32 + 32 = 64비트다</span></td><td class="glp">Ch4 p.47</td></tr><tr><td class="glt">ID/EX</td><td><span class="cz on" role="button" tabindex="0">ID와 EX 사이의 pipeline register. register file에서 읽은 값 2개와 sign-extend된 즉시값, rd, control line 7개를 담는다</span></td><td class="glp">Ch4 p.49</td></tr><tr><td class="glt">EX/MEM</td><td><span class="cz on" role="button" tabindex="0">EX와 MEM 사이의 pipeline register. ALU 결과(lw·sw는 메모리 주소), sw가 저장할 두 번째 레지스터 값, rd, control line 5개를 담는다</span></td><td class="glp">Ch4 p.50</td></tr><tr><td class="glt">MEM/WB</td><td><span class="cz on" role="button" tabindex="0">MEM과 WB 사이의 pipeline register. data memory에서 읽은 데이터(또는 ALU 결과), rd, control line 2개를 담는다</span></td><td class="glp">Ch4 p.51</td></tr><tr><td class="glt">Wrong register number</td><td><span class="cz on" role="button" tabindex="0">처음 datapath의 버그. WB에서 쓸 레지스터 번호를 IF/ID의 명령어에서 가져오는데, 그때 IF/ID에는 한참 뒤 명령어가 있어 엉뚱한 레지스터에 쓴다</span></td><td class="glp">Ch4 p.52</td></tr><tr><td class="glt">rd (destination register number)</td><td><span class="cz on" role="button" tabindex="0">결과를 쓸 목적지 레지스터 번호. WB에서 쓰는 모든 명령어의 rd를 ID/EX → EX/MEM → MEM/WB 순서로 넘겨 WB에서 쓸 레지스터를 지정한다</span></td><td class="glp">Ch4 p.53</td></tr><tr><td class="glt">Multiple Clock Cycle Pipeline Diagram</td><td><span class="cz on" role="button" tabindex="0">여러 명령어가 여러 cycle 동안 지나가는 모습을 한 그림에 그린 것. 시간은 왼쪽 → 오른쪽(CC1, CC2, …), 명령어는 위 → 아래로 진행한다</span></td><td class="glp">Ch4 p.57</td></tr><tr><td class="glt">physical resources (IM, Reg, ALU, DM)</td><td><span class="cz on" role="button" tabindex="0">multiple clock cycle diagram (1)이 stage마다 그리는 부품. IM = instruction memory, Reg = register file, DM = data memory</span></td><td class="glp">Ch4 p.57</td></tr><tr><td class="glt">traditional multiple clock cycle pipeline diagram</td><td><span class="cz on" role="button" tabindex="0">physical resource 그림 대신 칸에 stage 이름(Instruction fetch, Instruction decode, Execution, Data access, Write-back)을 쓰는 방식</span></td><td class="glp">Ch4 p.58</td></tr><tr><td class="glt">Single Clock Cycle Pipeline Diagram</td><td><span class="cz on" role="button" tabindex="0">한 clock cycle 동안 datapath 전체 상태를 그린 것. multiple clock cycle diagram을 그 cycle에서 세로로 자른 단면(vertical slice)이다</span></td><td class="glp">Ch4 p.59</td></tr><tr><td class="glt">Pipelined Control</td><td><span class="cz on" role="button" tabindex="0">단일 사이클의 ALU control logic, branch logic, control line을 그대로 쓰고 뜻도 바뀌지 않는다. pipeline register와 PC에는 따로 쓰기 신호가 없다</span></td><td class="glp">Ch4 p.60</td></tr><tr><td class="glt">Control Lines (stage별)</td><td><span class="cz on" role="button" tabindex="0">IF·ID: Nothing special / EX: ALUOp, ALUSrc / MEM: MemRead, MemWrite, Branch / WB: MemtoReg, RegWrite</span></td><td class="glp">Ch4 p.61</td></tr><tr><td class="glt">Control Lines for the Final Three Stages</td><td><span class="cz on" role="button" tabindex="0">control 정보는 ID stage에서 만들어 pipeline register에 실어 보낸다. ID/EX = 7개, EX/MEM = 5개, MEM/WB = 2개(쓴 stage의 신호가 떨어져 나감)</span></td><td class="glp">Ch4 p.62</td></tr><tr><td class="glt">ID/EX.RegisterRs1</td><td><span class="cz on" role="button" tabindex="0">「pipeline register 이름.칸 이름」 표기. ID/EX에 들어 있는 rs1의 레지스터 번호(값이 아님) = 지금 EX에 있는 명령어가 읽는 레지스터. Rs2도 같은 방식</span></td><td class="glp">Ch4 p.65</td></tr><tr><td class="glt">EX/MEM.RegisterRd / MEM/WB.RegisterRd</td><td><span class="cz on" role="button" tabindex="0">EX/MEM.RegisterRd = 바로 앞 명령어(지금 MEM)의 목적지 번호, MEM/WB.RegisterRd = 두 칸 앞 명령어(지금 WB)의 목적지 번호</span></td><td class="glp">Ch4 p.65</td></tr><tr><td class="glt">data hazard conditions 1a·1b</td><td><span class="cz on" role="button" tabindex="0">1a. EX/MEM.RegisterRd = ID/EX.RegisterRs1, 1b. EX/MEM.RegisterRd = ID/EX.RegisterRs2 → EX/MEM에서 forward</span></td><td class="glp">Ch4 p.65</td></tr><tr><td class="glt">data hazard conditions 2a·2b</td><td><span class="cz on" role="button" tabindex="0">2a. MEM/WB.RegisterRd = ID/EX.RegisterRs1, 2b. MEM/WB.RegisterRd = ID/EX.RegisterRs2 → MEM/WB에서 forward</span></td><td class="glp">Ch4 p.65</td></tr><tr><td class="glt">Double Data Hazard</td><td><span class="cz on" role="button" tabindex="0">1번 조건과 2번 조건이 동시에 맞는 경우. 가장 최근 값(the most recent data)인 EX/MEM에서 forward한다</span></td><td class="glp">Ch4 p.66</td></tr><tr><td class="glt">EX/MEM.RegWrite, MEM/WB.RegWrite</td><td><span class="cz on" role="button" tabindex="0">forward하는 명령어가 레지스터에 실제로 쓸 때(RegWrite = 1)만 forward한다는 조건</span></td><td class="glp">Ch4 p.66</td></tr><tr><td class="glt">RegisterRd ≠ 0</td><td><span class="cz on" role="button" tabindex="0">EX/MEM.RegisterRd ≠ 0, MEM/WB.RegisterRd ≠ 0. 목적지가 x0이면 forward하지 않는다(x0은 항상 0)</span></td><td class="glp">Ch4 p.66</td></tr><tr><td class="glt">Forwarding Unit</td><td><span class="cz on" role="button" tabindex="0">EX stage의 ALU 입력 MUX를 고르는 신호 ForwardA·ForwardB를 만드는 장치. ID/EX의 Rs1·Rs2와 EX/MEM·MEM/WB의 Rd·RegWrite를 입력으로 받는다</span></td><td class="glp">Ch4 p.68</td></tr><tr><td class="glt">forwarding paths (forwarding multiplexor)</td><td><span class="cz on" role="button" tabindex="0">ALU 입력 MUX를 3입력으로 늘려 register file 값 또는 forward된 값(EX/MEM, MEM/WB) 중 하나를 고르게 한 경로</span></td><td class="glp">Ch4 p.68</td></tr><tr><td class="glt">ForwardA</td><td><span class="cz on" role="button" tabindex="0">ALU 첫째 입력(rs1 쪽) MUX 선택 신호. 00 = register file(ID/EX), 10 = EX/MEM, 01 = MEM/WB</span></td><td class="glp">Ch4 p.69</td></tr><tr><td class="glt">ForwardB</td><td><span class="cz on" role="button" tabindex="0">ALU 둘째 입력(rs2 쪽) MUX 선택 신호. 값의 뜻은 ForwardA와 같다(00 = register file, 10 = EX/MEM, 01 = MEM/WB). 그 뒤에 ALUSrc MUX가 있다</span></td><td class="glp">Ch4 p.69</td></tr><tr><td class="glt">EX hazard</td><td><span class="cz on" role="button" tabindex="0">바로 앞 명령어와의 hazard. if ((EX/MEM.RegWrite) and (EX/MEM.RegisterRd ≠ 0) and (EX/MEM.RegisterRd = ID/EX.RegisterRs1)) ForwardA = 10 (Rs2면 ForwardB = 10)</span></td><td class="glp">Ch4 p.69</td></tr><tr><td class="glt">MEM hazard</td><td><span class="cz on" role="button" tabindex="0">두 칸 앞 명령어와의 hazard. MEM/WB.RegWrite and MEM/WB.RegisterRd ≠ 0 and MEM/WB.RegisterRd = ID/EX.RegisterRs1이고, EX hazard 조건이 아닐 때(not(…))만 ForwardA = 01. not( )이 double data hazard 처리</span></td><td class="glp">Ch4 p.69</td></tr><tr><td class="glt">Load-Use Hazard</td><td><span class="cz on" role="button" tabindex="0">load 바로 다음 명령어가 load가 쓸 레지스터를 읽는 경우. 데이터가 MEM 끝에 나와 forwarding으로 해결 못 함(Cannot go backward) → 1 cycle stall</span></td><td class="glp">Ch4 p.70</td></tr><tr><td class="glt">Hazard Detection Unit</td><td><span class="cz on" role="button" tabindex="0">load-use hazard를 찾아 stall을 넣는 장치. stall을 끼울 수 있도록 ID stage에서 동작한다</span></td><td class="glp">Ch4 p.71</td></tr><tr><td class="glt">hazard detection 조건</td><td><span class="cz on" role="button" tabindex="0">if ((ID/EX.MemRead) and ((ID/EX.RegisterRd = IF/ID.RegisterRs1) or (ID/EX.RegisterRd = IF/ID.RegisterRs2))) stall the pipeline. ID/EX.MemRead = EX의 명령어가 load인지 확인(슬라이드 인쇄는 여는 괄호 하나 빠짐)</span></td><td class="glp">Ch4 p.71</td></tr><tr><td class="glt">stall the pipeline</td><td><span class="cz on" role="button" tabindex="0">두 동작: 1) PC와 IF/ID 갱신을 막는다(ID 명령어 다시 decode, IF 명령어 다시 fetch) 2) ID/EX의 control 값을 0으로 만든다</span></td><td class="glp">Ch4 p.71</td></tr><tr><td class="glt">nop (no operation) / bubble</td><td><span class="cz on" role="button" tabindex="0">ID/EX control 값이 모두 0이라 EX, MEM, WB가 아무 일도 하지 않는 빈 명령어. 그림에서 bubble로 그리고, 그 뒤 명령어는 모두 1 cycle 늦어진다</span></td><td class="glp">Ch4 p.71</td></tr><tr><td class="glt">PCWrite / IF/IDWrite</td><td><span class="cz on" role="button" tabindex="0">hazard detection unit이 내는 신호로 PC와 IF/ID의 갱신을 막는다. 함께 Control과 ID/EX 사이에 0을 고르는 MUX를 더해 nop을 넣는다(그림에 IF/DWrite로 표기)</span></td><td class="glp">Ch4 p.73</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-1" data-ch="f4b" data-title="5-stage pipelined datapath">
-  <p class="eyebrow">Ch4 · 1 <span class="pages">약 6분</span></p>
+<section class="lesson nchunk" id="f4b-1" data-ch="f4b" data-pri="B" data-title="◐ 5-stage pipelined datapath">
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 3분</span></p>
   <h2>5-stage pipelined datapath</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: 5 stage 이름(약어 ↔ 하는 일), 한 clock cycle에 최대 몇 개 명령어가 실행 중인지 [Ch4 p.46]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1135,8 +1149,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-2" data-ch="f4b" data-title="pipeline register 4개">
-  <p class="eyebrow">Ch4 · 2 <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f4b-2" data-ch="f4b" data-pri="A" data-title="★ pipeline register 4개">
+  <p class="eyebrow">Ch4 · 2 <span class="pri pri-A">★ 필수</span> <span class="pages">약 5분</span></p>
   <h2>pipeline register 4개</h2>
   <p class="goal">시험 포인트: pipeline register 이름 4개, 필요한 이유, IF/ID 폭 64비트 [Ch4 p.47]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -1161,9 +1175,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-3" data-ch="f4b" data-title="load·store의 stage별 흐름과 rd 보존">
-  <p class="eyebrow">Ch4 · 3 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f4b-3" data-ch="f4b" data-pri="B" data-title="◐ load·store의 stage별 흐름과 rd 보존">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>load·store의 stage별 흐름과 rd 보존</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: 어느 값이 어느 pipeline register에 들어가는가, WB의 Wrong register number 문제와 rd 전달 순서(p.53), sw의 WB [Ch4 p.48–56]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1190,9 +1205,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-4" data-ch="f4b" data-title="multiple · single clock cycle pipeline diagram">
-  <p class="eyebrow">Ch4 · 4 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4b-4" data-ch="f4b" data-pri="B" data-title="◐ multiple · single clock cycle pipeline diagram">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>multiple · single clock cycle pipeline diagram</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: 두 diagram의 차이, 특정 cycle에 어느 명령어가 어느 stage에 있는지 [Ch4 p.57–59]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1220,9 +1236,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-5" data-ch="f4b" data-title="pipelined control: stage별 control signal">
-  <p class="eyebrow">Ch4 · 5 <span class="pages">약 8분</span></p>
+<section class="lesson nchunk" id="f4b-5" data-ch="f4b" data-pri="B" data-title="◐ pipelined control: stage별 control signal">
+  <p class="eyebrow">Ch4 · 5 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>pipelined control: stage별 control signal</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: EX·MEM·WB stage별 control signal 나누기, ID/EX 7 · EX/MEM 5 · MEM/WB 2, 명령어별 control 값 표 [Ch4 p.60–63]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1249,8 +1266,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-6" data-ch="f4b" data-title="data hazard 표기와 forwarding 조건 1a~2b">
-  <p class="eyebrow">Ch4 · 6 <span class="pages">약 8분</span></p>
+<section class="lesson nchunk" id="f4b-6" data-ch="f4b" data-pri="A" data-title="★ data hazard 표기와 forwarding 조건 1a~2b">
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 8분</span></p>
   <h2>data hazard 표기와 forwarding 조건 1a~2b</h2>
   <p class="goal">시험 포인트: EX/MEM.RegisterRd 같은 표기, 조건 1a·1b·2a·2b, double data hazard, RegWrite·Rd ≠ 0 조건 [Ch4 p.64–67]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -1279,8 +1296,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-7" data-ch="f4b" data-title="forwarding unit과 ForwardA·ForwardB 조건식">
-  <p class="eyebrow">Ch4 · 7 <span class="pages">약 12분</span></p>
+<section class="lesson nchunk" id="f4b-7" data-ch="f4b" data-pri="A" data-title="★ forwarding unit과 ForwardA·ForwardB 조건식">
+  <p class="eyebrow">Ch4 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 12분</span></p>
   <h2>forwarding unit과 ForwardA·ForwardB 조건식</h2>
   <p class="goal">시험 포인트: ForwardA/B 값 00·10·01의 뜻, EX hazard·MEM hazard 조건식 빈칸, 명령어 열에서 ForwardA/B 값 추적 [Ch4 p.68–69]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1313,8 +1330,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-8" data-ch="f4b" data-title="load-use hazard: hazard detection unit과 stall">
-  <p class="eyebrow">Ch4 · 8 <span class="pages">약 12분</span></p>
+<section class="lesson nchunk" id="f4b-8" data-ch="f4b" data-pri="A" data-title="★ load-use hazard: hazard detection unit과 stall">
+  <p class="eyebrow">Ch4 · 8 <span class="pri pri-A">★ 필수</span> <span class="pages">약 12분</span></p>
   <h2>load-use hazard: hazard detection unit과 stall</h2>
   <p class="goal">시험 포인트: forwarding으로 안 되는 이유, hazard detection unit 조건식, stall 두 동작(PC·IF/ID 갱신 막기, control 0 = nop), stall 필요 여부 추적 [Ch4 p.70–73]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1356,13 +1373,13 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch4 · 용어 <span class="pages">약 9분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 34개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">flush</td><td><span class="cz on" role="button" tabindex="0">잘못 fetch한 명령어를 버리는 것. 기본 설계는 branch 결과를 MEM에서 알아 taken이면 뒤 명령어 3개를 control 값 0으로 만들어 flush한다</span></td><td class="glp">Ch4 p.74</td></tr><tr><td class="glt">target address adder</td><td><span class="cz on" role="button" tabindex="0">branch target address(PC + immediate × 2)를 계산하는 가산기. branch 결정을 ID로 당기려고 ID stage로 옮긴다</span></td><td class="glp">Ch4 p.75</td></tr><tr><td class="glt">register comparator</td><td><span class="cz on" role="button" tabindex="0">branch 조건(두 레지스터 값이 같은가)을 판단하는 비교기. 그림의 「=」 상자로 ID stage에 둔다</span></td><td class="glp">Ch4 p.75</td></tr><tr><td class="glt">IF.Flush</td><td><span class="cz on" role="button" tabindex="0">IF stage 명령어를 flush하는 control line. IF/ID의 명령어 칸을 0으로 만들어 fetch한 명령어를 nop으로 바꾼다. ID 결정이면 taken branch의 bubble은 1개</span></td><td class="glp">Ch4 p.75</td></tr><tr><td class="glt">equality test</td><td><span class="cz on" role="button" tabindex="0">branch의 두 레지스터가 같은지 보는 비교. ID로 옮기면 새 forwarding logic이 필요하다</span></td><td class="glp">Ch4 p.78</td></tr><tr><td class="glt">bypassed source operands</td><td><span class="cz on" role="button" tabindex="0">branch가 비교할 값을 forwarding으로 받은 것. EX/MEM 또는 MEM/WB pipeline register에서 온다</span></td><td class="glp">Ch4 p.78</td></tr><tr><td class="glt">Data Hazard for Branches</td><td><span class="cz on" role="button" tabindex="0">dependency 있는 ALU 명령어가 branch 바로 앞이면 1 cycle stall, load가 바로 앞이면 2 cycle stall</span></td><td class="glp">Ch4 p.78</td></tr><tr><td class="glt">branch penalty</td><td><span class="cz on" role="button" tabindex="0">taken branch 때문에 잃는 cycle 수. 결정이 MEM이면 3, ID면 1이고, pipeline이 깊을수록(deeper pipelines) 커진다</span></td><td class="glp">Ch4 p.79</td></tr><tr><td class="glt">Dynamic Branch Prediction</td><td><span class="cz on" role="button" tabindex="0">runtime 정보로 실행 중에 branch를 예측하는 것. past behavior(과거 행동)를 표로 유지하고 표를 찾아 예측한다</span></td><td class="glp">Ch4 p.79</td></tr><tr><td class="glt">branch prediction buffer (branch history table)</td><td><span class="cz on" role="button" tabindex="0">IF stage에 있는 작은 메모리. branch 명령어 주소로 index하고, 칸마다 최근에 taken이었는지 1비트를 담는다</span></td><td class="glp">Ch4 p.79</td></tr><tr><td class="glt">fall-through</td><td><span class="cz on" role="button" tabindex="0">branch가 not taken일 때 이어서 실행할 순차 다음 주소. 예측에 따라 fall-through 또는 target에서 fetch를 시작한다</span></td><td class="glp">Ch4 p.79</td></tr><tr><td class="glt">prediction bit</td><td><span class="cz on" role="button" tabindex="0">branch prediction buffer 칸의 예측 비트. 예측이 틀리면 pipeline을 flush하고 이 비트를 뒤집어(inverted) 다시 저장한다</span></td><td class="glp">Ch4 p.79</td></tr><tr><td class="glt">1-bit Predictor</td><td><span class="cz on" role="button" tabindex="0">상태 둘(predict taken, predict not taken). 다음 예측 = 이번 실제 결과</span></td><td class="glp">Ch4 p.80</td></tr><tr><td class="glt">mispredict</td><td><span class="cz on" role="button" tabindex="0">예측이 실제 결과와 다른 것. 1-bit는 inner loop branch를 두 번 mispredict한다(마지막 반복에서 taken으로, 다음 바퀴 첫 반복에서 not taken으로)</span></td><td class="glp">Ch4 p.80</td></tr><tr><td class="glt">inner loop / outer loop</td><td><span class="cz on" role="button" tabindex="0">안쪽 루프 / 바깥 루프. inner loop 끝 branch는 반복 중 T, 마지막만 N이라 1-bit의 약점(shortcoming)이 드러난다</span></td><td class="glp">Ch4 p.80</td></tr><tr><td class="glt">2-bit Predictor</td><td><span class="cz on" role="button" tabindex="0">상태 넷. 예측이 두 번 틀려야 바뀐다. Taken이면 strongly taken 쪽, Not taken이면 strongly not taken 쪽으로 한 칸(끝에서는 제자리)</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">strongly taken</td><td><span class="cz on" role="button" tabindex="0">2-bit의 맨 끝 taken 상태(표기 T^S). 예측 taken, Not taken 한 번이면 weakly taken으로</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">weakly taken</td><td><span class="cz on" role="button" tabindex="0">2-bit의 약한 taken 상태(표기 T^W). 예측 taken, Taken이면 strongly taken, Not taken이면 weakly not taken으로</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">weakly not taken</td><td><span class="cz on" role="button" tabindex="0">2-bit의 약한 not taken 상태(표기 N^W). 예측 not taken, Taken이면 weakly taken, Not taken이면 strongly not taken으로. 슬라이드 표의 init</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">strongly not taken</td><td><span class="cz on" role="button" tabindex="0">2-bit의 맨 끝 not taken 상태. 예측 not taken, Taken 한 번이면 weakly not taken으로</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">predict rate</td><td><span class="cz on" role="button" tabindex="0">예측이 맞은 비율. 슬라이드 표(T T T N 반복)에서 1-bit(init not taken) 약 50%, 2-bit(init weakly not taken) 약 75%</span></td><td class="glp">Ch4 p.81</td></tr><tr><td class="glt">exception</td><td><span class="cz on" role="button" tabindex="0">원인이 내부든 외부든 예상 밖의 control flow(명령어 실행 순서) 변화 전체</span></td><td class="glp">Ch4 p.82</td></tr><tr><td class="glt">interrupt</td><td><span class="cz on" role="button" tabindex="0">exception 중 외부 원인으로 생긴 사건. 같은 방식을 I/O 장치가 프로세서와 통신하는 데로 넓힌 것</span></td><td class="glp">Ch4 p.82</td></tr><tr><td class="glt">undefined instruction / hardware malfunction</td><td><span class="cz on" role="button" tabindex="0">exception을 처음 만든 목적인 프로세서 안의 예상 밖 사건 예: 정의되지 않은 명령어 / 하드웨어 고장. 예제의 hardware malfunction은 SCAUSE = 12</span></td><td class="glp">Ch4 p.82</td></tr><tr><td class="glt">critical timing path</td><td><span class="cz on" role="button" tabindex="0">clock cycle 길이를 정하는 경로. exception 감지·처리는 흔히 이 경로 위에 있다</span></td><td class="glp">Ch4 p.82</td></tr><tr><td class="glt">SEPC (supervisor exception program counter)</td><td><span class="cz on" role="button" tabindex="0">exception을 일으킨 명령어의 주소를 저장하는 레지스터. 다음 명령어가 아니라 그 명령어 자신의 주소(예: SEPC = 4C)</span></td><td class="glp">Ch4 p.83</td></tr><tr><td class="glt">exception handler</td><td><span class="cz on" role="button" tabindex="0">exception을 처리하는 OS 코드. 프로세서가 정해진 주소의 OS로 제어를 넘긴 뒤 실행된다</span></td><td class="glp">Ch4 p.83</td></tr><tr><td class="glt">SCAUSE (supervisor exception cause register)</td><td><span class="cz on" role="button" tabindex="0">exception 원인을 나타내는 칸을 담는 레지스터(예: hardware malfunction = 12)</span></td><td class="glp">Ch4 p.83</td></tr><tr><td class="glt">vectored interrupt</td><td><span class="cz on" role="button" tabindex="0">handler 주소 자체가 exception 원인을 나타내는 방식(x86 등)</span></td><td class="glp">Ch4 p.83</td></tr><tr><td class="glt">single interrupt entry point</td><td><span class="cz on" role="button" tabindex="0">exception이 나면 가는 하나뿐인 주소. 이 강의는 1C090000(16진)</span></td><td class="glp">Ch4 p.83</td></tr><tr><td class="glt">STVEC (supervisor trap vector)</td><td><span class="cz on" role="button" tabindex="0">실제 RISC-V에서 OS가 exception entry address를 저장하는 레지스터</span></td><td class="glp">Ch4 p.84</td></tr><tr><td class="glt">deasserting of control lines</td><td><span class="cz on" role="button" tabindex="0">control line을 0으로 내리는 것. pipeline은 exception을 control hazard로 다뤄 taken branch 방식에 이것과 exception 정보 저장을 더한다</span></td><td class="glp">Ch4 p.84</td></tr><tr><td class="glt">offending instruction</td><td><span class="cz on" role="button" tabindex="0">exception을 일으킨 명령어(p.83은 unfortunate instruction). 이보다 앞 명령어는 끝까지 complete된다</span></td><td class="glp">Ch4 p.85</td></tr><tr><td class="glt">ID.Flush / EX.Flush</td><td><span class="cz on" role="button" tabindex="0">ID·EX stage 명령어를 flush하는 control line. EX에서 exception이면 IF.Flush = ID.Flush = EX.Flush = 1, 다음 PC = 1C090000, bubble 3개</span></td><td class="glp">Ch4 p.85</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-1" data-ch="f4c" data-title="branch 결정을 ID로 당기기와 IF.Flush">
-  <p class="eyebrow">Ch4 · 1 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f4c-1" data-ch="f4c" data-pri="A" data-title="★ branch 결정을 ID로 당기기와 IF.Flush">
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>branch 결정을 ID로 당기기와 IF.Flush</h2>
   <p class="goal">control hazard 정의, branch 결정을 당기는 데 필요한 두 장치(target address adder·register comparator), IF.Flush 두 동작, taken branch의 penalty cycle 수</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1394,9 +1411,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-2" data-ch="f4c" data-title="Branch Taken 예제(clock 3·4)">
-  <p class="eyebrow">Ch4 · 2 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4c-2" data-ch="f4c" data-pri="B" data-title="◐ Branch Taken 예제(clock 3·4)">
+  <p class="eyebrow">Ch4 · 2 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>Branch Taken 예제(clock 3·4)</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">p.75–77 그림 예제: target address 40 + 16 × 2 = 72, clock 3에 ID가 taken 결정, clock 4에 72번지 fetch·bubble 1개</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1425,9 +1443,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-3" data-ch="f4c" data-title="Data Hazard for Branches(1·2 cycle stall)">
-  <p class="eyebrow">Ch4 · 3 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4c-3" data-ch="f4c" data-pri="B" data-title="◐ Data Hazard for Branches(1·2 cycle stall)">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>Data Hazard for Branches(1·2 cycle stall)</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">p.78: ID에서 비교하면 새 forwarding logic 필요, 바로 앞이 ALU 명령어면 1 cycle, load면 2 cycle stall</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1457,8 +1476,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-4" data-ch="f4c" data-title="dynamic branch prediction과 1-bit predictor">
-  <p class="eyebrow">Ch4 · 4 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f4c-4" data-ch="f4c" data-pri="A" data-title="★ dynamic branch prediction과 1-bit predictor">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>dynamic branch prediction과 1-bit predictor</h2>
   <p class="goal">p.79–80: dynamic branch prediction 정의, branch prediction buffer(branch history table)의 위치·내용, branch 실행 3단계, 1-bit 상태도와 inner loop 2번 mispredict</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1491,8 +1510,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-5" data-ch="f4c" data-title="2-bit predictor 상태도와 추적">
-  <p class="eyebrow">Ch4 · 5 <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f4c-5" data-ch="f4c" data-pri="A" data-title="★ 2-bit predictor 상태도와 추적">
+  <p class="eyebrow">Ch4 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>2-bit predictor 상태도와 추적</h2>
   <p class="goal">p.81: 두 번 틀려야 예측이 바뀜, 상태 4개(strongly/weakly taken, weakly/strongly not taken), 1-bit vs 2-bit 표 추적(~50% vs ~75%)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1524,9 +1543,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-6" data-ch="f4c" data-title="exception·interrupt와 pipeline에서 exception 처리">
-  <p class="eyebrow">Ch4 · 6 <span class="pages">약 13분</span></p>
+<section class="lesson nchunk" id="f4c-6" data-ch="f4c" data-pri="B" data-title="◐ exception·interrupt와 pipeline에서 exception 처리">
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 7분</span></p>
   <h2>exception·interrupt와 pipeline에서 exception 처리</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">p.82–87: exception vs interrupt 정의, SEPC·SCAUSE·vectored interrupt·1C090000·STVEC, exception = control hazard, add x1, x2, x1 예제(Flush 셋·SEPC = 4C·SCAUSE = 12·bubble 3개)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1574,13 +1594,13 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch5 · 용어 <span class="pages">약 9분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 35개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">principle of locality</td><td><span class="cz on" role="button" tabindex="0">프로그램은 어느 순간에 주소 공간의 작은 부분만, 최근에 쓴 주소나 그 근처를 다시 쓰는 성질. temporal locality와 spatial locality 두 종류가 있다.</span></td><td class="glp">Ch5 p.2</td></tr><tr><td class="glt">temporal locality</td><td><span class="cz on" role="button" tabindex="0">한 번 쓴 항목을 곧 다시 쓸 가능성이 높다는 성질(「또」). 예: 반복문 안의 명령어, p.3 예제에서 매 반복 쓰는 sum.</span></td><td class="glp">Ch5 p.2</td></tr><tr><td class="glt">spatial locality</td><td><span class="cz on" role="button" tabindex="0">한 항목을 쓰면 그 근처 주소를 곧 쓸 가능성이 높다는 성질(「옆」). 예: 차례로 실행되는 명령어, 배열 a[i]를 차례로 읽기.</span></td><td class="glp">Ch5 p.2</td></tr><tr><td class="glt">memory hierarchy</td><td><span class="cz on" role="button" tabindex="0">속도와 크기가 다른 메모리를 여러 층으로 쌓은 구조. 빠른 메모리는 비싸서 작게 프로세서 가까이, 크고 느린 메모리는 멀리 둔다. 모든 데이터는 맨 아래 층에 있다.</span></td><td class="glp">Ch5 p.4</td></tr><tr><td class="glt">upper level / lower level</td><td><span class="cz on" role="button" tabindex="0">데이터는 한 번에 이웃한 두 층 사이에서만 복사된다. upper level = 프로세서에 가깝고 작고 빠르고 비싼 층(예: cache, SRAM), lower level = 크고 느린 층(예: main memory, DRAM).</span></td><td class="glp">Ch5 p.5</td></tr><tr><td class="glt">block (line)</td><td><span class="cz on" role="button" tabindex="0">두 층 사이에서 옮기는 정보의 최소 단위. block과 line은 같은 말이다.</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">hit / miss</td><td><span class="cz on" role="button" tabindex="0">찾는 데이터가 upper level에 있으면 hit, 없으면 miss. miss면 lower level에서 그 데이터가 든 block을 가져온다.</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">hit rate</td><td><span class="cz on" role="button" tabindex="0">hit 수 ÷ 접근 수. 예: 9번 접근 중 hit 4번이면 hit rate = 4/9.</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">miss rate</td><td><span class="cz on" role="button" tabindex="0">miss 수 ÷ 접근 수 = 1 − hit rate. 예: hit rate 4/9이면 miss rate = 5/9.</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">hit time</td><td><span class="cz on" role="button" tabindex="0">upper level(cache)에 접근하는 데 걸리는 시간.</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">miss penalty</td><td><span class="cz on" role="button" tabindex="0">upper level의 block을 lower level의 block으로 바꾸는 시간 + 그 block을 프로세서에 전달하는 시간(「바꾸고 + 건네고」).</span></td><td class="glp">Ch5 p.6</td></tr><tr><td class="glt">SRAM (Static Random Access Memory)</td><td><span class="cz on" role="button" tabindex="0">cache에 쓰는 메모리. 비트당 transistor 6~8개, 어떤 데이터든 접근 시간이 고정, 전원만 있으면 값 유지(refresh 불필요). 지금은 모든 cache 층이 프로세서 칩 안에 있다.</span></td><td class="glp">Ch5 p.9</td></tr><tr><td class="glt">DRAM (Dynamic Random Access Memory)</td><td><span class="cz on" role="button" tabindex="0">main memory에 쓰는 메모리. 값을 capacitor 전하로 저장하고 비트당 transistor 1개라 촘촘하고 싸다. 전하가 새서 주기적으로 refresh해야 해서 dynamic이다.</span></td><td class="glp">Ch5 p.10</td></tr><tr><td class="glt">refresh</td><td><span class="cz on" role="button" tabindex="0">DRAM 내용을 읽어서 다시 써 넣어 전하를 되살리는 것. 칸 하나씩이 아니라 row(행) 전체 단위로 한다.</span></td><td class="glp">Ch5 p.10</td></tr><tr><td class="glt">SDRAM (Synchronous DRAM)</td><td><span class="cz on" role="button" tabindex="0">DRAM에 clock을 더해 메모리와 프로세서가 동기화하는 시간을 없앤 것. 추가 주소 비트 없이 clock으로 연속 비트를 burst로 보내 빠르다.</span></td><td class="glp">Ch5 p.11</td></tr><tr><td class="glt">DDR (Double Data Rate) SDRAM</td><td><span class="cz on" role="button" tabindex="0">clock의 rising edge와 falling edge 둘 다에서 전송하는 SDRAM. bandwidth가 보통 SDRAM의 2배다.</span></td><td class="glp">Ch5 p.12</td></tr><tr><td class="glt">flash memory</td><td><span class="cz on" role="button" tabindex="0">nonvolatile(전원이 꺼져도 유지) 메모리로 EEPROM의 일종. 쓰기를 많이 하면 비트가 닳는다(wear out). NAND flash 내구성 100,000회 program/erase, 데이터 보존 10년.</span></td><td class="glp">Ch5 p.14</td></tr><tr><td class="glt">wear leveling</td><td><span class="cz on" role="button" tabindex="0">flash 컨트롤러가 많이 쓴 block을 덜 쓴 block으로 다시 매핑해 쓰기를 고르게 퍼뜨리는 기법.</span></td><td class="glp">Ch5 p.14</td></tr><tr><td class="glt">magnetic disk</td><td><span class="cz on" role="button" tabindex="0">계층에서 가장 크고 느린 층에 쓰는 기술. 여러 장의 platter가 spindle 위에서 분당 5400~15,000회 돈다.</span></td><td class="glp">Ch5 p.15</td></tr><tr><td class="glt">track / sector / cylinder</td><td><span class="cz on" role="button" tabindex="0">track = 디스크 표면의 동심원, sector = track을 나눈 칸(512~4096 바이트), cylinder = 모든 표면에서 헤드 아래에 있는 track 묶음.</span></td><td class="glp">Ch5 p.15</td></tr><tr><td class="glt">cache</td><td><span class="cz on" role="button" tabindex="0">프로세서와 main memory 사이 층에 있는, 하드웨어가 자동으로 관리하는 작고 빠른 SRAM 메모리. 자주 쓰는 block을 담고 locality를 이용하며, 프로세서는 데이터를 먼저 cache에서 찾는다.</span></td><td class="glp">Ch5 p.16</td></tr><tr><td class="glt">direct mapped cache</td><td><span class="cz on" role="button" tabindex="0">block마다 들어갈 cache 자리가 딱 하나로 정해진 cache. 자리 = (block address) modulo (cache block 수). block 수가 2<sup>k</sup>이면 주소의 아래 k비트가 자리 번호다.</span></td><td class="glp">Ch5 p.19</td></tr><tr><td class="glt">block address</td><td><span class="cz on" role="button" tabindex="0">메모리를 block 단위로 센 번호. block address = ⌊바이트 주소 ÷ block 바이트 수⌋. 예: 1200 ÷ 16 = 75 → 75 modulo 64 = 11번 block.</span></td><td class="glp">Ch5 p.19, 32</td></tr><tr><td class="glt">tag</td><td><span class="cz on" role="button" tabindex="0">한 cache 자리에 여러 block이 번갈아 들어오므로 어떤 block인지 구별하려고 저장하는 주소의 위쪽(high-order) 비트. tag 비트 = 32 − (index + offset 비트).</span></td><td class="glp">Ch5 p.20</td></tr><tr><td class="glt">valid bit</td><td><span class="cz on" role="button" tabindex="0">cache 칸에 유효한 데이터가 있는지 표시하는 비트. 1 = 있음, 0 = 없음, 처음엔 0. hit 조건 = valid가 1이고 tag가 같음.</span></td><td class="glp">Ch5 p.20</td></tr><tr><td class="glt">index (cache index)</td><td><span class="cz on" role="button" tabindex="0">주소에서 cache의 block(줄)을 고르는 칸. index 비트 = log₂(block 수). 예: 1024 block → 10비트.</span></td><td class="glp">Ch5 p.31</td></tr><tr><td class="glt">byte offset</td><td><span class="cz on" role="button" tabindex="0">주소에서 block(워드) 안의 바이트를 고르는 맨 아래 칸. offset 비트 = log₂(block 바이트 수). 예: 4바이트 block → 2비트, 16바이트 → 4비트.</span></td><td class="glp">Ch5 p.31</td></tr><tr><td class="glt">total bits of cache</td><td><span class="cz on" role="button" tabindex="0">cache는 데이터 외에 줄마다 tag와 valid도 저장한다. 총 비트 = 2<sup>n</sup> × (2<sup>m</sup> × 32 + (32 − n − m − 2) + 1) = 2<sup>n</sup> × (2<sup>m</sup> × 32 + 31 − n − m). (block 2<sup>n</sup>개, block 2<sup>m</sup>워드)</span></td><td class="glp">Ch5 p.32</td></tr><tr><td class="glt">cache miss handling</td><td><span class="cz on" role="button" tabindex="0">miss를 control unit과 별도 컨트롤러가 처리하는 순서. ① CPU pipeline 전체 stall ② 다음 층에서 block 가져오기 ③ instruction cache miss면 명령어 인출 재시작, data cache miss면 데이터 접근 완료.</span></td><td class="glp">Ch5 p.33</td></tr><tr><td class="glt">write-through</td><td><span class="cz on" role="button" tabindex="0">write hit 때 cache와 메모리 둘 다에 쓰는 방식. cache와 메모리 불일치(inconsistent)를 가장 단순하게 막지만 느리다.</span></td><td class="glp">Ch5 p.34</td></tr><tr><td class="glt">effective CPI</td><td><span class="cz on" role="button" tabindex="0">메모리 때문에 멈춘 cycle까지 넣은 실제 CPI. p.34 예: base CPI 1, store 10 %, 쓰기 100 cycle → effective CPI = 1 + 0.1 × 100 = 11. 일반식 = base CPI + 명령어당 stall cycle.</span></td><td class="glp">Ch5 p.34</td></tr><tr><td class="glt">write buffer</td><td><span class="cz on" role="button" tabindex="0">메모리에 쓸 데이터를 잠시 담아 두는 버퍼. write-through의 느림을 줄인다. 프로세서는 바로 계속 진행하고, buffer가 이미 가득 찼을 때만 stall한다.</span></td><td class="glp">Ch5 p.34</td></tr><tr><td class="glt">write-back</td><td><span class="cz on" role="button" tabindex="0">write hit 때 cache block만 고치고, 그 block이 교체될 때 메모리에 써서 맞추는 방식. dirty bit로 고쳐졌는지 기록한다.</span></td><td class="glp">Ch5 p.34</td></tr><tr><td class="glt">dirty bit</td><td><span class="cz on" role="button" tabindex="0">write-back에서 block이 수정됐는지 표시하는 비트. dirty인 block만 교체될 때 메모리에 되쓴다(write-through에는 필요 없음).</span></td><td class="glp">Ch5 p.34</td></tr><tr><td class="glt">write allocate / no write allocate</td><td><span class="cz on" role="button" tabindex="0">write miss 때 block을 cache로 가져온 뒤 쓰면 write allocate, cache에 안 가져오고 메모리에만 쓰면 no write allocate. (슬라이드 외 보충)</span></td><td class="glp">Ch5 p.34</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-1" data-ch="f5a" data-title="locality와 memory hierarchy 용어">
-  <p class="eyebrow">Ch5 · 1 <span class="pages">약 8분</span></p>
+<section class="lesson nchunk" id="f5a-1" data-ch="f5a" data-pri="A" data-title="★ locality와 memory hierarchy 용어">
+  <p class="eyebrow">Ch5 · 1 <span class="pri pri-A">★ 필수</span> <span class="pages">약 8분</span></p>
   <h2>locality와 memory hierarchy 용어</h2>
   <p class="goal">locality 종류 고르기(p.3 예제)와 hit rate·miss rate·hit time·miss penalty 정의는 단답 단골</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
@@ -1609,9 +1629,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-2" data-ch="f5a" data-title="메모리 기술: SRAM·DRAM·Flash·Disk">
-  <p class="eyebrow">Ch5 · 2 <span class="pages">약 8분</span></p>
+<section class="lesson nchunk" id="f5a-2" data-ch="f5a" data-pri="B" data-title="◐ 메모리 기술: SRAM·DRAM·Flash·Disk">
+  <p class="eyebrow">Ch5 · 2 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>메모리 기술: SRAM·DRAM·Flash·Disk</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">transistor 수, refresh 이유, SDRAM·DDR, wear leveling, track·sector·cylinder 용어는 빈칸·T/F로 나오기 좋다</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1639,8 +1660,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-3" data-ch="f5a" data-title="cache 기초와 direct mapped(modulo, tag, valid)">
-  <p class="eyebrow">Ch5 · 3 <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f5a-3" data-ch="f5a" data-pri="A" data-title="★ cache 기초와 direct mapped(modulo, tag, valid)">
+  <p class="eyebrow">Ch5 · 3 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>cache 기초와 direct mapped(modulo, tag, valid)</h2>
   <p class="goal">direct mapped 공식 (block address) modulo (block 수)와 tag·valid bit 역할, block number 계산(p.32 1200 예제)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1671,8 +1692,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-4" data-ch="f5a" data-title="direct mapped hit/miss 추적(9번 접근)">
-  <p class="eyebrow">Ch5 · 4 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f5a-4" data-ch="f5a" data-pri="A" data-title="★ direct mapped hit/miss 추적(9번 접근)">
+  <p class="eyebrow">Ch5 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
   <h2>direct mapped hit/miss 추적(9번 접근)</h2>
   <p class="goal">p.22–30 표 그대로 주소 열의 hit/miss·최종 cache 내용 채우기가 나오기 좋은 대표 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1702,8 +1723,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-5" data-ch="f5a" data-title="주소 나누기: tag·index·offset 비트 수">
-  <p class="eyebrow">Ch5 · 5 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f5a-5" data-ch="f5a" data-pri="A" data-title="★ 주소 나누기: tag·index·offset 비트 수">
+  <p class="eyebrow">Ch5 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
   <h2>주소 나누기: tag·index·offset 비트 수</h2>
   <p class="goal">32비트 주소를 tag/index/offset으로 나누는 비트 수 계산(p.31: 20·10·2, p.32: 22·6·4)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1733,8 +1754,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-6" data-ch="f5a" data-title="cache 총 비트 수">
-  <p class="eyebrow">Ch5 · 6 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f5a-6" data-ch="f5a" data-pri="A" data-title="★ cache 총 비트 수">
+  <p class="eyebrow">Ch5 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>cache 총 비트 수</h2>
   <p class="goal">데이터 + tag + valid 를 block 수만큼 곱하는 총 비트 계산(p.32 식)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1763,8 +1784,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-7" data-ch="f5a" data-title="miss 처리와 write policy">
-  <p class="eyebrow">Ch5 · 7 <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f5a-7" data-ch="f5a" data-pri="A" data-title="★ miss 처리와 write policy">
+  <p class="eyebrow">Ch5 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
   <h2>miss 처리와 write policy</h2>
   <p class="goal">miss 처리 순서, write-through·write buffer·write-back·dirty bit 구별, p.34 effective CPI 11 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1813,13 +1834,13 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">Ch5 · 용어 <span class="pages">약 9분</span></p>
   <h2>먼저 용어부터</h2>
   <div class="nstep"><p class="nlab">용어 35개 <button type="button" class="czbtn" data-cz="hide">뜻 가리고 떠올리기</button><button type="button" class="czbtn" data-cz="show">다 보기</button></p>
-    <p>이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
+    <p><b>처음엔 3분만 훑고 넘어가요</b>(다 외우려 하지 말 것). 이 묶음에 나오는 용어를 여기서 먼저 정의해요. 시험지처럼 용어는 영어 그대로예요. 단원을 읽다가 모르는 말이 나오면 이 표로 돌아오세요. 다 읽은 뒤 [뜻 가리고 떠올리기]로 용어만 보고 뜻을 말해 본 다음 칸을 눌러 확인하세요.</p>
     <div class="tbl gl"><table><thead><tr><th>용어</th><th>뜻</th><th>슬라이드</th></tr></thead><tbody><tr><td class="glt">memory-stall clock cycles</td><td><span class="cz on" role="button" tabindex="0">CPU가 메모리를 기다리며 멈춰 있는 cycle, 주로 cache miss에서 나온다. CPU time = (CPU execution clock cycles + memory-stall clock cycles) × clock cycle time, memory-stall cycles = 메모리 접근 수 × miss rate × miss penalty.</span></td><td class="glp">Ch5 p.35</td></tr><tr><td class="glt">write buffer stalls</td><td><span class="cz on" role="button" tabindex="0">write buffer가 꽉 차서 기다리는 cycle. write-stall cycles = (쓰기 수 ÷ 프로그램) × write miss rate × write miss penalty + write buffer stalls.</span></td><td class="glp">Ch5 p.35</td></tr><tr><td class="glt">I-cache / D-cache (instruction cache / data cache)</td><td><span class="cz on" role="button" tabindex="0">명령어를 담는 cache와 데이터를 담는 cache. 모든 명령어는 I-cache에서 인출되므로 명령어당 I-miss = I-cache miss rate × penalty, D-cache는 load·store만 쓰므로 명령어당 D-miss = load·store 비율 × D-cache miss rate × penalty.</span></td><td class="glp">Ch5 p.36</td></tr><tr><td class="glt">base CPI / CPI_stall / perfect cache</td><td><span class="cz on" role="button" tabindex="0">base CPI(CPI_perfect) = miss가 없을 때(perfect cache)의 CPI, CPI_stall = stall까지 넣은 CPI. p.36: 2 + 0.02 × 100 + 0.36 × 0.04 × 100 = 5.44 → perfect cache가 5.44 ÷ 2 = 2.72배 빠르다.</span></td><td class="glp">Ch5 p.36</td></tr><tr><td class="glt">AMAT (Average Memory Access Time)</td><td><span class="cz on" role="button" tabindex="0">hit와 miss를 모두 따진 메모리 접근 한 번의 평균 시간, cache 설계안 비교에 쓴다. AMAT = hit time + miss rate × miss penalty. 예: 1 + 0.05 × 20 = 2 cycle(= 2 ns).</span></td><td class="glp">Ch5 p.37</td></tr><tr><td class="glt">fully associative cache</td><td><span class="cz on" role="button" tabindex="0">block을 cache 어디에나 놓을 수 있는 cache. 모든 칸을 뒤져야 하므로 칸마다 comparator를 붙여 병렬로 비교한다. set이 1개라 index 0비트, tag = 32 − offset.</span></td><td class="glp">Ch5 p.38</td></tr><tr><td class="glt">set associative cache (n-way)</td><td><span class="cz on" role="button" tabindex="0">direct mapped와 fully associative의 중간. cache를 set으로 나누고 set 하나에 block n개. block은 index가 정한 set 하나에만 가고, 그 set 안 n칸 중 어디든 놓인다.</span></td><td class="glp">Ch5 p.38</td></tr><tr><td class="glt">set</td><td><span class="cz on" role="button" tabindex="0">n-way set associative cache에서 block n개를 묶은 단위. set 번호 = (block number) modulo (cache의 set 수), set 수 = block 수 ÷ n, index 비트 = log₂(set 수). 예: block 12, 8-block 2-way(set 4개) → 12 mod 4 = 0번 set.</span></td><td class="glp">Ch5 p.39</td></tr><tr><td class="glt">associativity</td><td><span class="cz on" role="button" tabindex="0">set 하나에 든 block 수(way 수). 올리면 보통 miss rate가 줄고, 주된 단점은 hit time 증가. 2배가 될 때마다 set 수 절반 → index 1비트 감소, tag 1비트 증가. 8-block: 1-way = direct mapped, 8-way = fully associative.</span></td><td class="glp">Ch5 p.39</td></tr><tr><td class="glt">comparator / n-to-1 multiplexer</td><td><span class="cz on" role="button" tabindex="0">comparator = 저장된 tag와 주소 tag가 같은지 보는 회로, multiplexer = 여러 칸 중 hit한 칸의 데이터를 고르는 회로. n-way cache = comparator n개 + n-to-1 multiplexer. 예: p.43 4-way(set 256, 4 B block) → tag 22, index 8, offset 2.</span></td><td class="glp">Ch5 p.43</td></tr><tr><td class="glt">LRU (Least Recently Used)</td><td><span class="cz on" role="button" tabindex="0">가장 흔한 replacement(교체) 방식으로, 가장 오래 쓰이지 않은 block을 내보낸다(hit도 「사용」으로 친다). direct mapped는 자리가 하나라 고를 수 없고, fully associative는 모든 block, set associative는 선택된 set 안 block이 후보다.</span></td><td class="glp">Ch5 p.44</td></tr><tr><td class="glt">multilevel cache</td><td><span class="cz on" role="button" tabindex="0">cache를 여러 단계(L1, L2, 고급 시스템은 L3까지) 두어 miss penalty를 줄이는 구조. p.46: L1만 CPI 9 → L2 추가 CPI 1 + 0.02 × 20 + 0.005 × 400 = 3.4, 9 ÷ 3.4 = 2.6배.</span></td><td class="glp">Ch5 p.45</td></tr><tr><td class="glt">L1 (primary) cache / L2 cache</td><td><span class="cz on" role="button" tabindex="0">L1 = 프로세서에 가장 가까운 1차 cache. L2 = 보통 같은 칩에 있고 L1 miss를 처리하는 2차 cache로, L1보다 크고 느리지만 main memory보다 빠르다. L2 miss는 main memory가 처리한다.</span></td><td class="glp">Ch5 p.45</td></tr><tr><td class="glt">global miss rate</td><td><span class="cz on" role="button" tabindex="0">L1·L2 모두 miss해서 main memory까지 가는 비율(전체 접근 기준). p.46의 0.5 %. multilevel CPI = base CPI + L1 miss rate × L2 penalty + global miss rate × main memory penalty.</span></td><td class="glp">Ch5 p.46</td></tr><tr><td class="glt">local miss rate</td><td><span class="cz on" role="button" tabindex="0">L2만 따진 miss rate = L2 miss ÷ L2 접근 수. p.46 숫자로는 0.5 % ÷ 2 % = 25 %. (슬라이드 외 보충)</span></td><td class="glp">Ch5 p.46</td></tr><tr><td class="glt">virtual memory</td><td><span class="cz on" role="button" tabindex="0">main memory를 secondary storage(disk)의 cache로 쓰는 기법. CPU 하드웨어와 OS가 함께 관리하고, 프로그램마다 자기 virtual address 공간을 받아 서로 보호된다.</span></td><td class="glp">Ch5 p.48</td></tr><tr><td class="glt">page</td><td><span class="cz on" role="button" tabindex="0">virtual memory의 block. 예: page 크기 4 KB = 2<sup>12</sup> → page offset 12비트.</span></td><td class="glp">Ch5 p.48</td></tr><tr><td class="glt">page fault</td><td><span class="cz on" role="button" tabindex="0">virtual memory의 miss. 접근한 page가 main memory에 없는 사건(PTE의 valid = 0). disk까지 가서 수백만 clock cycle이 들기 때문에 OS 코드로 처리하고, fully associative 배치·충분히 큰 page·영리한 replacement로 page fault rate을 줄인다.</span></td><td class="glp">Ch5 p.48, 50</td></tr><tr><td class="glt">virtual address / physical address</td><td><span class="cz on" role="button" tabindex="0">virtual address = 프로세서(프로그램)가 만드는 주소, physical address = 실제 main memory 주소. 예: RISC-V 32비트 virtual address, 1 GB physical memory → 30비트 physical address.</span></td><td class="glp">Ch5 p.48–49</td></tr><tr><td class="glt">address translation (address mapping)</td><td><span class="cz on" role="button" tabindex="0">CPU와 OS가 virtual address를 physical address로 바꾸는 과정. page 번호만 바뀌고 page offset은 그대로다.</span></td><td class="glp">Ch5 p.48</td></tr><tr><td class="glt">relocation</td><td><span class="cz on" role="button" tabindex="0">프로그램이 쓰는 virtual address를 메모리 접근 전에 다른 physical address로 mapping하는 것. 그래서 프로그램을 main memory 어디에든 올릴 수 있다.</span></td><td class="glp">Ch5 p.49</td></tr><tr><td class="glt">VPN (Virtual Page Number)</td><td><span class="cz on" role="button" tabindex="0">virtual address의 위쪽 칸, page table의 index로 쓴다. VPN 비트 = virtual address 비트 − offset. 예: 32 − 12 = 20비트 [31:12].</span></td><td class="glp">Ch5 p.49, 52</td></tr><tr><td class="glt">page offset</td><td><span class="cz on" role="button" tabindex="0">virtual·physical address의 아래쪽 칸으로 page 안의 바이트를 고른다. 변환해도 바뀌지 않는다. offset 비트 = log₂(page 크기)이고 이것이 page 크기를 정한다. 예: 4 KB → 12비트 [11:0].</span></td><td class="glp">Ch5 p.49</td></tr><tr><td class="glt">PPN (Physical Page Number)</td><td><span class="cz on" role="button" tabindex="0">physical address의 위쪽 칸. PPN 비트 = physical address 비트 − offset. 예: 30 − 12 = 18비트 [29:12]. p.52 그림의 비트 번호(30 29 28 …)는 오타이고 실제는 [29:12].</span></td><td class="glp">Ch5 p.49, 52</td></tr><tr><td class="glt">page table</td><td><span class="cz on" role="button" tabindex="0">VPN으로 색인해 PPN을 찾는 표, main memory에 있다. 프로그램마다 하나씩 있다. 크기 = 2<sup>VPN 비트</sup> entry × PTE 크기. 예: 32비트·4 KB page·PTE 4 B → 2<sup>20</sup> × 4 B = 4 MB.</span></td><td class="glp">Ch5 p.51, 57</td></tr><tr><td class="glt">page table register</td><td><span class="cz on" role="button" tabindex="0">page table이 메모리 어디 있는지(시작 위치) 가리키는 레지스터.</span></td><td class="glp">Ch5 p.51</td></tr><tr><td class="glt">PTE (Page Table Entry)</td><td><span class="cz on" role="button" tabindex="0">page table의 한 줄. valid bit + PPN + 기타 control bits(dirty bit, protection bit, reference bit 등). valid = 0이면 page가 메모리에 없어 page fault, 1이면 PPN이 들어 있다. RISC-V PTE = 4바이트.</span></td><td class="glp">Ch5 p.52</td></tr><tr><td class="glt">swap space</td><td><span class="cz on" role="button" tabindex="0">OS가 프로세스를 만들 때 그 page들을 위해 disk에 마련하는 공간. 실제로는 메모리에서 쫓겨난 page를 담을 때 필요한 만큼 할당한다.</span></td><td class="glp">Ch5 p.53</td></tr><tr><td class="glt">reference bit</td><td><span class="cz on" role="button" tabindex="0">OS가 page replacement에서 LRU를 근사하려고 쓰는 PTE 비트. page에 접근하면 1, OS가 주기적으로 0으로 지운다. 0이면 최근에 안 쓰인 page다.</span></td><td class="glp">Ch5 p.54</td></tr><tr><td class="glt">MMU (Memory Management Unit)</td><td><span class="cz on" role="button" tabindex="0">address translation을 맡는 하드웨어. VA를 받아 PTE를 가져오고, physical address(PA)를 cache/메모리에 보낸다. valid = 0이면 page fault exception을 일으킨다.</span></td><td class="glp">Ch5 p.55</td></tr><tr><td class="glt">page fault exception handler</td><td><span class="cz on" role="button" tabindex="0">page fault 때 실행되는 OS 소프트웨어. victim page를 정하고 dirty면 disk에 되쓴 뒤, 새 page를 disk에서 가져와 PTE를 갱신하고, fault를 낸 명령어를 다시 시작한다.</span></td><td class="glp">Ch5 p.56</td></tr><tr><td class="glt">multi-level page table</td><td><span class="cz on" role="button" tabindex="0">page table을 여러 단계로 나눠 저장 공간을 줄이는 구조. 주소 공간을 띄엄띄엄 써도 전체 표를 할당할 필요가 없다. p.57: VA[31:22]로 Level 0, VA[21:12]로 Level 1 색인, 표마다 1024(2<sup>10</sup>) entry, 시작점 = Supervisor Page Table Base Register.</span></td><td class="glp">Ch5 p.57</td></tr><tr><td class="glt">TLB (Translation-Lookaside Buffer)</td><td><span class="cz on" role="button" tabindex="0">최근 쓴 address translation(PTE)을 담는 특별한 cache. 없으면 접근마다 메모리를 최소 두 번(주소 얻기 + 데이터) 가야 한다. 전형 값: 16~512 entry, hit time 0.5~1 cycle, miss penalty 10~100 cycle, miss rate 0.01~1 %.</span></td><td class="glp">Ch5 p.58</td></tr><tr><td class="glt">TLB miss</td><td><span class="cz on" role="button" tabindex="0">TLB에 변환이 없는 경우. page가 메모리에 있으면 PTE를 TLB로 가져와 재시도, 없으면 page fault(OS가 처리 후 명령어 재시작). TLB hit + page table miss, page table miss + cache hit 조합은 불가능하다.</span></td><td class="glp">Ch5 p.59</td></tr><tr><td class="glt">protection / supervisor mode (kernel mode)</td><td><span class="cz on" role="button" tabindex="0">한 프로세스가 다른 프로세스나 OS의 주소 공간에 쓰지 못하게 막는 것. OS가 virtual page를 겹치지 않는 physical page로 mapping하고 page table을 OS의 protected address space에 둔다. 하드웨어 지원 = privileged supervisor mode(kernel mode), page table은 이 mode에서만 접근 가능.</span></td><td class="glp">Ch5 p.60</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-1" data-ch="f5b" data-title="memory-stall clock cycles와 effective CPI">
-  <p class="eyebrow">Ch5 · 1 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-1" data-ch="f5b" data-pri="A" data-title="★ memory-stall clock cycles와 effective CPI">
+  <p class="eyebrow">Ch5 · 1 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>memory-stall clock cycles와 effective CPI</h2>
   <p class="goal">p.36 예제(5.44, 2.72)는 숫자만 바꿔 내기 좋은 계산 단골</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1850,8 +1871,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-2" data-ch="f5b" data-title="AMAT(평균 메모리 접근 시간)">
-  <p class="eyebrow">Ch5 · 2 <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f5b-2" data-ch="f5b" data-pri="A" data-title="★ AMAT(평균 메모리 접근 시간)">
+  <p class="eyebrow">Ch5 · 2 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
   <h2>AMAT(평균 메모리 접근 시간)</h2>
   <p class="goal">AMAT 식 빈칸·계산(cycle과 ns 둘 다)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1879,8 +1900,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-3" data-ch="f5b" data-title="fully associative·set associative와 tag 비트">
-  <p class="eyebrow">Ch5 · 3 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-3" data-ch="f5b" data-pri="A" data-title="★ fully associative·set associative와 tag 비트">
+  <p class="eyebrow">Ch5 · 3 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>fully associative·set associative와 tag 비트</h2>
   <p class="goal">set 번호 = block 주소 mod set 수, associativity 장단점, n-way의 comparator·MUX 수, tag 비트 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1913,8 +1934,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-4" data-ch="f5b" data-title="4-block cache hit/miss 추적과 replacement(LRU)">
-  <p class="eyebrow">Ch5 · 4 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-4" data-ch="f5b" data-pri="A" data-title="★ 4-block cache hit/miss 추적과 replacement(LRU)">
+  <p class="eyebrow">Ch5 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>4-block cache hit/miss 추적과 replacement(LRU)</h2>
   <p class="goal">0·8·0·6·8 추적 표(직접 5, 2-way 4, fully associative 3 miss)는 그대로 나오기 좋은 예제</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1947,8 +1968,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-5" data-ch="f5b" data-title="multilevel cache와 소프트웨어">
-  <p class="eyebrow">Ch5 · 5 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-5" data-ch="f5b" data-pri="A" data-title="★ multilevel cache와 소프트웨어">
+  <p class="eyebrow">Ch5 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>multilevel cache와 소프트웨어</h2>
   <p class="goal">p.46 예제(CPI 9 → 3.4, 2.6배)는 multilevel cache 계산의 표준형</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -1979,8 +2000,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-6" data-ch="f5b" data-title="virtual memory 용어와 virtual address 나누기">
-  <p class="eyebrow">Ch5 · 6 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-6" data-ch="f5b" data-pri="A" data-title="★ virtual memory 용어와 virtual address 나누기">
+  <p class="eyebrow">Ch5 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>virtual memory 용어와 virtual address 나누기</h2>
   <p class="goal">용어 정의(page, page fault, address translation) 빈칸 + page 번호·offset 비트 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -2013,8 +2034,8 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-7" data-ch="f5b" data-title="page table·valid bit·크기·replacement">
-  <p class="eyebrow">Ch5 · 7 <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-7" data-ch="f5b" data-pri="A" data-title="★ page table·valid bit·크기·replacement">
+  <p class="eyebrow">Ch5 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
   <h2>page table·valid bit·크기·replacement</h2>
   <p class="goal">page table register·valid bit 빈칸, page table 크기 계산(4 MB), reference bit</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
@@ -2047,9 +2068,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-8" data-ch="f5b" data-title="address translation 흐름·TLB·protection">
-  <p class="eyebrow">Ch5 · 8 <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f5b-8" data-ch="f5b" data-pri="B" data-title="◐ address translation 흐름·TLB·protection">
+  <p class="eyebrow">Ch5 · 8 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>address translation 흐름·TLB·protection</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">TLB 정의·전형 값, TLB/page table/cache 조합 가능 여부, page fault 처리 순서, protection</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
