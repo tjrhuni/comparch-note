@@ -1807,7 +1807,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
       <li><p>p.46에서 L1만 있을 때 miss penalty와 CPI는?</p><details><summary>답 보기</summary><div class="ans"><p><b>400 cycle, 9</b></p><p>100 ns ÷ 0.25 ns = 400, 1 + 0.02 × 400 = 9 [Ch5 p.46]</p></div></details></li>
       <li><p>p.46에서 L2 추가 후 CPI와 performance ratio는?</p><details><summary>답 보기</summary><div class="ans"><p><b>3.4, 2.6배</b></p><p>1 + 0.4 + 2 = 3.4, 9 ÷ 3.4 [Ch5 p.46]</p></div></details></li>
       <li><p>p.46의 0.5%는 무슨 miss rate인가?</p><details><summary>답 보기</summary><div class="ans"><p><b>global miss rate(main memory까지 가는 비율)</b></p><p>L1·L2 모두 miss [Ch5 p.46]</p></div></details></li>
-      <li><p>5 GHz, base CPI 1, main memory 100 ns, L1 miss rate 2%, L2 5 ns, global miss rate 1%. L2 추가 CPI는?</p><details><summary>답 보기</summary><div class="ans"><p><b>6</b></p><p>clock cycle time 0.2 ns, penalty 500·25, 1 + 0.02 × 25 + 0.01 × 500 = 1 + 0.5 + 5 = 6</p></div></details></li>
+      <li><p>5 GHz, base CPI 1, main memory 100 ns, L1 miss rate 2%, L2 5 ns, global miss rate 1%. L2 추가 CPI는?</p><details><summary>답 보기</summary><div class="ans"><p><b>6.5</b></p><p>clock cycle time 0.2 ns, penalty 500·25, 1 + 0.02 × 25 + 0.01 × 500 = 1 + 0.5 + 5 = 6.5</p></div></details></li>
       <li><p>cache miss 수를 좌우하는 소프트웨어 쪽 요인 둘은?</p><details><summary>답 보기</summary><div class="ans"><p><b>알고리즘 동작, 컴파일러의 메모리 접근 최적화</b></p><p>miss는 메모리 접근 패턴에 달림 [Ch5 p.47]</p></div></details></li>
     </ol></div>
   </div>
@@ -4218,5 +4218,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612070142";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612070615";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
