@@ -439,12 +439,13 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
       <tr data-t="2026-12-06T20:50"><td class="t">12/6 (일) 19:50–20:50</td><td><b>B</b> hazard 3종, forwarding과 load-use, <b>코드 재배치</b>, pipeline 시간 (★ 4개, ○ 3개) + 연습기 「pipeline 시간」 1문제</td></tr>
       <tr data-t="2026-12-06T21:00"><td class="t">20:50–21:00</td><td>쉬기 (일어나서 물 마시기, 화면 끄기)</td></tr>
       <tr data-t="2026-12-06T22:10"><td class="t">21:00–22:10</td><td><b>E</b> direct mapped, <b>hit/miss 표</b>, tag와 index와 offset, <b>cache 총 bit</b> (★ 4개), SRAM과 DRAM refresh (◐ 1개), ○ 2개 + 연습기 「cache 주소, 비트, 추적」 1문제</td></tr>
-      <tr data-t="2026-12-06T22:20"><td class="t">22:10–22:20</td><td>쉬기</td></tr>
-      <tr data-t="2026-12-06T23:40"><td class="t">22:20–23:40</td><td><b>F</b> <b>AMAT</b>, memory-stall CPI, virtual address, <b>page table</b>, <b>TLB와 MMU</b> (★ 5개), associative (◐ 1개), ○ 2개 + 연습기 「CPI, AMAT」 「page table」 각 1문제</td></tr>
-      <tr data-t="2026-12-07T06:30"><td class="t">00:00</td><td><b>자기</b> (6시간 반. 밤을 새우면 아침에 떠올리지 못해요)</td></tr>
-      <tr data-t="2026-12-07T07:35"><td class="t">12/7 (월) 06:30–07:35</td><td>기상, 아침 먹기 → 06:50부터 <b>C, D</b> 카드: forwarding 조건, load-use stall, 2-bit predictor만 ★, 나머지 ○</td></tr>
-      <tr data-t="2026-12-07T08:10"><td class="t">07:35–08:10</td><td><b>아침 되짚기 B, E, F</b> + 아래 「기출 체크」 9줄 소리 내어 읽기 (새 내용 금지)</td></tr>
-      <tr data-t="2026-12-07T08:50"><td class="t">08:10</td><td>출발 → 08:50 IT5호관 B101</td></tr>
+      <tr data-t="2026-12-07T04:50"><td class="t">12/7 (월) 01:50–04:50</td><td><b>자기</b> (3시간 = 잠 주기 2번. 알람 두 개: 04:50, 04:55)</td></tr>
+      <tr data-t="2026-12-07T05:00"><td class="t">04:50–05:00</td><td>일어나서 세수, 물 마시기, 불 켜기</td></tr>
+      <tr data-t="2026-12-07T06:40"><td class="t">05:00–06:40</td><td><b>F</b> <b>AMAT</b>, memory-stall CPI, virtual address, <b>page table</b>, <b>TLB와 MMU</b> (★ 5개), associative (◐ 1개), ○ 2개 + 연습기 「CPI, AMAT」 「page table」 각 1문제</td></tr>
+      <tr data-t="2026-12-07T06:55"><td class="t">06:40–06:55</td><td>아침 먹기</td></tr>
+      <tr data-t="2026-12-07T07:40"><td class="t">06:55–07:40</td><td><b>C, D</b> 카드: forwarding 조건, load-use stall, 2-bit predictor만 ★, 나머지 ○</td></tr>
+      <tr data-t="2026-12-07T08:25"><td class="t">07:40–08:25</td><td><b>아침 되짚기 B, E, F</b> + 아래 「기출 체크」 9줄 소리 내어 읽기 (새 내용 금지)</td></tr>
+      <tr data-t="2026-12-07T08:50"><td class="t">08:35</td><td>출발 (걸어서 10분) → 08:50 IT5호관 B101</td></tr>
     </tbody>
   </table></div>
 
@@ -2478,7 +2479,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
 
 <script>
 (function(){
-  var CH = {"0":"시작","rv1":"월 07:35 아침 되짚기 (B, E, F)","rv2":"여유 있으면 되짚기 (C, D)","f00":"기초 0 · 기말에 필요한 기초","f40":"A · 단일 사이클 (p.2–29)","f4a":"B · pipeline 개요 · hazard (p.30–45)","f4b":"C · pipelined datapath · forwarding (p.46–73)","f4c":"D · branch · exception (p.74–87)","f5a":"E · locality · cache 기본 (Ch5 p.2–34)","f5b":"F · cache 성능 · virtual memory (p.35–60)","mx":"섞어 풀기 · 연습기","9":"최종 회상","m":"모아 보기"};
+  var CH = {"0":"시작","rv1":"월 07:40 아침 되짚기 (B, E, F)","rv2":"여유 있으면 되짚기 (C, D)","f00":"기초 0 · 기말에 필요한 기초","f40":"A · 단일 사이클 (p.2–29)","f4a":"B · pipeline 개요 · hazard (p.30–45)","f4b":"C · pipelined datapath · forwarding (p.46–73)","f4c":"D · branch · exception (p.74–87)","f5a":"E · locality · cache 기본 (Ch5 p.2–34)","f5b":"F · cache 성능 · virtual memory (p.35–60)","mx":"섞어 풀기 · 연습기","9":"최종 회상","m":"모아 보기"};
   var store = {
     get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
     set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -4217,5 +4218,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612061943";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612070142";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
