@@ -420,10 +420,11 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <p class="eyebrow">COMP0411 기말고사 · 12월 7일(월) 08:50 ~ 10:20 · IT5호관 B101</p>
   <h2>컴퓨터구조 기말 (Ch4 ~ Ch5)</h2>
   <div id="resume"></div>
-  <div class="easy"><p class="label">3일 압축 코스 (12/4 오후 시작)</p><p>할 일은 <b>[이어서 하기 ▶]</b>를 누르고 [다음]만 누르는 것이에요. 단원 제목 앞 표시대로 공부해요.</p><ul>
-    <li><b>★ 필수</b>: 전부(읽기 → 핵심 → 풀이 예 → 카드)</li>
-    <li><b>◐ 핵심만</b>: 읽기 건너뛰고 핵심 정리 + 카드만</li>
-  </ul><p>계산 연습기는 <b>두 번 연속 맞히면 바로 다음</b>으로. 그 이상 붙잡지 않아요.</p></div>
+  <div class="easy"><p class="label">D-1 재구성 (12/6 일 14:00 시작 · A 끝낸 상태)</p><p>남은 B~F를 <b>2021 기출에 나온 것</b>(hazard · cache 표 · cache 크기 · page table · TLB · MMU · AMAT · 코드 재배치) 중심으로 줄였어요. 할 일은 <b>[이어서 하기 ▶]</b> → <b>한 장씩</b> 카드로 [다음]만 누르기.</p><ul>
+    <li><b>★ 필수</b>: 카드 전부(읽기 → 풀이 예 → 핵심 → 카드)</li>
+    <li><b>◐ 핵심만</b>: 읽기 없이 핵심 떠올리기 + 카드</li>
+    <li><b>○ 카드만</b>: 핵심 + 카드만 빠르게. 시간이 밀렸으면 건너뛰기</li>
+  </ul><p>연습기는 <b>한 번 맞히면 다음</b>으로(오늘은 시간이 없어요). 각 칸 끝 시각이 되면 남은 단원이 있어도 <b>다음 칸으로</b> 넘어가요.</p></div>
 
   <div class="key"><p class="label">단원 하나는 이렇게 가요</p><ol>
     <li><b>읽기</b>: 처음 보는 용어도 여기서 풀어 줘요</li>
@@ -433,25 +434,34 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </ol><p class="home-note">묶음 맨 앞에는 <b>용어 표</b>가 있어요. 전체 용어는 목차 맨 아래 「용어 전체 · 찾기」에서 검색할 수 있어요. 묶음이 끝나면 <b>되짚기</b>로 핵심을 한 번 더 떠올리고, 계산 유형은 <b>무한 연습기</b>에서 새 숫자로 두 번 연속 맞힐 때까지 풀어요.</p></div>
 
   <div class="tbl"><table id="plan">
-    <thead><tr><th>언제</th><th>할 것 (금 5h + 과제 3h · 토 약 8h · 일 약 7h)</th></tr></thead>
+    <thead><tr><th>언제</th><th>할 것 (일 약 7시간 반 + 월 아침 50분)</th></tr></thead>
     <tbody>
-      <tr data-t="2026-12-04T16:30"><td class="t">12/4 (금) 14:00–16:30</td><td><b>A</b> 단일 사이클. 과제 2의 바탕이라 먼저</td></tr>
-      <tr data-t="2026-12-04T20:00"><td class="t">17:00–20:00</td><td><b>과제 2 코드</b> (채점 검사 10 / 10). <b>20:00에 안 끝나도 멈춤</b> → 토 16:00 칸에서 이어서</td></tr>
-      <tr data-t="2026-12-04T23:00"><td class="t">21:00–23:00</td><td><b>B</b> pipeline 개요 · hazard + 연습기 「pipeline 시간」. <b>23:00 칼같이 끝</b>, 남으면 토 아침 앞에</td></tr>
-      <tr data-t="2026-12-05T09:50"><td class="t">12/5 (토) 09:30–09:50</td><td>어제 것 떠올리기: <b>A · B 되짚기</b> (몇 시간 뒤 떠올려야 오래 남아요)</td></tr>
-      <tr data-t="2026-12-05T12:50"><td class="t">09:50–12:50</td><td><b>C</b> pipelined datapath · forwarding · hazard detection + 연습기 「hazard 세기」 (가장 어려움, 맑은 머리로)</td></tr>
-      <tr data-t="2026-12-05T15:30"><td class="t">13:30–15:30</td><td><b>D</b> branch · 2-bit predictor + 연습기 「branch predictor」</td></tr>
-      <tr data-t="2026-12-05T17:00"><td class="t">16:00–17:00</td><td><b>과제 2</b> 남은 코드 → 보고서 → LMS 제출 (넘치면 일 18:00–19:30에. 마감 12/6)</td></tr>
-      <tr data-t="2026-12-05T19:15"><td class="t">19:00–19:15</td><td>섞어 풀기 맛보기: 「섞어 풀기 · 전 유형」에서 pipeline · hazard · predictor만 한 문제씩</td></tr>
-      <tr data-t="2026-12-05T22:30"><td class="t">19:15–22:30</td><td><b>E</b> cache 기본 + 연습기 「cache 주소 · 비트 · 추적」 → 23:00 전에 자기</td></tr>
-      <tr data-t="2026-12-06T09:50"><td class="t">12/6 (일) 09:30–09:50</td><td>어제 것 떠올리기: <b>C · D · E 되짚기</b></td></tr>
-      <tr data-t="2026-12-06T13:00"><td class="t">09:50–13:00</td><td><b>F</b> cache 성능 · virtual memory + 연습기 「CPI · AMAT」 「page table」</td></tr>
-      <tr data-t="2026-12-06T16:30"><td class="t">14:00–16:30</td><td><b>F가 넘친 만큼 먼저 끝내고</b>, 남은 시간에 섞어 풀기 연습기 → 오답 노트</td></tr>
-      <tr data-t="2026-12-06T18:00"><td class="t">17:00–18:00</td><td>되짚기 A~F 중 <b>몰랐다가 많았던 묶음</b>만 다시 + 오답 노트</td></tr>
-      <tr data-t="2026-12-07T00:00"><td class="t">20:00–21:00</td><td>최종 회상 한 번 → <b>23:00 전에 자기</b> (밤샘 금지: 기억은 자는 동안 굳어요)</td></tr>
-      <tr data-t="2026-12-07T08:30"><td class="t">12/7 (월) 06:30</td><td>기상 · 아침 먹기 → 07:15 최종 회상은 <b>몰랐다 줄만 20분</b> → 08:30 시험장 (새 내용 금지)</td></tr>
+      <tr data-t="2026-12-06T15:30"><td class="t">12/6 (일) 14:00–15:30</td><td><b>B</b> pipeline 개요 · hazard 3종 · forwarding · <b>코드 재배치</b> (★ 4개, ◐ 3개) + 연습기 「pipeline 시간」 1문제</td></tr>
+      <tr data-t="2026-12-06T15:45"><td class="t">15:30–15:45</td><td>쉬기 (일어나서 물 · 화면 끄기)</td></tr>
+      <tr data-t="2026-12-06T17:45"><td class="t">15:45–17:45</td><td><b>E</b> cache 기본: direct mapped · <b>hit/miss 표</b> · tag/index/offset · <b>cache 총 bit</b> (★ 4개, ◐ 3개: SRAM · DRAM refresh 포함) + 연습기 「cache 주소 · 비트 · 추적」</td></tr>
+      <tr data-t="2026-12-06T18:30"><td class="t">17:45–18:30</td><td>저녁 + 10분 걷기</td></tr>
+      <tr data-t="2026-12-06T20:45"><td class="t">18:30–20:45</td><td><b>F</b> <b>AMAT</b> · CPI · associative · <b>page table · TLB · MMU</b> (★ 7개, ◐ 1개) + 연습기 「CPI · AMAT」 「page table」</td></tr>
+      <tr data-t="2026-12-06T21:00"><td class="t">20:45–21:00</td><td>쉬기</td></tr>
+      <tr data-t="2026-12-06T22:00"><td class="t">21:00–22:00</td><td><b>C</b> forwarding unit 조건 · load-use stall (★ 2개, ◐ 3개, ○ 3개) + 연습기 「hazard 세기」 1문제</td></tr>
+      <tr data-t="2026-12-06T22:40"><td class="t">22:00–22:40</td><td><b>D</b> 2-bit predictor (★ 1개, ◐ 3개, ○ 2개) + 연습기 「branch predictor」 1문제</td></tr>
+      <tr data-t="2026-12-06T23:15"><td class="t">22:40–23:15</td><td><b>B · E · F 되짚기</b> + 오답 노트 훑기</td></tr>
+      <tr data-t="2026-12-07T06:30"><td class="t">23:30</td><td><b>자기</b> (7시간. 밤샘하면 아침에 떠올리지 못해요)</td></tr>
+      <tr data-t="2026-12-07T08:10"><td class="t">12/7 (월) 06:30–08:10</td><td>기상 · 아침 먹기 → 07:10부터 <b>C · D 되짚기</b> + <b>틀린 카드만</b> 다시 + 아래 「기출 체크」 9줄 소리 내어 읽기 (새 내용 금지)</td></tr>
+      <tr data-t="2026-12-07T08:50"><td class="t">08:10</td><td>출발 → 08:50 IT5호관 B101</td></tr>
     </tbody>
   </table></div>
+
+  <div class="key"><p class="label">기출 체크 (2021 2학기 후기 · 시험장 가기 전 소리 내어)</p><ul>
+    <li>cache hit/miss 표: 줄마다 index 칸에 <b>valid · tag</b> 채우기 (E)</li>
+    <li>cache 크기 = block 수 × (valid 1 + tag + data bit) (E)</li>
+    <li>page table: virtual · physical 주소 bit, entry 수 = 2<sup>VPN bit</sup>, 크기 = entry 수 × PTE 크기 (F)</li>
+    <li>TLB = page table의 cache, MMU = 주소 번역 하드웨어 (F)</li>
+    <li>hazard 3종: structural(자원 충돌) · data(앞 결과 필요) · control(branch) (B)</li>
+    <li>SRAM은 refresh <b>안 함</b>, DRAM이 refresh 함 (E)</li>
+    <li>single-cycle clock cycle = <b>가장 긴</b> 명령어(lw) 기준 (A)</li>
+    <li>lw 바로 뒤에서 그 값을 쓰면 stall 1 → 상관없는 명령어를 사이에 끼워 넣기 (B)</li>
+    <li>AMAT = hit time + miss rate × miss penalty (F)</li>
+  </ul></div>
 
   <h3>진도</h3>
   <div class="home-grid" id="chapGrid"></div>
@@ -459,7 +469,7 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   <div class="key"><p class="label">규칙</p><ul>
     <li>[집중 15분]을 누르고 시작. 소리가 나면 5분 쉬기. 쉬는 동안 영상은 안 봐요.</li>
     <li><b>칸 끝 시각이 됐는데 단원이 남았으면</b>: 남은 단원은 읽기만 건너뛰고 <b>풀이 예 · 빈칸 풀이 · 카드</b>만 해요(계산 문제는 풀이가 점수예요). 그리고 다음 칸으로 넘어가요. 뒤 묶음을 통째로 못 하는 게 가장 손해예요.</li>
-    <li><b>정말 힘든 날의 최소선</b>: ★ 계산 단원(풀이 예가 있는 단원)의 빈칸 풀이와 카드 + 연습기 두 번 연속 정답.</li>
+    <li><b>정말 힘든 날의 최소선</b>: ★ 단원의 떠올리기 카드 + 위 「기출 체크」 9줄.</li>
     <li>계산 유형은 읽기만 하지 말고 <b>손으로 끝까지</b> 풀어요. 시험은 손으로 푸는 거예요.</li>
   </ul></div>
   <p class="note">필기는 오른쪽 위 [필기], 「한 장씩」 ↔ 「전체 보기」는 오른쪽 위 버튼.</p>
@@ -1361,9 +1371,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4a-7" data-ch="f4a" data-pri="A" data-title="★ Control hazard와 branch prediction(static)">
-  <p class="eyebrow">Ch4 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 7분</span></p>
+<section class="lesson nchunk" id="f4a-7" data-ch="f4a" data-pri="B" data-title="◐ Control hazard와 branch prediction(static)">
+  <p class="eyebrow">Ch4 · 7 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
   <h2>Control hazard와 branch prediction(static)</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">control(branch) hazard 정의, ID stage 분기 판단에도 1 cycle stall, 「항상 not taken」 예측, static prediction 규칙(backward taken·forward not taken)</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1465,10 +1476,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-3" data-ch="f4b" data-pri="B" data-title="◐ load·store의 stage별 흐름과 rd 보존">
-  <p class="eyebrow">Ch4 · 3 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 4분</span></p>
+<section class="lesson nchunk" id="f4b-3" data-ch="f4b" data-pri="C" data-title="○ load·store의 stage별 흐름과 rd 보존">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-C">○ 카드만</span> <span class="pages">약 3분</span></p>
   <h2>load·store의 stage별 흐름과 rd 보존</h2>
-  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
+  <div class="pri-note pri-C"><p><b>○ 카드만</b>: 출제 가능성이 낮아요. <b>핵심 떠올리기 + 떠올리기 카드만</b> 빠르게 넘기고, 시간이 밀렸으면 통째로 건너뛰어요.</p></div>
   <p class="goal">시험 포인트: 어느 값이 어느 pipeline register에 들어가는가, WB의 Wrong register number 문제와 rd 전달 순서(p.53), sw의 WB [Ch4 p.48–56]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1495,10 +1506,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-4" data-ch="f4b" data-pri="B" data-title="◐ multiple · single clock cycle pipeline diagram">
-  <p class="eyebrow">Ch4 · 4 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f4b-4" data-ch="f4b" data-pri="C" data-title="○ multiple · single clock cycle pipeline diagram">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-C">○ 카드만</span> <span class="pages">약 3분</span></p>
   <h2>multiple · single clock cycle pipeline diagram</h2>
-  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
+  <div class="pri-note pri-C"><p><b>○ 카드만</b>: 출제 가능성이 낮아요. <b>핵심 떠올리기 + 떠올리기 카드만</b> 빠르게 넘기고, 시간이 밀렸으면 통째로 건너뛰어요.</p></div>
   <p class="goal">시험 포인트: 두 diagram의 차이, 특정 cycle에 어느 명령어가 어느 stage에 있는지 [Ch4 p.57–59]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1526,10 +1537,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-5" data-ch="f4b" data-pri="B" data-title="◐ pipelined control: stage별 control signal">
-  <p class="eyebrow">Ch4 · 5 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f4b-5" data-ch="f4b" data-pri="C" data-title="○ pipelined control: stage별 control signal">
+  <p class="eyebrow">Ch4 · 5 <span class="pri pri-C">○ 카드만</span> <span class="pages">약 3분</span></p>
   <h2>pipelined control: stage별 control signal</h2>
-  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
+  <div class="pri-note pri-C"><p><b>○ 카드만</b>: 출제 가능성이 낮아요. <b>핵심 떠올리기 + 떠올리기 카드만</b> 빠르게 넘기고, 시간이 밀렸으면 통째로 건너뛰어요.</p></div>
   <p class="goal">시험 포인트: EX·MEM·WB stage별 control signal 나누기, ID/EX 7 · EX/MEM 5 · MEM/WB 2, 명령어별 control 값 표 [Ch4 p.60–63]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1556,9 +1567,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4b-6" data-ch="f4b" data-pri="A" data-title="★ data hazard 표기와 forwarding 조건 1a~2b">
-  <p class="eyebrow">Ch4 · 6 <span class="pri pri-A">★ 필수</span> <span class="pages">약 9분</span></p>
+<section class="lesson nchunk" id="f4b-6" data-ch="f4b" data-pri="B" data-title="◐ data hazard 표기와 forwarding 조건 1a~2b">
+  <p class="eyebrow">Ch4 · 6 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>data hazard 표기와 forwarding 조건 1a~2b</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">시험 포인트: EX/MEM.RegisterRd 같은 표기, 조건 1a·1b·2a·2b, double data hazard, RegWrite·Rd ≠ 0 조건 [Ch4 p.64–67]</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1674,9 +1686,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-1" data-ch="f4c" data-pri="A" data-title="★ branch 결정을 ID로 당기기와 IF.Flush">
-  <p class="eyebrow">Ch4 · 1 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f4c-1" data-ch="f4c" data-pri="B" data-title="◐ branch 결정을 ID로 당기기와 IF.Flush">
+  <p class="eyebrow">Ch4 · 1 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 6분</span></p>
   <h2>branch 결정을 ID로 당기기와 IF.Flush</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">control hazard 정의, branch 결정을 당기는 데 필요한 두 장치(target address adder·register comparator), IF.Flush 두 동작, taken branch의 penalty cycle 수</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1707,10 +1720,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-2" data-ch="f4c" data-pri="B" data-title="◐ Branch Taken 예제(clock 3·4)">
-  <p class="eyebrow">Ch4 · 2 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f4c-2" data-ch="f4c" data-pri="C" data-title="○ Branch Taken 예제(clock 3·4)">
+  <p class="eyebrow">Ch4 · 2 <span class="pri pri-C">○ 카드만</span> <span class="pages">약 3분</span></p>
   <h2>Branch Taken 예제(clock 3·4)</h2>
-  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
+  <div class="pri-note pri-C"><p><b>○ 카드만</b>: 출제 가능성이 낮아요. <b>핵심 떠올리기 + 떠올리기 카드만</b> 빠르게 넘기고, 시간이 밀렸으면 통째로 건너뛰어요.</p></div>
   <p class="goal">p.75–77 그림 예제: target address 40 + 16 × 2 = 72, clock 3에 ID가 taken 결정, clock 4에 72번지 fetch·bubble 1개</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1739,10 +1752,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-3" data-ch="f4c" data-pri="B" data-title="◐ Data Hazard for Branches(1·2 cycle stall)">
-  <p class="eyebrow">Ch4 · 3 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
+<section class="lesson nchunk" id="f4c-3" data-ch="f4c" data-pri="C" data-title="○ Data Hazard for Branches(1·2 cycle stall)">
+  <p class="eyebrow">Ch4 · 3 <span class="pri pri-C">○ 카드만</span> <span class="pages">약 3분</span></p>
   <h2>Data Hazard for Branches(1·2 cycle stall)</h2>
-  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
+  <div class="pri-note pri-C"><p><b>○ 카드만</b>: 출제 가능성이 낮아요. <b>핵심 떠올리기 + 떠올리기 카드만</b> 빠르게 넘기고, 시간이 밀렸으면 통째로 건너뛰어요.</p></div>
   <p class="goal">p.78: ID에서 비교하면 새 forwarding logic 필요, 바로 앞이 ALU 명령어면 1 cycle, load면 2 cycle stall</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -1772,9 +1785,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f4c-4" data-ch="f4c" data-pri="A" data-title="★ dynamic branch prediction과 1-bit predictor">
-  <p class="eyebrow">Ch4 · 4 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f4c-4" data-ch="f4c" data-pri="B" data-title="◐ dynamic branch prediction과 1-bit predictor">
+  <p class="eyebrow">Ch4 · 4 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 6분</span></p>
   <h2>dynamic branch prediction과 1-bit predictor</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">p.79–80: dynamic branch prediction 정의, branch prediction buffer(branch history table)의 위치·내용, branch 실행 3단계, 1-bit 상태도와 inner loop 2번 mispredict</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -2081,9 +2095,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5a-7" data-ch="f5a" data-pri="A" data-title="★ miss 처리와 write policy">
-  <p class="eyebrow">Ch5 · 7 <span class="pri pri-A">★ 필수</span> <span class="pages">약 10분</span></p>
+<section class="lesson nchunk" id="f5a-7" data-ch="f5a" data-pri="B" data-title="◐ miss 처리와 write policy">
+  <p class="eyebrow">Ch5 · 7 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 5분</span></p>
   <h2>miss 처리와 write policy</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">miss 처리 순서, write-through·write buffer·write-back·dirty bit 구별, p.34 effective CPI 11 계산</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -2265,9 +2280,10 @@ body.oc-mode:has(section.lesson.on .oc) #doneRow,body.oc-mode:has(section.lesson
   </div>
 </section>
 
-<section class="lesson nchunk" id="f5b-5" data-ch="f5b" data-pri="A" data-title="★ multilevel cache와 소프트웨어">
-  <p class="eyebrow">Ch5 · 5 <span class="pri pri-A">★ 필수</span> <span class="pages">약 11분</span></p>
+<section class="lesson nchunk" id="f5b-5" data-ch="f5b" data-pri="B" data-title="◐ multilevel cache와 소프트웨어">
+  <p class="eyebrow">Ch5 · 5 <span class="pri pri-B">◐ 핵심만</span> <span class="pages">약 6분</span></p>
   <h2>multilevel cache와 소프트웨어</h2>
+  <div class="pri-note pri-B"><p><b>◐ 핵심만</b>: 시간이 없으니 <b>1 읽기는 건너뛰고</b> 2 핵심 정리 → 4 떠올리기 카드만 해요. 핵심 칸이 이해 안 되면 그때만 읽기를 펴 보세요.</p></div>
   <p class="goal">p.46 예제(CPI 9 → 3.4, 2.6배)는 multilevel cache 계산의 표준형</p>
   <ol class="flow"><li>읽기</li><li>핵심</li><li>풀이 예</li><li>떠올리기</li></ol>
   <div class="nstep"><p class="nlab"><span>1</span> 읽기</p>
@@ -4051,6 +4067,7 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
     if (sec.id !== "n9") { steps.forEach(function (s, n) { s.o = n; }); steps.sort(function (a, b) { return ((G[a.k] || 0) - (G[b.k] || 0)) || (a.o - b.o); }); }
     // ◐ 핵심만 단원은 읽기 카드를 건너뛴다(그림은 남김)
     if (sec.dataset.pri === "B") steps = steps.filter(function (s) { return s.k !== "읽기"; });
+    if (sec.dataset.pri === "C") steps = steps.filter(function (s) { return /핵심|고리|카드/.test(s.k); });
     return steps;
   }
 
@@ -4201,5 +4218,5 @@ function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){return[-e[0],-e[
 })();
 
 </script>
-<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612042059";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
+<script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,swReg=null;navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){swReg=r}).catch(function(){});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});navigator.serviceWorker.addEventListener("controllerchange",function(){try{var u=(navigator.serviceWorker.controller||{}).scriptURL||"",k="swr:202612061351";if(hadC&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}catch(e){}})}</script>
 </body></html>
